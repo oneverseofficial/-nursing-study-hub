@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nursing Study Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f6ff;color:#172554}
+header{background:linear-gradient(120deg,#155eef,#7738d8);color:white;padding:25px 18px;border-radius:0 0 28px 28px}
+header h1{margin:8px 0;font-size:27px}
+header p{margin:8px 0;color:#e5eaff}
+main{max-width:850px;margin:auto;padding:20px}
+h2{font-size:21px}
+.card{padding:20px;border-radius:20px;margin:14px 0;color:white;cursor:pointer;box-shadow:0 5px 15px #0001;transition:.2s}
+.card:active{transform:scale(.98)}
+.blue{background:linear-gradient(120deg,#1677ff,#55a4ff)}
+.green{background:linear-gradient(120deg,#07975e,#43cf94)}
+.purple{background:linear-gradient(120deg,#7539d5,#ae77ff)}
+.orange{background:linear-gradient(120deg,#ef8130,#ffb34d)}
+.card h3{margin:0 0 9px;font-size:20px}
+.card p{margin:0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sem{background:white;color:#24416d;border-radius:17px;padding:20px 10px;text-align:center;box-shadow:0 3px 12px #0001;cursor:pointer;border:1px solid #e4eaff}
+.sem strong{display:block;font-size:19px;color:#1769db}
+.sem span{font-size:12px;color:#71809b}
+button{border:0;background:#1769db;color:white;padding:13px 20px;border-radius:12px;font-size:15px;cursor:pointer}
+input{width:100%;padding:14px;border:1px solid #ccd7ed;border-radius:12px;margin:10px 0;font-size:15px}
+.panel{background:white;padding:20px;border-radius:20px;margin-top:18px}
+.hidden{display:none}
+.back{background:#e5edff;color:#1769db;margin-bottom:12px}
+footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div>🩺 NURSING EDUCATION PLATFORM</div>
+<h1>🎓 Nursing Study Hub</h1>
+<p>Your Complete Learning Companion</p>
+</header>
+
+<main>
+<section id="login" class="panel">
+<h2>👋 Welcome, Future Nurse!</h2>
+<p>Enter your name to explore Nursing Study Hub.</p>
+<input id="student" placeholder="Enter your name">
+<button onclick="login()">Continue →</button>
+</section>
+
+<section id="categories" class="hidden">
+<h2 id="welcome">Choose Your Study Program</h2>
+<p>Select your nursing education category.</p>
+
+<div class="card blue" onclick="choose('LUMHS Nursing')">
+<h3>🏥 LUMHS Nursing</h3>
+<p>For LUMHS affiliated college students</p>
+</div>
+
+<div class="card green" onclick="choose('Pakistan Nursing')">
+<h3>🇵🇰 Pakistan Nursing</h3>
+<p>For nursing students across Pakistan</p>
+</div>
+
+<div class="card purple" onclick="choose('International Nursing')">
+<h3>🌍 International Nursing</h3>
+<p>For students worldwide</p>
+</div>
+</section>
+
+<section id="semesters" class="hidden">
+<button class="back" onclick="show('categories')">← Back</button>
+<h2 id="program"></h2>
+<p>Select your academic semester.</p>
+<div class="grid" id="semesterGrid"></div>
+</section>
+
+<section id="subjects" class="hidden">
+<button class="back" onclick="show('semesters')">← Back</button>
+<h2 id="semesterTitle"></h2>
+<div class="card blue" onclick="alert('Study notes will be added here!')">
+<h3>📚 Study Notes</h3><p>Semester learning materials</p>
+</div>
+<div class="card green" onclick="alert('MCQ tests will be added here!')">
+<h3>📝 MCQ Practice</h3><p>Test your knowledge</p>
+</div>
+<div class="card purple" onclick="alert('Past papers will be added here!')">
+<h3>📄 Past Papers</h3><p>Prepare for examinations</p>
+</div>
+<div class="card orange" onclick="alert('Important questions will be added here!')">
+<h3>⭐ Important Questions</h3><p>Short and long questions</p>
+</div>
+</section>
+</main>
+
+<footer>💙 Study • Practice • Excel<br>Nursing Study Hub © 2026</footer>
+
+<script>
+let selectedProgram='';
+
+function show(id){
+['login','categories','semesters','subjects'].forEach(x=>
+document.getElementById(x).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+
+function login(){
+let name=document.getElementById('student').value.trim();
+if(!name){alert('Please enter your name');return;}
+document.getElementById('welcome').innerText='Welcome, '+name+'! 🎓';
+show('categories');
+}
+
+function choose(program){
+selectedProgram=program;
+document.getElementById('program').innerText='📚 '+program;
+let grid=document.getElementById('semesterGrid');
+grid.innerHTML='';
+for(let i=1;i<=8;i++){
+let div=document.createElement('div');
+div.className='sem';
+div.innerHTML='<strong>📘 Semester '+i+'</strong><span>Open learning resources →</span>';
+div.onclick=()=>openSemester(i);
+grid.appendChild(div);
+}
+show('semesters');
+}
+
+function openSemester(n){
+document.getElementById('semesterTitle').innerText=
+selectedProgram+' - Semester '+n;
+show('subjects');
+}
+</script>
+</body>
+</html>
