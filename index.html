@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nursing Study Hub</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f6ff;color:#172554}
@@ -36,11 +35,13 @@ input{width:100%;padding:14px;border:1px solid #ccd7ed;border-radius:12px;margin
 .lesson{background:white;border:1px solid #e4eaff;padding:17px;border-radius:15px;margin:12px 0}
 .lesson h3{margin-top:0}
 .lesson li{margin:9px 0;line-height:1.5}
+.notes h3{margin-top:25px;line-height:1.4}
+.notes p,.notes li{line-height:1.7}
+.notes li{margin-bottom:8px}
 footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
 @media(max-width:450px){main{padding:14px}.grid{gap:9px}.sem,.subject{padding:15px 7px}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -50,7 +51,6 @@ footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
 </header>
 
 <main>
-
 <section id="login" class="panel">
 <h2>👋 Welcome, Future Nurse!</h2>
 <p>Enter your name to explore Nursing Study Hub.</p>
@@ -61,20 +61,14 @@ footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
 <section id="categories" class="hidden">
 <h2 id="welcome">Choose Your Study Program</h2>
 <p>Select your nursing education category.</p>
-
 <div class="card blue" onclick="choose('LUMHS Nursing')">
-<h3>🏥 LUMHS Nursing</h3>
-<p>For LUMHS affiliated college students</p>
+<h3>🏥 LUMHS Nursing</h3><p>For LUMHS affiliated college students</p>
 </div>
-
 <div class="card green" onclick="choose('Pakistan Nursing')">
-<h3>🇵🇰 Pakistan Nursing</h3>
-<p>For nursing students across Pakistan</p>
+<h3>🇵🇰 Pakistan Nursing</h3><p>For nursing students across Pakistan</p>
 </div>
-
 <div class="card purple" onclick="choose('International Nursing')">
-<h3>🌍 International Nursing</h3>
-<p>For students worldwide</p>
+<h3>🌍 International Nursing</h3><p>For students worldwide</p>
 </div>
 </section>
 
@@ -96,111 +90,35 @@ footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
 <button class="back" onclick="show('subjects')">← Back</button>
 <h2 id="subjectTitle"></h2>
 <p>Choose your learning resource.</p>
-
 <div id="resourceOptions">
-<div class="card blue" onclick="resource('Study Notes')">
-<h3>📚 Study Notes</h3>
-<p>Subject learning materials</p>
+<div class="card blue" onclick="resource('Study Notes')"><h3>📚 Study Notes</h3><p>Subject learning materials</p></div>
+<div class="card green" onclick="resource('MCQ Practice')"><h3>📝 MCQ Practice</h3><p>Test your knowledge</p></div>
+<div class="card purple" onclick="resource('Past Papers')"><h3>📄 Past Papers</h3><p>Prepare for examinations</p></div>
+<div class="card orange" onclick="resource('Important Questions')"><h3>⭐ Important Questions</h3><p>Short and long questions</p></div>
 </div>
-
-<div class="card green" onclick="resource('MCQ Practice')">
-<h3>📝 MCQ Practice</h3>
-<p>Test your knowledge</p>
-</div>
-
-<div class="card purple" onclick="resource('Past Papers')">
-<h3>📄 Past Papers</h3>
-<p>Prepare for examinations</p>
-</div>
-
-<div class="card orange" onclick="resource('Important Questions')">
-<h3>⭐ Important Questions</h3>
-<p>Short and long questions</p>
-</div>
-</div>
-
 <div id="notesContent"></div>
 </section>
-
 </main>
 
-<footer>
-💙 Study • Practice • Excel<br>
-Nursing Study Hub © 2026
-</footer>
+<footer>💙 Study • Practice • Excel<br>Nursing Study Hub © 2026</footer>
 
 <script>
-
 let selectedProgram='';
 let selectedSemester=1;
 let selectedSubject='';
 
-const lumhsSubjects = {
-1:[
-'Microbiology',
-'Biochemistry',
-'Functional English',
-'Fundamentals of Nursing-I',
-'Anatomy & Physiology-I',
-'Ideology and Constitution of Pakistan',
-'ICT'
-],
-2:[
-'Fundamentals of Nursing-II',
-'Quantitative Reasoning-I',
-'Anatomy & Physiology-II',
-'Applied Nutrition',
-'Theoretical Basis of Nursing',
-'Islamic Studies / Ethics'
-],
-3:[
-'Professional Communication Skills',
-'Clinical Pharmacology & Drug Administration-I',
-'Medical Surgical Nursing-I',
-'Health Assessment-I',
-'Pathophysiology-I'
-],
-4:[
-'Applied Psychology',
-'Medical Surgical Nursing-II',
-'Health Assessment-II',
-'Pathophysiology-II',
-'Clinical Pharmacology & Drug Administration-II',
-'Professional Ethics for Nurses'
-],
-5:[
-'Civics and Community Engagement',
-'Pediatric Health Nursing',
-'Maternal, Neonatal and Child Health Nursing',
-'Epidemiology',
-'Infectious Diseases'
-],
-6:[
-'Principles of Teaching & Learning',
-'Public Health Nursing',
-'Mental Health Nursing',
-'Introduction to Biostatistics',
-'Culture, Health & Society'
-],
-7:[
-'Leadership & Management',
-'Critical Care Nursing',
-'Introduction to Nursing Research',
-'Entrepreneurship',
-'Elective'
-],
-8:[
-'Geriatric Nursing',
-'Trends and Issues in Health Care',
-'Expository Writing',
-'Elective',
-'Clinical Practicum'
-]
+const lumhsSubjects={
+1:['Microbiology','Biochemistry','Functional English','Fundamentals of Nursing-I','Anatomy & Physiology-I','Ideology and Constitution of Pakistan','ICT'],
+2:['Fundamentals of Nursing-II','Quantitative Reasoning-I','Anatomy & Physiology-II','Applied Nutrition','Theoretical Basis of Nursing','Islamic Studies / Ethics'],
+3:['Professional Communication Skills','Clinical Pharmacology & Drug Administration-I','Medical Surgical Nursing-I','Health Assessment-I','Pathophysiology-I'],
+4:['Applied Psychology','Medical Surgical Nursing-II','Health Assessment-II','Pathophysiology-II','Clinical Pharmacology & Drug Administration-II','Professional Ethics for Nurses'],
+5:['Civics and Community Engagement','Pediatric Health Nursing','Maternal, Neonatal and Child Health Nursing','Epidemiology','Infectious Diseases'],
+6:['Principles of Teaching & Learning','Public Health Nursing','Mental Health Nursing','Introduction to Biostatistics','Culture, Health & Society'],
+7:['Leadership & Management','Critical Care Nursing','Introduction to Nursing Research','Entrepreneurship','Elective'],
+8:['Geriatric Nursing','Trends and Issues in Health Care','Expository Writing','Elective','Clinical Practicum']
 };
 
-// SEMESTER 1 STUDY NOTES
-const courses = {
-
+const courses={
 'Microbiology':[
 ['Introduction to Microbiology','Definition and scope','History of microbiology','Branches of microbiology','Importance in nursing'],
 ['Bacterial Cell Structure','Bacterial shapes and arrangements','Cell wall and cell membrane','Capsule, flagella and pili','Bacterial growth and reproduction'],
@@ -211,86 +129,74 @@ const courses = {
 ['Specimen Collection','Blood specimen collection','Urine specimen collection','Sputum specimen collection','Specimen handling and transport'],
 ['Laboratory Safety','Laboratory safety rules','Personal protective equipment','Biomedical waste disposal','Needle-stick injury prevention']
 ],
-
 'Biochemistry':[
 ['Introduction to Biochemistry','Definition and scope','Importance in nursing','Chemical basis of life'],
-['Carbohydrates','Definition and classification','Simple and complex carbohydrates','Functions of carbohydrates','Clinical importance'],
-['Proteins and Amino Acids','Structure of amino acids','Classification of proteins','Functions of proteins','Protein deficiency'],
-['Lipids','Types of lipids','Structure and functions','Cholesterol','Clinical importance'],
-['Enzymes','Definition and characteristics','Classification of enzymes','Factors affecting enzyme activity','Clinical importance'],
-['Vitamins and Minerals','Fat-soluble vitamins','Water-soluble vitamins','Major minerals','Deficiency disorders'],
-['Water and Electrolytes','Body water distribution','Sodium and potassium','Calcium and chloride','Fluid balance'],
-['Metabolism','Introduction to metabolism','Anabolism and catabolism','Energy production','Basic metabolic pathways']
+['Carbohydrates','Definition and classification','Functions of carbohydrates','Clinical importance'],
+['Proteins and Amino Acids','Structure of amino acids','Classification of proteins','Functions of proteins'],
+['Lipids','Types of lipids','Functions','Cholesterol'],
+['Enzymes','Definition','Classification','Factors affecting enzyme activity'],
+['Vitamins and Minerals','Fat-soluble vitamins','Water-soluble vitamins','Mineral deficiencies'],
+['Water and Electrolytes','Body water distribution','Sodium and potassium','Fluid balance'],
+['Metabolism','Anabolism and catabolism','Energy production','Metabolic pathways']
 ],
-
 'Functional English':[
 ['Introduction to English Communication','Importance of communication','Verbal communication','Non-verbal communication'],
 ['Grammar Fundamentals','Parts of speech','Nouns and pronouns','Verbs and adjectives','Articles and prepositions'],
-['Sentence Structure','Types of sentences','Subject and predicate','Simple and complex sentences','Sentence correction'],
-['Tenses','Present tense','Past tense','Future tense','Common tense errors'],
-['Vocabulary Development','Synonyms and antonyms','Word formation','Medical vocabulary','Contextual meanings'],
-['Reading Skills','Skimming','Scanning','Reading comprehension','Identifying main ideas'],
-['Writing Skills','Paragraph writing','Essay writing','Formal letters','Summary writing'],
-['Speaking and Listening','Pronunciation','Listening comprehension','Group discussion','Presentation skills']
+['Sentence Structure','Types of sentences','Subject and predicate','Sentence correction'],
+['Tenses','Present tense','Past tense','Future tense'],
+['Vocabulary Development','Synonyms and antonyms','Word formation','Medical vocabulary'],
+['Reading Skills','Skimming','Scanning','Reading comprehension'],
+['Writing Skills','Paragraph writing','Essay writing','Formal letters'],
+['Speaking and Listening','Pronunciation','Listening comprehension','Presentation skills']
 ],
-
 'Fundamentals of Nursing-I':[
 ['Introduction to Nursing','Definition of nursing','History of nursing','Nursing roles','Qualities of a professional nurse'],
 ['Nursing Process','Assessment','Nursing diagnosis','Planning','Implementation','Evaluation'],
 ['Basic Patient Care','Personal hygiene','Bathing and grooming','Oral care','Bed making'],
 ['Vital Signs','Body temperature','Pulse','Respiration','Blood pressure','Documentation'],
-['Infection Control','Hand washing','Personal protective equipment','Aseptic techniques','Standard precautions'],
-['Patient Safety','Patient identification','Fall prevention','Safe environment','Patient rights'],
-['Communication in Nursing','Nurse-patient relationship','Therapeutic communication','Documentation','Confidentiality'],
-['Basic Nursing Procedures','Patient positioning','Moving and lifting patients','Admission and discharge','Basic observations']
+['Infection Control','Hand washing','Personal protective equipment','Aseptic techniques'],
+['Patient Safety','Patient identification','Fall prevention','Patient rights'],
+['Communication in Nursing','Nurse-patient relationship','Therapeutic communication','Confidentiality'],
+['Basic Nursing Procedures','Patient positioning','Moving patients','Admission and discharge']
 ],
-
 'Anatomy & Physiology-I':[
 ['Introduction to Human Body','Anatomy and physiology','Levels of organization','Anatomical position','Body planes and cavities'],
-['Cells and Tissues','Cell structure','Cell functions','Types of tissues','Basic tissue organization'],
-['Skeletal System','Functions of skeleton','Types of bones','Axial skeleton','Appendicular skeleton','Joints'],
-['Muscular System','Types of muscles','Skeletal muscle structure','Muscle contraction','Major muscle groups'],
-['Integumentary System','Structure of skin','Functions of skin','Hair and nails','Temperature regulation'],
-['Nervous System','Neurons','Central nervous system','Peripheral nervous system','Basic nerve functions'],
-['Blood','Components of blood','Red blood cells','White blood cells','Platelets','Blood groups'],
-['Cardiovascular System','Heart structure','Blood vessels','Circulation','Basic cardiac function']
+['Cells and Tissues','Cell structure','Cell functions','Types of tissues'],
+['Skeletal System','Functions of skeleton','Types of bones','Axial skeleton','Joints'],
+['Muscular System','Types of muscles','Muscle structure','Muscle contraction'],
+['Integumentary System','Structure of skin','Functions of skin','Temperature regulation'],
+['Nervous System','Neurons','Central nervous system','Peripheral nervous system'],
+['Blood','Components of blood','Red blood cells','White blood cells','Platelets'],
+['Cardiovascular System','Heart structure','Blood vessels','Circulation']
 ],
-
 'Ideology and Constitution of Pakistan':[
 ['Ideology of Pakistan','Meaning of ideology','Historical background','Two Nation Theory','Pakistan Movement'],
 ['Muslim Reformers','Educational movements','Sir Syed Ahmad Khan','Allama Muhammad Iqbal','Quaid-e-Azam'],
-['Pakistan Movement','Historical developments','Important events','Role of Muslim leadership','Creation of Pakistan'],
-['Constitutional Development','Meaning of constitution','Constitutional history','Constitutional principles'],
-['Constitution of Pakistan','Fundamental rights','Principles of policy','Structure of government','Federal system'],
-['Citizenship and Responsibilities','Rights of citizens','Duties of citizens','National unity','Civic responsibility']
+['Pakistan Movement','Historical developments','Important events','Creation of Pakistan'],
+['Constitutional Development','Meaning of constitution','Constitutional history'],
+['Constitution of Pakistan','Fundamental rights','Principles of policy','Federal system'],
+['Citizenship and Responsibilities','Rights of citizens','Duties of citizens','Civic responsibility']
 ],
-
 'ICT':[
-['Introduction to ICT','Meaning of ICT','Importance in education','Uses in healthcare','Basic computer concepts'],
-['Computer Fundamentals','Hardware','Software','Input devices','Output devices','Storage devices'],
-['Operating Systems','Introduction to operating systems','File management','Folders and documents','Basic computer operations'],
-['Microsoft Word','Document creation','Formatting text','Tables and lists','Page layout'],
-['Microsoft Excel','Worksheets','Rows and columns','Basic formulas','Tables and charts'],
-['Microsoft PowerPoint','Creating presentations','Slides and layouts','Adding images','Presentation skills'],
-['Internet and Email','Internet basics','Web browsers','Email communication','Online research'],
-['ICT in Healthcare','Electronic health records','Digital patient information','Telehealth','Data privacy and security']
+['Introduction to ICT','Meaning of ICT','Importance in education','Uses in healthcare'],
+['Computer Fundamentals','Hardware','Software','Input and output devices'],
+['Operating Systems','Introduction','File management','Basic operations'],
+['Microsoft Word','Document creation','Formatting text','Tables and lists'],
+['Microsoft Excel','Worksheets','Basic formulas','Tables and charts'],
+['Microsoft PowerPoint','Creating presentations','Slides and layouts'],
+['Internet and Email','Internet basics','Web browsers','Email communication'],
+['ICT in Healthcare','Electronic health records','Telehealth','Data privacy and security']
 ]
-
 };
 
 function show(id){
-['login','categories','semesters','subjects','resources'].forEach(x=>{
-document.getElementById(x).classList.add('hidden');
-});
+['login','categories','semesters','subjects','resources'].forEach(x=>document.getElementById(x).classList.add('hidden'));
 document.getElementById(id).classList.remove('hidden');
 }
 
 function login(){
 let name=document.getElementById('student').value.trim();
-if(!name){
-alert('Please enter your name');
-return;
-}
+if(!name){alert('Please enter your name');return;}
 document.getElementById('welcome').innerText='Welcome, '+name+'! 🎓';
 show('categories');
 }
@@ -298,10 +204,8 @@ show('categories');
 function choose(program){
 selectedProgram=program;
 document.getElementById('program').innerText='📚 '+program;
-
 let grid=document.getElementById('semesterGrid');
 grid.innerHTML='';
-
 for(let i=1;i<=8;i++){
 let div=document.createElement('div');
 div.className='sem';
@@ -314,20 +218,10 @@ show('semesters');
 
 function openSemester(n){
 selectedSemester=n;
-document.getElementById('semesterTitle').innerText=
-selectedProgram+' - Semester '+n;
-
+document.getElementById('semesterTitle').innerText=selectedProgram+' - Semester '+n;
 let grid=document.getElementById('subjectGrid');
 grid.innerHTML='';
-
-let subjects=[];
-
-if(selectedProgram==='LUMHS Nursing' && lumhsSubjects[n]){
-subjects=lumhsSubjects[n];
-}else{
-subjects=['Subject list being prepared'];
-}
-
+let subjects=selectedProgram==='LUMHS Nursing'?(lumhsSubjects[n]||[]):['Subject list being prepared'];
 subjects.forEach(subject=>{
 let div=document.createElement('div');
 div.className='subject';
@@ -348,79 +242,132 @@ show('resources');
 }
 
 function resource(type){
-
-if(type==='Study Notes'){
-showStudyNotes();
-}else{
-alert(type+' content is being prepared.');
-}
-
+if(type==='Study Notes'){showStudyNotes();}
+else{alert(type+' content is being prepared.');}
 }
 
 function showStudyNotes(){
-
 const notes=courses[selectedSubject];
 const content=document.getElementById('notesContent');
-
 document.getElementById('resourceOptions').classList.add('hidden');
-
 if(!notes){
-content.innerHTML=`
-<div class="panel">
-<h2>${selectedSubject}</h2>
-<p>Study material for this subject is being prepared.</p>
-<button onclick="backToResources()">← Back</button>
-</div>`;
+content.innerHTML='<div class="panel"><h2>'+selectedSubject+'</h2><p>Study material is being prepared.</p><button onclick="backToResources()">← Back</button></div>';
 return;
 }
-
-let html=`
-<button class="back" onclick="backToResources()">← Back to Resources</button>
-<h2>${selectedSubject} – Study Notes</h2>
-<p>Semester ${selectedSemester} | Nursing Study Hub</p>
-`;
-
+let html='<button class="back" onclick="backToResources()">← Back to Resources</button><h2>'+selectedSubject+' – Study Notes</h2><p>Semester '+selectedSemester+' | Nursing Study Hub</p>';
 notes.forEach((lesson,index)=>{
-html+=`
-<div class="lesson">
-<h3>📘 Lecture ${index+1}: ${lesson[0]}</h3>
-<ul>
-${lesson.slice(1).map(topic=>`<li>${topic}</li>`).join('')}
-</ul>
-<button onclick="openLesson(${index})">Open Lecture →</button>
-</div>`;
+html+='<div class="lesson"><h3>📘 Lecture '+(index+1)+': '+lesson[0]+'</h3><ul>'+lesson.slice(1).map(topic=>'<li>'+topic+'</li>').join('')+'</ul><button onclick="openLesson('+index+')">Open Lecture →</button></div>';
 });
-
 content.innerHTML=html;
 }
 
 function openLesson(index){
-
 const lesson=courses[selectedSubject][index];
 const content=document.getElementById('notesContent');
+
+if(selectedSubject==='Microbiology' && index===0){
+content.innerHTML=`
+<button class="back" onclick="showStudyNotes()">← Back to Lectures</button>
+<div class="panel notes">
+<h2 style="color:#1769db">Microbiology</h2>
+<h3 style="color:#7539d5">Lecture 1: Introduction to Microbiology</h3>
+
+<h3 style="color:#1769db">1. Definition of Microbiology</h3>
+<p>Microbiology is the scientific study of microorganisms. These are microscopic organisms that generally cannot be seen with the naked eye. They are studied using microscopes.</p>
+<p>Examples include bacteria, viruses, fungi and protozoa. Some microorganisms cause diseases, while others are beneficial to humans and the environment.</p>
+
+<h3 style="color:#07975e">2. Scope of Microbiology</h3>
+<ul>
+<li><b>Medical Microbiology:</b> Studies microorganisms that cause human diseases.</li>
+<li><b>Environmental Microbiology:</b> Studies microorganisms in soil, water and the environment.</li>
+<li><b>Food Microbiology:</b> Studies microorganisms involved in food production and spoilage.</li>
+<li><b>Industrial Microbiology:</b> Uses microorganisms to produce antibiotics and enzymes.</li>
+<li><b>Agricultural Microbiology:</b> Studies microorganisms that affect soil fertility and plants.</li>
+</ul>
+
+<h3 style="color:#ae50a0">3. History of Microbiology</h3>
+<ul>
+<li><b>Robert Hooke:</b> Published observations of microscopic structures and introduced the term cell.</li>
+<li><b>Antonie van Leeuwenhoek:</b> Observed bacteria and other microorganisms using simple microscopes.</li>
+<li><b>Louis Pasteur:</b> Contributed to germ theory, pasteurization and vaccination.</li>
+<li><b>Robert Koch:</b> Developed methods for linking specific microorganisms with specific diseases.</li>
+<li><b>Joseph Lister:</b> Promoted antiseptic methods in surgery.</li>
+</ul>
+
+<h3 style="color:#ef8130">4. Branches of Microbiology</h3>
+<ul>
+<li><b>Bacteriology:</b> Study of bacteria.</li>
+<li><b>Virology:</b> Study of viruses.</li>
+<li><b>Mycology:</b> Study of fungi.</li>
+<li><b>Parasitology:</b> Study of parasites.</li>
+<li><b>Protozoology:</b> Study of protozoa.</li>
+<li><b>Immunology:</b> Study of the immune system.</li>
+</ul>
+
+<h3 style="color:#1769db">5. Importance in Nursing</h3>
+<p>Microbiology is essential in nursing because nurses care for patients who may have infectious diseases. Knowledge of microorganisms helps nurses prevent and control infections.</p>
+<ul>
+<li>Performing proper hand hygiene.</li>
+<li>Using personal protective equipment (PPE).</li>
+<li>Following aseptic techniques.</li>
+<li>Understanding sterilization and disinfection.</li>
+<li>Collecting and handling clinical specimens correctly.</li>
+<li>Protecting patients and healthcare workers.</li>
+</ul>
+
+<h3 style="color:#07975e">6. Clinical Examples</h3>
+<p><b>Urinary Tract Infection:</b> Bacteria can enter the urinary tract and cause infection. Nurses help by maintaining hygiene, collecting urine specimens correctly and monitoring symptoms.</p>
+<p><b>Surgical Site Infection:</b> Microorganisms may enter a surgical wound. Nurses help prevent infection through hand hygiene, aseptic dressing techniques and proper wound care.</p>
+<p><b>Hospital-Acquired Infection:</b> An infection may develop during healthcare delivery. Infection prevention practices help reduce its spread.</p>
+
+<h3 style="color:#7539d5">7. Important Terms</h3>
+<ul>
+<li><b>Microorganism:</b> A microscopic organism.</li>
+<li><b>Pathogen:</b> A microorganism that can cause disease.</li>
+<li><b>Infection:</b> Entry and multiplication of microorganisms in the body.</li>
+<li><b>Immunity:</b> The body's ability to defend itself against infection.</li>
+<li><b>Sterilization:</b> A process that destroys or removes all forms of microbial life, including bacterial spores.</li>
+<li><b>Disinfection:</b> A process that eliminates many or all pathogenic microorganisms on inanimate objects, but not necessarily bacterial spores.</li>
+</ul>
+
+<h3 style="color:#ef8130">8. Summary</h3>
+<p>Microbiology is the study of microorganisms such as bacteria, viruses, fungi and protozoa. It plays an important role in healthcare. Nurses use microbiological knowledge to prevent infections, maintain hygiene and provide safe patient care.</p>
+
+<h3 style="color:#1769db">9. MCQs – Test Your Knowledge</h3>
+<p><b>Q1. What is microbiology?</b><br>A. Study of plants<br>B. Study of microorganisms<br>C. Study of planets<br>D. Study of bones<br><b>Answer: B</b></p>
+<p><b>Q2. Who observed bacteria using simple microscopes?</b><br>A. Louis Pasteur<br>B. Robert Koch<br>C. Antonie van Leeuwenhoek<br>D. Joseph Lister<br><b>Answer: C</b></p>
+<p><b>Q3. Which branch studies viruses?</b><br>A. Mycology<br>B. Virology<br>C. Bacteriology<br>D. Immunology<br><b>Answer: B</b></p>
+<p><b>Q4. Which practice helps prevent infection transmission?</b><br>A. Poor hygiene<br>B. Hand hygiene<br>C. Sharing needles<br>D. Ignoring PPE<br><b>Answer: B</b></p>
+<p><b>Q5. Which branch studies fungi?</b><br>A. Mycology<br>B. Virology<br>C. Parasitology<br>D. Bacteriology<br><b>Answer: A</b></p>
+
+<h3 style="color:#07975e">10. References</h3>
+<ul>
+<li>Tortora, Funke and Case – Microbiology: An Introduction.</li>
+<li>Murray, Rosenthal and Pfaller – Medical Microbiology.</li>
+<li>OpenStax – Microbiology.</li>
+<li>World Health Organization – Infection Prevention and Control resources.</li>
+</ul>
+<p><b>End of Lecture 1 – Keep Learning! 🎓</b></p>
+</div>`;
+return;
+}
 
 content.innerHTML=`
 <button class="back" onclick="showStudyNotes()">← Back to Lectures</button>
 <div class="panel">
 <h2>${selectedSubject}</h2>
 <h3>Lecture ${index+1}: ${lesson[0]}</h3>
-<p><strong>Learning objectives</strong></p>
-<p>After studying this lecture, students should understand the following topics:</p>
-<ul>
-${lesson.slice(1).map(topic=>`<li>${topic}</li>`).join('')}
-</ul>
-<p>These are the lecture topics. Detailed explanations, clinical examples and references will be added in the next content updates.</p>
-</div>
-`;
-
+<p><b>Learning objectives</b></p>
+<p>After studying this lecture, students should understand:</p>
+<ul>${lesson.slice(1).map(topic=>'<li>'+topic+'</li>').join('')}</ul>
+<p>Detailed explanations and clinical examples will be added in future updates.</p>
+</div>`;
 }
 
 function backToResources(){
 document.getElementById('notesContent').innerHTML='';
 document.getElementById('resourceOptions').classList.remove('hidden');
 }
-
 </script>
-
 </body>
 </html>
