@@ -14,7 +14,7 @@ header p{margin:8px 0;color:#e5eaff}
 main{max-width:850px;margin:auto;padding:20px}
 h2{font-size:21px}
 .card{padding:20px;border-radius:20px;margin:14px 0;color:white;cursor:pointer;box-shadow:0 5px 15px #0001;transition:.2s}
-.card:active{transform:scale(.98)}
+.card:active,.sem:active{transform:scale(.98)}
 .blue{background:linear-gradient(120deg,#1677ff,#55a4ff)}
 .green{background:linear-gradient(120deg,#07975e,#43cf94)}
 .purple{background:linear-gradient(120deg,#7539d5,#ae77ff)}
@@ -23,8 +23,11 @@ h2{font-size:21px}
 .card p{margin:0;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .sem{background:white;color:#24416d;border-radius:17px;padding:20px 10px;text-align:center;box-shadow:0 3px 12px #0001;cursor:pointer;border:1px solid #e4eaff}
-.sem strong{display:block;font-size:19px;color:#1769db}
+.sem strong{display:block;font-size:17px;color:#1769db}
 .sem span{font-size:12px;color:#71809b}
+.subject{background:white;color:#24416d;border-radius:16px;padding:17px 12px;text-align:center;box-shadow:0 3px 12px #0001;cursor:pointer;border:1px solid #e4eaff;min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.subject strong{font-size:14px;line-height:1.4}
+.subject span{font-size:23px}
 button{border:0;background:#1769db;color:white;padding:13px 20px;border-radius:12px;font-size:15px;cursor:pointer}
 input{width:100%;padding:14px;border:1px solid #ccd7ed;border-radius:12px;margin:10px 0;font-size:15px}
 .panel{background:white;padding:20px;border-radius:20px;margin-top:18px}
@@ -51,17 +54,14 @@ footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
 <section id="categories" class="hidden">
 <h2 id="welcome">Choose Your Study Program</h2>
 <p>Select your nursing education category.</p>
-
 <div class="card blue" onclick="choose('LUMHS Nursing')">
 <h3>🏥 LUMHS Nursing</h3>
 <p>For LUMHS affiliated college students</p>
 </div>
-
 <div class="card green" onclick="choose('Pakistan Nursing')">
 <h3>🇵🇰 Pakistan Nursing</h3>
 <p>For nursing students across Pakistan</p>
 </div>
-
 <div class="card purple" onclick="choose('International Nursing')">
 <h3>🌍 International Nursing</h3>
 <p>For students worldwide</p>
@@ -78,16 +78,24 @@ footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
 <section id="subjects" class="hidden">
 <button class="back" onclick="show('semesters')">← Back</button>
 <h2 id="semesterTitle"></h2>
-<div class="card blue" onclick="alert('Study notes will be added here!')">
-<h3>📚 Study Notes</h3><p>Semester learning materials</p>
+<p>Select your subject.</p>
+<div class="grid" id="subjectGrid"></div>
+</section>
+
+<section id="resources" class="hidden">
+<button class="back" onclick="show('subjects')">← Back</button>
+<h2 id="subjectTitle"></h2>
+<p>Choose your learning resource.</p>
+<div class="card blue" onclick="resource('Study Notes')">
+<h3>📚 Study Notes</h3><p>Subject learning materials</p>
 </div>
-<div class="card green" onclick="alert('MCQ tests will be added here!')">
+<div class="card green" onclick="resource('MCQ Practice')">
 <h3>📝 MCQ Practice</h3><p>Test your knowledge</p>
 </div>
-<div class="card purple" onclick="alert('Past papers will be added here!')">
+<div class="card purple" onclick="resource('Past Papers')">
 <h3>📄 Past Papers</h3><p>Prepare for examinations</p>
 </div>
-<div class="card orange" onclick="alert('Important questions will be added here!')">
+<div class="card orange" onclick="resource('Important Questions')">
 <h3>⭐ Important Questions</h3><p>Short and long questions</p>
 </div>
 </section>
@@ -97,9 +105,23 @@ footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
 
 <script>
 let selectedProgram='';
+let selectedSemester=1;
+let selectedSubject='';
+
+const lumhsSubjects={
+1:[
+'Microbiology',
+'Biochemistry',
+'Functional English',
+'Fundamentals of Nursing-I',
+'Anatomy & Physiology-I',
+'Ideology and Constitution of Pakistan',
+'ICT'
+]
+};
 
 function show(id){
-['login','categories','semesters','subjects'].forEach(x=>
+['login','categories','semesters','subjects','resources'].forEach(x=>
 document.getElementById(x).classList.add('hidden'));
 document.getElementById(id).classList.remove('hidden');
 }
@@ -119,7 +141,7 @@ grid.innerHTML='';
 for(let i=1;i<=8;i++){
 let div=document.createElement('div');
 div.className='sem';
-div.innerHTML='<strong>📘 Semester '+i+'</strong><span>Open learning resources →</span>';
+div.innerHTML='<strong>📘 Semester '+i+'</strong><span>Open subjects →</span>';
 div.onclick=()=>openSemester(i);
 grid.appendChild(div);
 }
@@ -127,9 +149,38 @@ show('semesters');
 }
 
 function openSemester(n){
+selectedSemester=n;
 document.getElementById('semesterTitle').innerText=
 selectedProgram+' - Semester '+n;
+let grid=document.getElementById('subjectGrid');
+grid.innerHTML='';
+
+let subjects=[];
+if(selectedProgram==='LUMHS Nursing' && lumhsSubjects[n]){
+subjects=lumhsSubjects[n];
+}else{
+subjects=['Subject list being prepared'];
+}
+
+subjects.forEach((subject,index)=>{
+let div=document.createElement('div');
+div.className='subject';
+div.innerHTML='<span>📖</span><strong></strong>';
+div.querySelector('strong').textContent=subject;
+div.onclick=()=>openSubject(subject);
+grid.appendChild(div);
+});
 show('subjects');
+}
+
+function openSubject(subject){
+selectedSubject=subject;
+document.getElementById('subjectTitle').innerText='📘 '+subject;
+show('resources');
+}
+
+function resource(type){
+alert(type+' for '+selectedSubject+' will be added here.');
 }
 </script>
 </body>
