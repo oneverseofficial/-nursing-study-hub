@@ -1,598 +1,362 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nursing Study Hub</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f6ff;color:#172554}
-header{background:linear-gradient(120deg,#155eef,#7738d8);color:#fff;padding:25px 18px;border-radius:0 0 28px 28px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5ff;
+ color:#172554;
+}
+header{
+ background:linear-gradient(120deg,#155eef,#7738d8);
+ color:white;
+ padding:25px 18px;
+ text-align:center;
+ border-radius:0 0 25px 25px;
+}
 header h1{margin:8px 0;font-size:27px}
-header p{margin:8px 0;color:#e5eaff}
-main{max-width:850px;margin:auto;padding:20px}
-.card{padding:20px;border-radius:20px;margin:14px 0;color:#fff;cursor:pointer;box-shadow:0 5px 15px #0001}
-.blue{background:linear-gradient(120deg,#1677ff,#55a4ff)}
-.green{background:linear-gradient(120deg,#07975e,#43cf94)}
-.purple{background:linear-gradient(120deg,#7539d5,#ae77ff)}
-.orange{background:linear-gradient(120deg,#ef8130,#ffb34d)}
-.card h3{margin:0 0 9px;font-size:20px}
-.card p{margin:0;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.sem,.subject{background:#fff;color:#24416d;border-radius:17px;padding:20px 10px;text-align:center;box-shadow:0 3px 12px #0001;cursor:pointer;border:1px solid #e4eaff}
-.sem strong{display:block;font-size:17px;color:#1769db}
-.sem span{font-size:12px;color:#71809b}
-.subject{min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.subject strong{font-size:14px;line-height:1.4}
-.subject span{font-size:23px}
-button{border:0;background:#1769db;color:#fff;padding:13px 20px;border-radius:12px;font-size:15px;cursor:pointer;margin:5px 0}
-input{width:100%;padding:14px;border:1px solid #ccd7ed;border-radius:12px;margin:10px 0;font-size:15px}
-.panel{background:#fff;padding:20px;border-radius:20px;margin-top:18px;box-shadow:0 3px 12px #0001}
-.hidden{display:none}
-.back{background:#e5edff;color:#1769db;margin-bottom:12px}
-.lesson{background:#fff;border:1px solid #e4eaff;padding:17px;border-radius:15px;margin:12px 0}
-.lesson li{margin:9px 0;line-height:1.5}
-.lesson summary{cursor:pointer;font-size:16px;color:#1769db;list-style:none}
-.lesson summary::-webkit-details-marker{display:none}
-details.lesson[open]{border-color:#1769db}
-footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
-@media(max-width:450px){main{padding:14px}.grid{gap:9px}}
+header p{margin:5px}
+main{max-width:850px;margin:auto;padding:18px}
+.panel{
+ background:white;
+ padding:22px;
+ border-radius:18px;
+ margin:15px 0;
+ box-shadow:0 4px 18px #0000000d;
+}
+.hidden{display:none!important}
+input{
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ border:1px solid #cbd5e1;
+ border-radius:10px;
+ font-size:16px;
+}
+button{
+ background:#245be8;
+ color:white;
+ border:0;
+ padding:13px 18px;
+ border-radius:10px;
+ font-size:15px;
+ cursor:pointer;
+ margin:6px 3px;
+}
+button.secondary{background:#64748b}
+button.logout{background:#dc2626}
+.card{
+ padding:22px;
+ border-radius:15px;
+ margin:12px 0;
+ color:white;
+ cursor:pointer;
+}
+.blue{background:#2563eb}
+.green{background:#059669}
+.purple{background:#7c3aed}
+.sem,.subject,.resource{
+ background:white;
+ border:1px solid #dbeafe;
+ border-radius:13px;
+ padding:18px;
+ margin:10px 0;
+ cursor:pointer;
+ box-shadow:0 3px 10px #00000008;
+}
+.sem:hover,.subject:hover,.resource:hover{
+ border-color:#2563eb;
+}
+.sem strong,.subject strong{display:block;font-size:17px}
+.small{font-size:13px;color:#64748b}
+.message{color:#dc2626;font-size:14px}
+footer{text-align:center;color:#64748b;padding:25px}
 </style>
 </head>
+
 <body>
+
 <header>
-<div>🩺 NURSING EDUCATION PLATFORM</div>
-<h1>🎓 Nursing Study Hub</h1>
-<p>Your Complete Learning Companion</p>
+ <div>🩺 NURSING EDUCATION PLATFORM</div>
+ <h1>🎓 Nursing Study Hub</h1>
+ <p>Your Complete Learning Companion</p>
 </header>
+
 <main>
 
+<!-- LOGIN -->
 <section id="login" class="panel">
-<h2>👋 Welcome, Future Nurse!</h2>
-<p>Enter your name to explore Nursing Study Hub.</p>
-<input id="student" placeholder="Enter your name">
-<button onclick="login()">Continue →</button>
+ <h2>👋 Welcome, Future Nurse!</h2>
+ <p>Login or create your account to continue.</p>
+
+ <input id="email" type="email"
+ placeholder="Email address" autocomplete="email">
+
+ <input id="password" type="password"
+ placeholder="Password (minimum 6 characters)"
+ autocomplete="current-password">
+
+ <button onclick="login()">Login →</button>
+ <button class="secondary" onclick="signup()">Create Account</button>
+
+ <p id="authMessage" class="message"></p>
 </section>
 
-<section id="categories" class="hidden">
-<h2 id="welcome">Choose Your Study Program</h2>
-<p>Select your nursing education category.</p>
-<div class="card blue" onclick="choose('LUMHS Nursing')"><h3>🏥 LUMHS Nursing</h3><p>For LUMHS affiliated college students</p></div>
-<div class="card green" onclick="choose('Pakistan Nursing')"><h3>🇵🇰 Pakistan Nursing</h3><p>For nursing students across Pakistan</p></div>
-<div class="card purple" onclick="choose('International Nursing')"><h3>🌍 International Nursing</h3><p>For students worldwide</p></div>
-<button class="back" onclick="logout()">Logout</button>
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+ <div class="panel">
+  <h2 id="welcome">Welcome, Future Nurse! 🎓</h2>
+  <p>Select your nursing education program.</p>
+  <button class="logout" onclick="logout()">Logout</button>
+ </div>
+
+ <div class="card blue" onclick="selectProgram('LUMHS Nursing')">
+  <h2>🏥 LUMHS Nursing</h2>
+  <p>For LUMHS affiliated college students</p>
+ </div>
+
+ <div class="card green" onclick="selectProgram('Pakistan Nursing')">
+  <h2>🇵🇰 Pakistan Nursing</h2>
+  <p>For nursing students across Pakistan</p>
+ </div>
+
+ <div class="card purple" onclick="selectProgram('International Nursing')">
+  <h2>🌍 International Nursing</h2>
+  <p>For students worldwide</p>
+ </div>
 </section>
 
-<section id="semesters" class="hidden">
-<button class="back" onclick="show('categories')">← Back</button>
-<h2 id="program"></h2><p>Select your academic semester.</p>
-<div class="grid" id="semesterGrid"></div>
+<!-- SEMESTERS -->
+<section id="semesters" class="hidden panel">
+ <button class="secondary" onclick="showPage('dashboard')">← Back</button>
+ <h2 id="programTitle">Select Semester</h2>
+ <p>Choose your academic semester.</p>
+ <div id="semesterList"></div>
 </section>
 
-<section id="subjects" class="hidden">
-<button class="back" onclick="show('semesters')">← Back</button>
-<h2 id="semesterTitle"></h2><p>Select your subject.</p>
-<div class="grid" id="subjectGrid"></div>
+<!-- SUBJECTS -->
+<section id="subjects" class="hidden panel">
+ <button class="secondary" onclick="showPage('semesters')">← Back</button>
+ <h2 id="semesterTitle">Subjects</h2>
+ <p>Select your subject.</p>
+ <div id="subjectList"></div>
 </section>
 
-<section id="resources" class="hidden">
-<button class="back" onclick="show('subjects')">← Back</button>
-<h2 id="subjectTitle"></h2><p>Choose your learning resource.</p>
-<div class="card blue" onclick="resource('Study Notes')"><h3>📚 Study Notes</h3><p>Subject learning materials</p></div>
-<div class="card green" onclick="resource('MCQ Practice')"><h3>📝 MCQ Practice</h3><p>Test your knowledge</p></div>
-<div class="card purple" onclick="resource('Past Papers')"><h3>📄 Past Papers</h3><p>Prepare for examinations</p></div>
-<div class="card orange" onclick="resource('Important Questions')"><h3>⭐ Important Questions</h3><p>Short and long questions</p></div>
-<div id="notesContent"></div>
+<!-- STUDY MATERIAL -->
+<section id="resources" class="hidden panel">
+ <button class="secondary" onclick="showPage('subjects')">← Back</button>
+ <h2 id="subjectTitle">Study Material</h2>
+ <p>Choose your learning resource.</p>
+
+ <div class="resource" onclick="showUnavailable('Study Notes')">
+  📘 <strong>Study Notes</strong>
+ </div>
+
+ <div class="resource" onclick="showUnavailable('MCQ Practice')">
+  📝 <strong>MCQ Practice</strong>
+ </div>
+
+ <div class="resource" onclick="showUnavailable('Past Papers')">
+  📄 <strong>Past Papers</strong>
+ </div>
+
+ <div class="resource" onclick="showUnavailable('Important Questions')">
+  ⭐ <strong>Important Questions</strong>
+ </div>
+
+ <p id="resourceMessage" class="small"></p>
 </section>
 
 </main>
-<footer>💙 Study • Practice • Excel<br>Nursing Study Hub © 2026</footer>
+
+<footer>
+ Nursing Study Hub © 2026
+</footer>
 
 <script>
-let selectedProgram='',selectedSemester=1,selectedSubject='';
+const supabaseClient = window.supabase.createClient(
+ 'https://jtopnqlogniiiniiqjdk.supabase.co',
+ 'sb_publishable_5fjKMNoCEloTAIXF1I0C-g_svW18yoy'
+);
 
-const lumhsSubjects={
-1:['Microbiology','Biochemistry','Functional English','Fundamentals of Nursing-I','Anatomy & Physiology-I','Ideology and Constitution of Pakistan','ICT'],
-2:['Fundamentals of Nursing-II','Quantitative Reasoning-I','Anatomy & Physiology-II','Applied Nutrition','Theoretical Basis of Nursing','Islamic Studies / Ethics'],
-3:['Professional Communication Skills','Clinical Pharmacology & Drug Administration-I','Medical Surgical Nursing-I','Health Assessment-I','Pathophysiology-I'],
-4:['Applied Psychology','Medical Surgical Nursing-II','Health Assessment-II','Pathophysiology-II','Clinical Pharmacology & Drug Administration-II','Professional Ethics for Nurses'],
-5:['Civics and Community Engagement','Pediatric Health Nursing','Maternal, Neonatal and Child Health Nursing','Epidemiology','Infectious Diseases'],
-6:['Principles of Teaching & Learning','Public Health Nursing','Mental Health Nursing','Introduction to Biostatistics','Culture, Health & Society'],
-7:['Leadership & Management','Critical Care Nursing','Introduction to Nursing Research','Entrepreneurship','Elective'],
-8:['Geriatric Nursing','Trends and Issues in Health Care','Expository Writing','Elective','Clinical Practicum']
-};
+let currentProgram = '';
+let currentSemester = 1;
+let currentSubject = '';
 
-const courses={
-'Microbiology':[['Introduction to Microbiology','Definition and scope','History','Importance in nursing'],['Classification of Microorganisms','Major groups','Normal flora and pathogens'],['Bacterial Cell Structure','Shapes and arrangements','Gram-positive and Gram-negative'],['Bacterial Growth','Binary fission','Growth phases'],['Viruses','Structure','DNA and RNA viruses','Replication'],['Fungi and Protozoa','Yeasts and moulds','Common infections'],['Chain of Infection','Six links','Modes of transmission'],['Immunity','Innate and adaptive','Active and passive'],['Sterilization and Disinfection','Physical methods','Chemical methods'],['Infection Prevention','Hand hygiene','PPE','Standard precautions'],['Specimen Collection','Blood, urine, sputum','Labelling and transport'],['Lab Safety and Waste','Sharps safety','Waste segregation'],['Antimicrobials and Resistance','Antibiotics','Resistance','Nursing responsibilities']],
-'Biochemistry':[['Introduction to Biochemistry','Scope','Importance in nursing'],['Carbohydrates','Classification','Functions'],['Proteins and Amino Acids','Structure','Functions'],['Lipids','Types','Cholesterol'],['Enzymes','Classification','Factors affecting activity'],['Vitamins and Minerals','Deficiencies','Functions'],['Water and Electrolytes','Fluid balance','Sodium and potassium'],['Metabolism','Anabolism and catabolism']],
-'Functional English':[['English Communication','Verbal','Non-verbal'],['Grammar Fundamentals','Parts of speech','Articles'],['Sentence Structure','Types of sentences'],['Tenses','Present','Past','Future'],['Vocabulary','Synonyms','Medical vocabulary'],['Reading Skills','Skimming','Scanning'],['Writing Skills','Paragraph','Essay','Formal letters'],['Speaking and Listening','Pronunciation','Presentation']],
-'Fundamentals of Nursing-I':[['Introduction to Nursing','History','Roles of nurse'],['Nursing Process','Assessment','Diagnosis','Planning','Implementation','Evaluation'],['Basic Patient Care','Hygiene','Bed making'],['Vital Signs','Temperature','Pulse','Respiration','Blood pressure'],['Infection Control','Hand washing','PPE'],['Patient Safety','Fall prevention','Patient rights'],['Communication','Therapeutic communication'],['Basic Procedures','Positioning','Admission and discharge']],
-'Anatomy & Physiology-I':[['Human Body','Anatomical position','Body cavities'],['Cells and Tissues','Cell structure','Types of tissues'],['Skeletal System','Bones','Joints'],['Muscular System','Types of muscles','Contraction'],['Integumentary System','Skin structure','Functions'],['Nervous System','Neurons','CNS and PNS'],['Blood','RBC','WBC','Platelets'],['Cardiovascular System','Heart','Blood vessels','Circulation']],
-'Ideology and Constitution of Pakistan':[['Ideology of Pakistan','Two Nation Theory'],['Muslim Reformers','Sir Syed','Iqbal','Quaid-e-Azam'],['Pakistan Movement','Creation of Pakistan'],['Constitutional Development','History'],['Constitution of Pakistan','Fundamental rights'],['Citizenship','Rights and duties']],
-'ICT':[['Introduction to ICT','Uses in healthcare'],['Computer Fundamentals','Hardware','Software'],['Operating Systems','File management'],['Microsoft Word','Formatting','Tables'],['Microsoft Excel','Formulas','Charts'],['Microsoft PowerPoint','Slides'],['Internet and Email','Browsers','Email'],['ICT in Healthcare','EHR','Telehealth','Privacy']],
-'Fundamentals of Nursing-II':[['Nursing Process and Clinical Judgment','Prioritisation','Outcomes'],['Medication Administration','Rights of administration','Routes'],['Hygiene and Comfort','Bed bath','Pressure injury prevention'],['Mobility and Positioning','Body mechanics','Safe transfer'],['Fluid and Elimination','Intake output','Catheter care'],['Oxygenation','Respiratory assessment','Oxygen safety'],['Wound Care','Healing phases','Dressing'],['Perioperative Care','Pre and post operative'],['Patient Safety','Fall prevention','Incident reporting']],
-'Quantitative Reasoning-I':[['Introduction','Numerical literacy'],['Numbers','Fractions','Decimals'],['Ratios and Proportions','Unit rates'],['Percentages','Increase and decrease'],['Basic Algebra','Equations'],['Measurement','Unit conversion'],['Graphs and Data','Bar and line graphs'],['Statistics','Mean median mode'],['Probability','Risk']],
-'Anatomy & Physiology-II':[['Endocrine System','Hormones'],['Digestive System','Digestion','Absorption'],['Respiratory System','Gas exchange'],['Urinary System','Nephron','Urine formation'],['Reproductive System','Male and female'],['Lymphatic System','Immune organs'],['Special Senses','Eye','Ear'],['Nervous Integration','Autonomic system'],['Homeostasis','Temperature regulation']],
-'Applied Nutrition':[['Human Nutrition','Balanced diet'],['Carbohydrates Proteins Fats','Sources'],['Vitamins and Minerals','Deficiencies'],['Water and Fibre','Hydration'],['Energy Balance','BMI'],['Nutrition Assessment','Diet history'],['Therapeutic Diets','Liquid and soft diet'],['Lifespan Nutrition','Child to older adult'],['Malnutrition','Enteral and parenteral']],
-'Theoretical Basis of Nursing':[['Nursing Theory','Concepts and models'],['Nightingale Theory','Environment'],['Henderson Theory','Basic needs'],['Orem Theory','Self-care deficit'],['Peplau Theory','Interpersonal relations'],['Watson Theory','Human caring'],['Nursing Models','Person health environment'],['Evidence-Based Practice','Research and practice'],['Applying Theory','Reflective practice']],
-'Islamic Studies / Ethics':[['Introduction to Islamic Studies','Basic concepts'],['Ethics in Healthcare','Professional ethics'],['Medical Ethics','Patient rights','Confidentiality']],
-'Professional Communication Skills':[['Introduction to Professional Communication','Importance in nursing','Verbal and non-verbal'],['Therapeutic Communication','Listening','Empathy','Open-ended questions'],['Communication Barriers','Language','Anxiety','Culture'],['Nurse-Patient Relationship','Trust','Confidentiality'],['Team Communication','SBAR technique','Handover'],['Documentation and Reporting','Nursing notes','Incident report'],['Patient Education Communication','Health teaching','Teach-back method'],['Conflict Resolution','Assertiveness','Professional behaviour']],
-'Clinical Pharmacology & Drug Administration-I':[['Introduction to Pharmacology','Drug sources','Pharmacokinetics','Pharmacodynamics'],['Drug Administration Principles','Rights of administration','Routes of drugs'],['Dosage Calculation','Formulas','IV drip rate'],['Antibiotics','Classification','Nursing responsibilities'],['Analgesics and Antipyretics','Paracetamol','NSAIDs','Opioids'],['Cardiovascular Drugs','Antihypertensives','Diuretics'],['Respiratory Drugs','Bronchodilators','Inhalers'],['Drug Safety','Side effects','Allergy','Adverse reactions']],
-'Medical Surgical Nursing-I':[['Introduction to Medical Surgical Nursing','Roles of nurse','Perioperative care'],['Fluid and Electrolyte Disorders','Dehydration','IV therapy'],['Respiratory Disorders','Asthma','COPD','Pneumonia','TB'],['Cardiovascular Disorders','Hypertension','Heart failure','MI'],['Gastrointestinal Disorders','Peptic ulcer','Hepatitis','Appendicitis'],['Renal Disorders','UTI','Renal failure'],['Diabetes Mellitus','Types','Insulin','Complications'],['Pre and Post Operative Care','Checklist','Wound care']],
-'Health Assessment-I':[['Introduction to Health Assessment','Types of assessment','Health history'],['Assessment Techniques','Inspection','Palpation','Percussion','Auscultation'],['Vital Signs Assessment','Temperature','Pulse','BP','Respiration'],['General Survey','Appearance','Nutrition','Mental status'],['Head and Neck Assessment','Eyes','Ears','Thyroid'],['Respiratory Assessment','Chest inspection','Breath sounds'],['Cardiovascular Assessment','Heart sounds','Edema','Pulses'],['Abdominal Assessment','Inspection','Auscultation','Palpation']],
-'Pathophysiology-I':[['Introduction to Pathophysiology','Disease process','Homeostasis'],['Cell Injury and Adaptation','Atrophy','Hypertrophy','Necrosis'],['Inflammation and Healing','Acute inflammation','Wound healing'],['Fluid and Electrolyte Imbalance','Edema','Dehydration'],['Acid-Base Imbalance','Acidosis','Alkalosis'],['Immune Disorders','Hypersensitivity','Autoimmune'],['Infection Pathophysiology','Fever','Sepsis'],['Shock','Types of shock','Stages']]
-};
+const pages = [
+ 'login','dashboard','semesters','subjects','resources'
+];
 
-function show(id){
-  ['login','categories','semesters','subjects','resources'].forEach(x=>{
-    document.getElementById(x).classList.add('hidden');
-  });
-  document.getElementById(id).classList.remove('hidden');
-  window.scrollTo(0,0);
+function showPage(id){
+ pages.forEach(page=>{
+  document.getElementById(page).classList.add('hidden');
+ });
+ document.getElementById(id).classList.remove('hidden');
+ window.scrollTo(0,0);
 }
-function login(){
-  const name=document.getElementById('student').value.trim();
-  if(!name){alert('Pehle apna naam likho');return;}
-  localStorage.setItem('nursingStudentName',name);
-  document.getElementById('welcome').textContent='Welcome, '+name+' 👋';
-  show('categories');
+
+async function login(){
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ const msg=document.getElementById('authMessage');
+
+ if(!email||!password){
+  msg.textContent='Please enter email and password.';
+  return;
+ }
+
+ msg.textContent='Logging in...';
+
+ const {data,error}=await supabaseClient.auth.signInWithPassword({
+  email,password
+ });
+
+ if(error){
+  msg.textContent=error.message;
+  return;
+ }
+
+ openDashboard(data.user);
 }
-function logout(){
-  localStorage.removeItem('nursingStudentName');
-  document.getElementById('student').value='';
-  show('login');
-}
-function choose(program){
-  selectedProgram=program;
-  document.getElementById('program').textContent=program;
-  const grid=document.getElementById('semesterGrid');
-  grid.innerHTML='';
-  for(let i=1;i<=8;i++){
-    const soon=i>=4?' • Coming Soon':'';
-    grid.innerHTML+='<div class="sem" onclick="openSemester('+i+')"><strong>Semester '+i+'</strong><span>'+lumhsSubjects[i].length+' Subjects'+soon+'</span></div>';
+
+async function signup(){
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ const msg=document.getElementById('authMessage');
+
+ if(!email||!password){
+  msg.textContent='Please enter email and password.';
+  return;
+ }
+
+ if(password.length<6){
+  msg.textContent='Password must be at least 6 characters.';
+  return;
+ }
+
+ msg.textContent='Creating account...';
+
+ const {data,error}=await supabaseClient.auth.signUp({
+  email,
+  password,
+  options:{
+   emailRedirectTo:location.origin+location.pathname
   }
-  show('semesters');
-}
-function openSemester(sem){
-  selectedSemester=sem;
-  document.getElementById('semesterTitle').textContent='Semester '+sem;
-  const grid=document.getElementById('subjectGrid');
-  grid.innerHTML='';
-  lumhsSubjects[sem].forEach(function(s){
-    grid.innerHTML+='<div class="subject" onclick="openSubject(this.dataset.s)" data-s="'+s.replace(/"/g,'&quot;')+'"><span>📘</span><strong>'+s+'</strong></div>';
-  });
-  show('subjects');
-}
-function openSubject(subject){
-  selectedSubject=subject;
-  document.getElementById('subjectTitle').textContent=subject;
-  document.getElementById('notesContent').innerHTML='';
-  show('resources');
-}
-function resource(type){
-  const box=document.getElementById('notesContent');
-  if(type!=='Study Notes' || selectedSemester>=4 || !courses[selectedSubject]){
-    box.innerHTML='<div class="panel"><h3>'+type+'</h3><p>🚧 Coming Soon</p></div>';
-    return;
-  }
-  box.innerHTML=courses[selectedSubject].map(function(u,i){
-    return '<details class="lesson"><summary><strong>📦 Unit '+(i+1)+': '+u[0]+'</strong></summary><ul>'+
-      u.slice(1).map(function(t){return '<li>'+t+'</li>';}).join('')+
-      '</ul></details>';
-  }).join('');
-}
-window.onload=function(){
-  const saved=localStorage.getItem('nursingStudentName');
-  if(saved){
-    document.getElementById('welcome').textContent='Welcome, '+saved+' 👋';
-    show('categories');
-  }
-};
-</script>
-</body>
-</html>ption'],['Respiratory System','Gas exchange'],['Urinary System','Nephron','Urine formation'],['Reproductive System','Male and female'],['Lymphatic System','Immune organs'],['Special Senses','Eye','Ear'],['Nervous Integration','Autonomic system'],['Homeostasis','Temperature regulation']],
-'Applied Nutrition':[['Human Nutrition','Balanced diet'],['Carbohydrates Proteins Fats','Sources'],['Vitamins and Minerals','Deficiencies'],['Water and Fibre','Hydration'],['Energy Balance','BMI'],['Nutrition Assessment','Diet history'],['Therapeutic Diets','Liquid and soft diet'],['Lifespan Nutrition','Child to older adult'],['Malnutrition','Enteral and parenteral']],
-'Theoretical Basis of Nursing':[['Nursing Theory','Concepts and models'],['Nightingale Theory','Environment'],['Henderson Theory','Basic needs'],['Orem Theory','Self-care deficit'],['Peplau Theory','Interpersonal relations'],['Watson Theory','Human caring'],['Nursing Models','Person health environment'],['Evidence-Based Practice','Research and practice'],['Applying Theory','Reflective practice']],
-'Islamic Studies / Ethics':[['Introduction to Islamic Studies','Basic concepts'],['Ethics in Healthcare','Professional ethics'],['Medical Ethics','Patient rights','Confidentiality']]
-};
+ });
 
-function show(id){
-  ['login','categories','semesters','subjects','resources'].forEach(x=>{
-    document.getElementById(x).classList.add('hidden');
-  });
-  document.getElementById(id).classList.remove('hidden');
-  window.scrollTo(0,0);
-}
-function login(){
-  const name=document.getElementById('student').value.trim();
-  if(!name){alert('Pehle apna naam likho');return;}
-  localStorage.setItem('studentName',name);
-  document.getElementById('welcome').textContent='Welcome, '+name+' 👋';
-  show('categories');
-}
-function logout(){
-  localStorage.removeItem('studentName');
-  document.getElementById('student').value='';
-  show('login');
-}
-function choose(program){
-  selectedProgram=program;
-  document.getElementById('program').textContent=program;
-  const grid=document.getElementById('semesterGrid');
-  grid.innerHTML='';
-  for(let i=1;i<=8;i++){
-    const soon=i>=3?' • Coming Soon':'';
-    grid.innerHTML+='<div class="sem" onclick="openSemester('+i+')"><strong>Semester '+i+'</strong><span>'+lumhsSubjects[i].length+' Subjects'+soon+'</span></div>';
-  }
-  show('semesters');
-}
-function openSemester(sem){
-  selectedSemester=sem;
-  document.getElementById('semesterTitle').textContent='Semester '+sem;
-  const grid=document.getElementById('subjectGrid');
-  grid.innerHTML='';
-  lumhsSubjects[sem].forEach(function(s){
-    grid.innerHTML+='<div class="subject" onclick="openSubject(this.dataset.s)" data-s="'+s.replace(/"/g,'&quot;')+'"><span>📘</span><strong>'+s+'</strong></div>';
-  });
-  show('subjects');
-}
-function openSubject(subject){
-  selectedSubject=subject;
-  document.getElementById('subjectTitle').textContent=subject;
-  document.getElementById('notesContent').innerHTML='';
-  show('resources');
-}
-function resource(type){
-  const box=document.getElementById('notesContent');
-  if(type!=='Study Notes' || selectedSemester>=3 || !courses[selectedSubject]){
-    box.innerHTML='<div class="panel"><h3>'+type+'</h3><p>🚧 Coming Soon</p></div>';
-    return;
-  }
-  box.innerHTML=courses[selectedSubject].map(function(u,i){
-    return '<div class="lesson"><h3>Unit '+(i+1)+': '+u[0]+'</h3><ul>'+
-      u.slice(1).map(function(t){return '<li>'+t+'</li>';}).join('')+
-      '</ul></div>';
-  }).join('');
-}
-window.onload=function(){
-  const saved=localStorage.getItem('studentName');
-  if(saved){
-    document.getElementById('welcome').textContent='Welcome, '+saved+' 👋';
-    show('categories');
-  }
-};
-</script>
-</body>
-</html>ption'],['Respiratory System','Gas exchange'],['Urinary System','Nephron','Urine formation'],['Reproductive System','Male and female'],['Lymphatic System','Immune organs'],['Special Senses','Eye','Ear'],['Nervous Integration','Autonomic system'],['Homeostasis','Temperature regulation']],
-'Applied Nutrition':[['Human Nutrition','Balanced diet'],['Carbohydrates Proteins Fats','Sources'],['Vitamins and Minerals','Deficiencies'],['Water and Fibre','Hydration'],['Energy Balance','BMI'],['Nutrition Assessment','Diet history'],['Therapeutic Diets','Liquid and soft diet'],['Lifespan Nutrition','Child to older adult'],['Malnutrition','Enteral and parenteral']],
-'Theoretical Basis of Nursing':[['Nursing Theory','Concepts and models'],['Nightingale Theory','Environment'],['Henderson Theory','Basic needs'],['Orem Theory','Self-care deficit'],['Peplau Theory','Interpersonal relations'],['Watson Theory','Human caring'],['Nursing Models','Person health environment'],['Evidence-Based Practice','Research and practice'],['Applying Theory','Reflective practice']],
-'Islamic Studies / Ethics':[['Introduction to Islamic Studies','Basic concepts'],['Ethics in Healthcare','Professional ethics'],['Medical Ethics','Patient rights','Confidentiality']],
+ if(error){
+  msg.textContent=error.message;
+  return;
+ }
 
-/* SEMESTER 3 */
-'Professional Communication Skills':[['Introduction to Professional Communication','Importance in nursing','Verbal and non-verbal'],['Therapeutic Communication','Listening','Empathy','Open-ended questions'],['Communication Barriers','Language','Anxiety','Culture'],['Nurse-Patient Relationship','Trust','Confidentiality'],['Team Communication','SBAR technique','Handover'],['Documentation and Reporting','Nursing notes','Incident report'],['Patient Education Communication','Health teaching','Teach-back method'],['Conflict Resolution','Assertiveness','Professional behaviour']],
-'Clinical Pharmacology & Drug Administration-I':[['Introduction to Pharmacology','Drug sources','Pharmacokinetics','Pharmacodynamics'],['Drug Administration Principles','Rights of administration','Routes of drugs'],['Dosage Calculation','Formulas','IV drip rate'],['Antibiotics','Classification','Nursing responsibilities'],['Analgesics and Antipyretics','Paracetamol','NSAIDs','Opioids'],['Cardiovascular Drugs','Antihypertensives','Diuretics'],['Respiratory Drugs','Bronchodilators','Inhalers'],['Drug Safety','Side effects','Allergy','Adverse reactions']],
-'Medical Surgical Nursing-I':[['Introduction to Medical Surgical Nursing','Roles of nurse','Perioperative care'],['Fluid and Electrolyte Disorders','Dehydration','IV therapy'],['Respiratory Disorders','Asthma','COPD','Pneumonia','TB'],['Cardiovascular Disorders','Hypertension','Heart failure','MI'],['Gastrointestinal Disorders','Peptic ulcer','Hepatitis','Appendicitis'],['Renal Disorders','UTI','Renal failure'],['Diabetes Mellitus','Types','Insulin','Complications'],['Pre and Post Operative Care','Checklist','Wound care']],
-'Health Assessment-I':[['Introduction to Health Assessment','Types of assessment','Health history'],['Assessment Techniques','Inspection','Palpation','Percussion','Auscultation'],['Vital Signs Assessment','Temperature','Pulse','BP','Respiration'],['General Survey','Appearance','Nutrition','Mental status'],['Head and Neck Assessment','Eyes','Ears','Thyroid'],['Respiratory Assessment','Chest inspection','Breath sounds'],['Cardiovascular Assessment','Heart sounds','Edema','Pulses'],['Abdominal Assessment','Inspection','Auscultation','Palpation']],
-'Pathophysiology-I':[['Introduction to Pathophysiology','Disease process','Homeostasis'],['Cell Injury and Adaptation','Atrophy','Hypertrophy','Necrosis'],['Inflammation and Healing','Acute inflammation','Wound healing'],['Fluid and Electrolyte Imbalance','Edema','Dehydration'],['Acid-Base Imbalance','Acidosis','Alkalosis'],['Immune Disorders','Hypersensitivity','Autoimmune'],['Infection Pathophysiology','Fever','Sepsis'],['Shock','Types of shock','Stages']]
-};
-
-function show(id){
-  ['login','categories','semesters','subjects','resources'].forEach(x=>{
-    document.getElementById(x).classList.add('hidden');
-  });
-  document.getElementById(id).classList.remove('hidden');
-  window.scrollTo(0,0);
-}
-function login(){
-  const name=document.getElementById('student').value.trim();
-  if(!name){alert('Pehle apna naam likho');return;}
-  localStorage.setItem('studentName',name);
-  document.getElementById('welcome').textContent='Welcome, '+name+' 👋';
-  show('categories');
-}
-function logout(){
-  localStorage.removeItem('studentName');
-  document.getElementById('student').value='';
-  show('login');
-}
-function choose(program){
-  selectedProgram=program;
-  document.getElementById('program').textContent=program;
-  const grid=document.getElementById('semesterGrid');
-  grid.innerHTML='';
-  for(let i=1;i<=8;i++){
-    const soon=i>=4?' • Coming Soon':'';
-    grid.innerHTML+='<div class="sem" onclick="openSemester('+i+')"><strong>Semester '+i+'</strong><span>'+lumhsSubjects[i].length+' Subjects'+soon+'</span></div>';
-  }
-  show('semesters');
-}
-function openSemester(sem){
-  selectedSemester=sem;
-  document.getElementById('semesterTitle').textContent='Semester '+sem;
-  const grid=document.getElementById('subjectGrid');
-  grid.innerHTML='';
-  lumhsSubjects[sem].forEach(function(s){
-    grid.innerHTML+='<div class="subject" onclick="openSubject(this.dataset.s)" data-s="'+s.replace(/"/g,'&quot;')+'"><span>📘</span><strong>'+s+'</strong></div>';
-  });
-  show('subjects');
-}
-function openSubject(subject){
-  selectedSubject=subject;
-  document.getElementById('subjectTitle').textContent=subject;
-  document.getElementById('notesContent').innerHTML='';
-  show('resources');
-}
-function resource(type){
-  const box=document.getElementById('notesContent');
-  if(type!=='Study Notes' || selectedSemester>=4 || !courses[selectedSubject]){
-    box.innerHTML='<div class="panel"><h3>'+type+'</h3><p>🚧 Coming Soon</p></div>';
-    return;
-  }
-  box.innerHTML=courses[selectedSubject].map(function(u,i){
-    return '<div class="lesson"><h3>Unit '+(i+1)+': '+u[0]+'</h3><ul>'+
-      u.slice(1).map(function(t){return '<li>'+t+'</li>';}).join('')+
-      '</ul></div>';
-  }).join('');
-}
-window.onload=function(){
-  const saved=localStorage.getItem('studentName');
-  if(saved){
-    document.getElementById('welcome').textContent='Welcome, '+saved+' 👋';
-    show('categories');
-  }
-};
-</script>
-</body>
-</html>,'Importance in nursing','Chemical basis of life'],
-['Carbohydrates','Definition and classification','Functions of carbohydrates','Clinical importance'],
-['Proteins and Amino Acids','Structure of amino acids','Classification of proteins','Functions of proteins'],
-['Lipids','Types of lipids','Functions of lipids','Cholesterol'],
-['Enzymes','Definition','Classification','Factors affecting enzyme activity'],
-['Vitamins and Minerals','Fat-soluble vitamins','Water-soluble vitamins','Mineral deficiencies'],
-['Water and Electrolytes','Body water distribution','Sodium and potassium','Fluid balance'],
-['Metabolism','Anabolism and catabolism','Energy production','Metabolic pathways']
-],
-
-'Fundamentals of Nursing-I':[
-['Introduction to Nursing','Definition of nursing','History of nursing','Nursing roles','Qualities of a professional nurse'],
-['Nursing Process','Assessment','Nursing diagnosis','Planning','Implementation and evaluation'],
-['Basic Patient Care','Personal hygiene','Bathing and grooming','Oral care','Bed making'],
-['Vital Signs','Body temperature','Pulse','Respiration','Blood pressure','Documentation'],
-['Infection Control','Hand washing','Personal protective equipment','Aseptic techniques'],
-['Patient Safety','Patient identification','Fall prevention','Patient rights'],
-['Communication in Nursing','Nurse-patient relationship','Therapeutic communication','Confidentiality'],
-['Basic Nursing Procedures','Patient positioning','Moving patients','Admission and discharge']
-],
-
-'Anatomy & Physiology-I':[
-['Introduction to Human Body','Anatomy and physiology','Levels of organization','Anatomical position','Body planes and cavities'],
-['Cells and Tissues','Cell structure','Cell functions','Types of tissues'],
-['Skeletal System','Functions of skeleton','Types of bones','Axial skeleton','Joints'],
-['Muscular System','Types of muscles','Muscle structure','Muscle contraction'],
-['Integumentary System','Structure of skin','Functions of skin','Temperature regulation'],
-['Nervous System','Neurons','Central nervous system','Peripheral nervous system'],
-['Blood','Components of blood','Red blood cells','White blood cells','Platelets'],
-['Cardiovascular System','Heart structure','Blood vessels','Circulation']
-],
-
-'Functional English':[
-['English Communication','Importance of communication','Verbal communication','Non-verbal communication'],
-['Grammar Fundamentals','Parts of speech','Nouns and pronouns','Verbs and adjectives','Articles and prepositions'],
-['Sentence Structure','Types of sentences','Subject and predicate','Sentence correction'],
-['Tenses','Present tense','Past tense','Future tense'],
-['Vocabulary Development','Synonyms and antonyms','Word formation','Medical vocabulary'],
-['Reading Skills','Skimming','Scanning','Reading comprehension'],
-['Writing Skills','Paragraph writing','Essay writing','Formal letters'],
-['Speaking and Listening','Pronunciation','Listening comprehension','Presentation skills']
-],
-
-'Fundamentals of Nursing-II':[
-['Nursing Process and Clinical Judgment','Assessment and data collection','Nursing diagnoses and prioritisation','Planning measurable outcomes','Implementation and evaluation'],
-['Medication Administration Principles','Medication safety','Patient identification','Routes of medication administration','Documentation and monitoring'],
-['Hygiene and Comfort','Personal hygiene','Bed bath and oral care','Pressure injury prevention','Privacy and dignity'],
-['Mobility and Patient Positioning','Body mechanics','Range-of-motion exercises','Patient positioning','Safe transfer and ambulation'],
-['Fluid Balance and Elimination','Fluid intake and output','Urinary elimination','Bowel elimination','Abnormal findings'],
-['Oxygenation and Respiratory Care','Factors affecting oxygenation','Respiratory assessment','Deep breathing exercises','Oxygen safety'],
-['Wound Care','Phases of wound healing','Wound assessment','Dressing principles','Skin integrity'],
-['Patient Safety','Fall prevention','Patient identification','Incident reporting','Quality care']
-],
-
-'Applied Nutrition':[
-['Introduction to Nutrition','Definition and importance','Macronutrients and micronutrients','Balanced diet','Food groups'],
-['Carbohydrates, Proteins and Fats','Functions of carbohydrates','Protein sources','Dietary fats','Healthy meal planning'],
-['Vitamins and Minerals','Fat-soluble vitamins','Water-soluble vitamins','Major minerals','Deficiency disorders'],
-['Water and Fibre','Functions of water','Hydration','Dietary fibre','Digestive health'],
-['Nutrition Assessment','Dietary history','Anthropometric measurements','Nutrition risk','Patient assessment'],
-['Therapeutic Diets','Liquid diets','Soft diets','Diabetic diet principles','Heart healthy diets'],
-['Nutrition Across the Lifespan','Infant nutrition','Child nutrition','Pregnancy nutrition','Older adult nutrition']
-],
-
-'Theoretical Basis of Nursing':[
-['Introduction to Nursing Theory','Meaning of theory','Purpose of nursing theories','Theory and practice'],
-['Florence Nightingale Theory','Environmental theory','Cleanliness','Ventilation and light','Application in nursing'],
-['Virginia Henderson Theory','Basic human needs','Patient independence','Activities of daily living'],
-['Dorothea Orem Theory','Self-care','Self-care deficit','Nursing systems'],
-['Hildegard Peplau Theory','Interpersonal relations','Therapeutic communication','Nurse-patient relationship'],
-['Jean Watson Theory','Human caring','Compassion','Patient dignity','Caring practices'],
-['Evidence-Based Nursing','Clinical evidence','Research and practice','Patient preferences','Quality improvement']
-]
-};
-
-function show(id){
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-window.scrollTo({top:0,behavior:'smooth'});
+ if(data.session){
+  openDashboard(data.user);
+ }else{
+  msg.textContent='Account created! Please check your email and confirm your account.';
+ }
 }
 
-function login(){
-const name=document.getElementById('student').value.trim();
-if(!name){
-document.getElementById('loginError').textContent='Please enter your name first.';
-return;
-}
-studentName=name;
-try{localStorage.setItem('nursingStudentName',name)}catch(e){}
-document.getElementById('welcome').textContent='Welcome, '+name+'! Choose Your Study Program';
-document.getElementById('loginError').textContent='';
-show('categories');
+function openDashboard(user){
+ document.getElementById('welcome').textContent=
+  'Welcome, '+user.email+'! 🎓';
+ showPage('dashboard');
 }
 
-function choose(program){
-selectedProgram=program;
-document.getElementById('program').textContent=program;
-const grid=document.getElementById('semesterGrid');
-grid.innerHTML='';
-for(let i=1;i<=8;i++){
-grid.innerHTML+=`
-<div class="sem" onclick="openSemester(${i})">
-<strong>Semester ${i}</strong>
-<span>Explore subjects →</span>
-</div>`;
+async function logout(){
+ await supabaseClient.auth.signOut();
+ document.getElementById('email').value='';
+ document.getElementById('password').value='';
+ document.getElementById('authMessage').textContent='';
+ showPage('login');
 }
-show('semesters');
+
+function selectProgram(program){
+ currentProgram=program;
+ document.getElementById('programTitle').textContent=
+  '📚 '+program;
+
+ const list=document.getElementById('semesterList');
+ list.innerHTML='';
+
+ for(let i=1;i<=8;i++){
+  const item=document.createElement('div');
+  item.className='sem';
+  item.innerHTML=
+   '<strong>📘 Semester '+i+'</strong>'+
+   '<span class="small">Open subjects →</span>';
+
+  item.onclick=()=>openSemester(i);
+  list.appendChild(item);
+ }
+
+ showPage('semesters');
 }
 
 function openSemester(number){
-selectedSemester=number;
-document.getElementById('semesterTitle').textContent=
-selectedProgram+' - Semester '+number;
-const grid=document.getElementById('subjectGrid');
-grid.innerHTML='';
-const subjects=lumhsSubjects[number]||[];
-subjects.forEach(subject=>{
-grid.innerHTML+=`
-<div class="subject" onclick="openSubject(${JSON.stringify(subject).replace(/"/g,'&quot;')})">
-<span>📖</span>
-<strong>${subject}</strong>
-</div>`;
-});
-show('subjects');
+ currentSemester=number;
+
+ document.getElementById('semesterTitle').textContent=
+  currentProgram+' - Semester '+number;
+
+ const list=document.getElementById('subjectList');
+ list.innerHTML='';
+
+ for(let i=1;i<=6;i++){
+  const item=document.createElement('div');
+  item.className='subject';
+  item.innerHTML=
+   '<strong>📖 Subject '+i+'</strong>'+
+   '<span class="small">Study material →</span>';
+
+  item.onclick=()=>openSubject('Subject '+i);
+  list.appendChild(item);
+ }
+
+ showPage('subjects');
 }
 
 function openSubject(subject){
-selectedSubject=subject;
-document.getElementById('subjectTitle').textContent=subject;
-document.getElementById('notesContent').innerHTML='';
-document.getElementById('resourceOptions').classList.remove('hidden');
-show('resources');
+ currentSubject=subject;
+
+ document.getElementById('subjectTitle').textContent=
+  '📚 '+subject;
+
+ document.getElementById('resourceMessage').textContent='';
+ showPage('resources');
 }
 
-function getLessons(){
-if(courses[selectedSubject])return courses[selectedSubject];
-
-return [
-['Introduction to '+selectedSubject,'Definition and introduction','Meaning and scope','Importance in nursing practice','Basic concepts'],
-['Basic Concepts and Principles','Important definitions','Main principles','Types and classification','Clinical importance'],
-['Structure and Functions','Basic structure','Major components','Functions and responsibilities','Related concepts'],
-['Assessment and Observation','Patient assessment','History taking','Signs and symptoms','Documentation'],
-['Causes and Risk Factors','Common causes','Risk factors','Preventive measures','Nursing observations'],
-['Signs and Symptoms','Common signs','Clinical symptoms','Complications','Early recognition'],
-['Diagnosis and Investigations','Assessment methods','Laboratory investigations','Diagnostic procedures','Interpretation basics'],
-['Management and Treatment','Treatment principles','Medical management','Nursing interventions','Patient monitoring'],
-['Nursing Responsibilities','Patient safety','Communication','Patient education','Documentation'],
-['Prevention and Health Education','Health promotion','Disease prevention','Patient counselling','Community awareness']
-];
+function showUnavailable(resource){
+ document.getElementById('resourceMessage').textContent=
+  resource+' will be added soon. Study material is not available yet.';
 }
 
-function explainTopic(topic){
-return topic+' is an important part of '+selectedSubject+
-'. Nursing students should understand its definition, principles, clinical importance and application in patient care. Review your class textbook and instructor guidance for detailed explanations.';
-}
-
-function resource(type){
-document.getElementById('resourceOptions').classList.add('hidden');
-const box=document.getElementById('notesContent');
-box.innerHTML='';
-const lessons=getLessons();
-
-if(type==='Study Notes'){
-let html='<div class="panel notes"><h2>📚 '+selectedSubject+' - Study Notes</h2>';
-html+='<p><span class="note-tag">Semester '+selectedSemester+'</span><span class="note-tag">Study Material</span></p>';
-lessons.forEach((lesson,i)=>{
-html+=`
-<div class="lesson">
-<h3 style="color:${['#1769db','#07975e','#7539d5','#ef8130'][i%4]}">
-${i+1}. ${lesson[0]}
-</h3>
-<p><strong>Introduction:</strong> ${explainTopic(lesson[0])}</p>
-<h4>Topics to Study</h4><ul>`;
-lesson.slice(1).forEach(topic=>{
-html+='<li><strong>'+topic+':</strong> '+explainTopic(topic)+'</li>';
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(session){
+  openDashboard(session.user);
+ }else if(event==='SIGNED_OUT'){
+  showPage('login');
+ }
 });
-html+='</ul><p><strong>Nursing Connection:</strong> Relate this topic to patient care, safety, communication and professional nursing responsibilities.</p></div>';
-});
-html+='<p><strong>Study reminder:</strong> Verify detailed clinical procedures and medicine-related information with your approved textbooks and teachers.</p></div>';
-box.innerHTML=html;
-}
 
-else if(type==='MCQ Practice'){
-let questions=[
-['What is the primary goal of nursing care?',['Patient safety and health','Only paperwork','Avoiding communication','Ignoring patient needs'],0],
-['Which process is used to organise nursing care?',['Nursing process','Guessing','Random selection','None of these'],0],
-['Why is documentation important?',['Continuity and communication of care','To waste time','To replace assessment','None of these'],0],
-['What should a nurse do before a procedure?',['Verify patient identity and explain the procedure','Ignore patient identity','Skip preparation','Avoid hand hygiene'],0],
-['Which is an important professional nursing quality?',['Compassion and responsibility','Carelessness','Disrespect','Dishonesty'],0]
-];
-let html='<div class="panel"><h2>📝 MCQ Practice - '+selectedSubject+'</h2><p>Choose an answer and reveal the correct option.</p>';
-questions.forEach((q,i)=>{
-html+=`<div class="lesson"><h3>${i+1}. ${q[0]}</h3>`;
-q[1].forEach((option,j)=>{
-html+=`<p>${String.fromCharCode(65+j)}. ${option}</p>`;
-});
-html+=`<button onclick="document.getElementById('answer${i}').classList.toggle('hidden')">Show Answer</button><div id="answer${i}" class="answer hidden">Correct Answer: ${q[1][q[2]]}</div></div>`;
-});
-html+='</div>';
-box.innerHTML=html;
-}
+(async function restoreSession(){
+ const {data,error}=await supabaseClient.auth.getSession();
 
-else if(type==='Past Papers'){
-let html='<div class="panel"><h2>📄 Practice Past Paper</h2><p><strong>Subject:</strong> '+selectedSubject+'</p><h3>Short Questions</h3><ol>';
-lessons.slice(0,8).forEach(lesson=>{
-html+='<li>Define and explain '+lesson[0]+'.</li>';
-});
-html+='</ol><h3>Long Questions</h3><ol>';
-lessons.slice(0,5).forEach(lesson=>{
-html+='<li>Discuss '+lesson[0]+' with suitable examples and nursing applications.</li>';
-});
-html+='</ol><p><strong>Note:</strong> These are practice questions, not verified official past-paper questions.</p></div>';
-box.innerHTML=html;
-}
-
-else if(type==='Important Questions'){
-let html='<div class="panel"><h2>⭐ Important Questions</h2><h3>Short Questions</h3><ol>';
-lessons.forEach(lesson=>{
-html+='<li>What is '+lesson[0]+'?</li>';
-});
-html+='</ol><h3>Long Questions</h3><ol>';
-lessons.slice(0,6).forEach(lesson=>{
-html+='<li>Explain '+lesson[0]+' and discuss its importance in nursing.</li>';
-});
-html+='</ol></div>';
-box.innerHTML=html;
-}
-
-window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function returnResources(){
-document.getElementById('notesContent').innerHTML='';
-document.getElementById('resourceOptions').classList.remove('hidden');
-}
-
-
-window.addEventListener('DOMContentLoaded',()=>{
-try{
-const saved=localStorage.getItem('nursingStudentName');
-if(saved){
-studentName=saved;
-document.getElementById('student').value=saved;
-document.getElementById('welcome').textContent=
-'Welcome, '+saved+'! Choose Your Study Program';
-show('categories');
-}
-}catch(e){}
-});
+ if(!error&&data.session){
+  openDashboard(data.session.user);
+ }else{
+  showPage('login');
+ }
+})();
 </script>
+
 </body>
 </html>
-
