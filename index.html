@@ -210,6 +210,155 @@ if(!notes){content.innerHTML='<div class="panel"><h2>'+selectedSubject+'</h2><p>
 let html='<button class="back" onclick="backToResources()">← Back to Resources</button><h2>'+selectedSubject+' – Study Notes</h2><p>Semester '+selectedSemester+' | Nursing Study Hub</p>';
 notes.forEach((lesson,index)=>{html+='<div class="lesson"><h3>📘 Lecture '+(index+1)+': '+lesson[0]+'</h3><ul>'+lesson.slice(1).map(topic=>'<li>'+topic+'</li>').join('')+'</ul><button onclick="openLesson('+index+')">Open Lecture →</button></div>';});content.innerHTML=html;
 }
+
+const subjectGuides={
+'Biochemistry':{
+intro:'Biochemistry explains the chemical substances and reactions that keep the human body alive. Nurses use this knowledge to understand laboratory results, nutrition, fluid balance, medicines and changes caused by illness.',
+application:'Nursing application: connect laboratory findings with the patient’s condition, nutrition, hydration, prescribed treatment and clinical observations. Never interpret a result in isolation; consider symptoms, reference ranges and local protocols.',
+key:'Relate each biochemical process to normal body function and to what may change during illness.'
+},
+'Functional English':{
+intro:'Functional English develops the reading, writing, speaking and listening skills needed for safe study and professional communication. Clear language supports accurate handovers, documentation, patient education and teamwork.',
+application:'Nursing application: use simple, respectful language with patients, listen without interruption, confirm understanding, and write factual, clear and timely clinical notes according to institutional policy.',
+key:'Choose language that is clear, accurate, respectful, audience-appropriate and free from unnecessary jargon.'
+},
+'Fundamentals of Nursing-I':{
+intro:'Fundamentals of Nursing introduces the principles, values and basic skills that support safe, compassionate and evidence-informed patient care. Students should practise skills only under appropriate supervision and follow institutional procedures.',
+application:'Nursing application: protect dignity, obtain consent, identify the patient correctly, perform hand hygiene, explain procedures, observe the patient and document care accurately. Follow instructor guidance and facility policy.',
+key:'Safety, dignity, consent, infection prevention, communication and accurate documentation are central to every nursing activity.'
+},
+'Anatomy & Physiology-I':{
+intro:'Anatomy is the study of body structures, while physiology explains how those structures function. Studying both together helps nurses understand normal findings and recognise changes that may require assessment or escalation.',
+application:'Nursing application: use knowledge of normal structure and function when observing vital signs, circulation, movement, skin, neurological responses and blood-related findings. Report unexpected changes promptly.',
+key:'Structure and function are linked; normal physiology provides the baseline for recognising abnormal findings.'
+},
+'Ideology and Constitution of Pakistan':{
+intro:'This subject explores the historical ideas, political developments and constitutional principles that shaped Pakistan. It also introduces citizenship, fundamental rights, public institutions and civic responsibilities.',
+application:'Professional connection: nurses serve diverse communities and should understand citizenship, equality, lawful public institutions, respectful participation and the rights and responsibilities that support social wellbeing.',
+key:'Study historical events in context and distinguish constitutional principles, citizens’ rights and civic responsibilities.'
+},
+'ICT':{
+intro:'Information and Communication Technology (ICT) covers digital tools used to create, store, process and communicate information. In healthcare, appropriate ICT use can support documentation, coordination, learning and access to services.',
+application:'Nursing application: protect passwords, verify information, use approved systems, maintain patient confidentiality, check recipients before sending messages and follow workplace rules for electronic records.',
+key:'Digital information must be accurate, secure, confidential, accessible only to authorised people and used responsibly.'
+}
+};
+const topicExplanations={
+'definition and scope':'Begin with a precise definition, then identify what the field includes and what it does not. Understanding its scope helps students organise later concepts and use correct terminology.',
+'importance in nursing':'This knowledge supports safe assessment, sound clinical reasoning, patient education and communication with the healthcare team. Nurses apply it alongside current evidence and local policy.',
+'chemical basis of life':'The body is made of atoms and molecules that interact through chemical bonds and reactions. Water, ions and organic molecules form cells and allow energy transfer, structure and regulation.',
+'functions of carbohydrates':'Carbohydrates are an important energy source. Glucose is used by cells to produce ATP, while glycogen stores glucose mainly in the liver and skeletal muscles.',
+'classification':'Classification groups items by shared features. It makes complex information easier to compare, remember and apply; learn both the basis of each group and examples.',
+'functions of proteins':'Proteins provide structure and perform many tasks, including enzyme activity, transport, immune defence, movement and regulation. Their functions depend on their amino-acid sequence and three-dimensional shape.',
+'structure of amino acids':'Amino acids contain an amino group, a carboxyl group, a hydrogen atom and a variable side chain attached to a central carbon. Side-chain properties influence how proteins fold and function.',
+'types of lipids':'Lipids include triglycerides, phospholipids and sterols. They differ in structure and function, but many are poorly soluble in water and are important in membranes, energy storage and signalling.',
+'cholesterol':'Cholesterol is a sterol needed for cell membranes and the synthesis of steroid hormones, bile acids and vitamin D. Blood lipid assessment considers the overall cardiovascular risk profile, not one value alone.',
+'enzymes':'Enzymes are biological catalysts that speed reactions by lowering activation energy. They are not consumed by the reaction and usually act on particular substrates.',
+'factors affecting enzyme activity':'Temperature, pH, substrate concentration, enzyme concentration and inhibitors can alter enzyme activity. Extreme conditions may change an enzyme’s shape and reduce its function.',
+'vitamins':'Vitamins are organic micronutrients needed in small amounts for normal metabolism, growth and tissue maintenance. Deficiency and excess can both cause harm, so supplementation should follow clinical guidance.',
+'mineral deficiencies':'Minerals support functions such as oxygen transport, nerve signalling, muscle contraction and bone health. Deficiency symptoms vary by mineral and must be assessed with history and appropriate investigations.',
+'body water distribution':'Water is found inside cells and in extracellular spaces, including plasma and interstitial fluid. Distribution is influenced by membranes, electrolytes and osmotic forces.',
+'sodium and potassium':'Sodium is the main extracellular cation and potassium the main intracellular cation. Their gradients are essential for nerve impulses, muscle function and fluid balance; abnormal levels can be dangerous.',
+'fluid balance':'Fluid balance reflects intake, output and shifts between body compartments. Nurses monitor trends such as intake/output, weight, oedema, mucous membranes and prescribed laboratory tests.',
+'anabolism and catabolism':'Anabolism builds larger molecules and usually requires energy; catabolism breaks molecules down and often releases energy. Both processes work together to maintain cells and tissues.',
+'energy production':'Cells transfer energy from nutrients into ATP through pathways including glycolysis, the citric acid cycle and oxidative phosphorylation. Oxygen availability and cell condition affect energy production.',
+'importance of communication':'Effective communication reduces misunderstanding and supports learning, relationships and teamwork. The message should be accurate, respectful and suited to the listener’s language and needs.',
+'verbal communication':'Verbal communication uses spoken or written words. Tone, pace, vocabulary and clarity affect meaning; confirm important information rather than assuming it was understood.',
+'non-verbal communication':'Facial expression, posture, gestures, eye contact and personal space can influence communication. Interpret these cues in cultural and individual context rather than making assumptions.',
+'parts of speech':'Parts of speech describe the grammatical role of words, such as nouns, pronouns, verbs, adjectives, adverbs, prepositions and conjunctions. Correct use improves sentence clarity.',
+'sentence structure':'A complete sentence expresses a complete thought and usually contains a subject and a predicate. Check word order, agreement, punctuation and whether clauses are joined correctly.',
+'tenses':'Verb tense indicates when an action occurs. Consistent tense helps readers understand whether an event is current, completed or planned.',
+'synonyms and antonyms':'Synonyms have similar meanings and antonyms have opposite meanings. Choose words according to context because near-synonyms may differ in tone or exact meaning.',
+'reading comprehension':'Reading comprehension involves identifying the main idea, supporting details, purpose and meaning from context. Re-read complex passages and distinguish facts from opinions.',
+'paragraph writing':'A clear paragraph usually has one main idea, a topic sentence, supporting details and a concluding or linking sentence. Keep ideas in a logical order.',
+'listening comprehension':'Active listening means concentrating, allowing the speaker to finish, clarifying unclear points and summarising key information. In clinical settings, confirm critical instructions using approved communication procedures.',
+'definition of nursing':'Nursing combines health promotion, illness prevention, care of ill and recovering people, advocacy and support for individuals, families and communities. It requires knowledge, skill, ethics and compassion.',
+'history of nursing':'The history of nursing shows how caregiving developed into an organised profession with education, standards, research and professional accountability. Study key developments in their historical context.',
+'nursing roles':'Nurses may act as caregivers, educators, advocates, coordinators, communicators and members of the healthcare team. The scope of each role depends on qualification, law and workplace policy.',
+'assessment':'Assessment is the systematic collection and validation of subjective and objective information. It includes the patient’s history, observations, examination findings and relevant records.',
+'nursing diagnosis':'A nursing diagnosis describes a patient response or health concern that nursing care can address. It is based on assessment data and is different from a medical disease diagnosis.',
+'planning':'Planning sets priorities, measurable goals and nursing interventions with the patient where possible. Goals should be realistic, time-related and reviewed as the patient’s condition changes.',
+'implementation':'Implementation is carrying out planned nursing interventions safely, within the nurse’s competence and according to orders, evidence and institutional policy. Record care and the patient’s response.',
+'evaluation':'Evaluation compares the patient’s response with expected outcomes. Continue, modify or stop interventions as appropriate and communicate important changes to the team.',
+'personal hygiene':'Hygiene care supports comfort, skin integrity, dignity and infection prevention. Assess ability and preferences, provide privacy, encourage independence and observe for skin or oral problems.',
+'vital signs':'Temperature, pulse, respiration and blood pressure provide information about physiological status. Interpret measurements in context, use correct technique and report concerning trends promptly.',
+'body temperature':'Body temperature reflects the balance between heat production and heat loss. Measurement site, device, age, activity and environment can affect readings.',
+'pulse':'Pulse reflects arterial pressure waves produced by heart contraction. Assess rate, rhythm, strength and equality using the correct site and report abnormal findings.',
+'respiration':'Respiration includes movement of air and gas exchange. Observe rate, depth, rhythm, effort and oxygenation signs; count discreetly when appropriate.',
+'blood pressure':'Blood pressure is the force of blood against arterial walls, recorded as systolic over diastolic pressure. Correct cuff size, positioning and rest improve measurement accuracy.',
+'hand washing':'Hand hygiene is a core infection-prevention measure. Use the appropriate handwashing or alcohol-based hand-rub method at recommended moments and follow local infection-control guidance.',
+'personal protective equipment':'PPE such as gloves, gowns, masks and eye protection is selected according to anticipated exposure and transmission risk. Correct donning, removal and disposal reduce contamination.',
+'patient identification':'Use the required approved identifiers before care, medication administration, specimen collection and procedures. Never rely only on room or bed number.',
+'fall prevention':'Assess fall risk and address individual factors such as mobility, medicines, vision and environment. Keep call systems accessible, provide assistance and follow the care plan.',
+'patient rights':'Patients should be treated with dignity and respect, receive understandable information, participate in decisions and have privacy protected, subject to applicable law and policy.',
+'confidentiality':'Share patient information only with authorised people for legitimate care or legal purposes. Protect conversations, records, screens and devices from unauthorised access.',
+'patient positioning':'Positioning supports comfort, breathing, circulation, skin protection and procedures. Select positions according to the patient’s condition, assess tolerance and protect pressure areas.',
+'admission and discharge':'Admission includes identification, initial assessment, orientation and documentation. Discharge planning coordinates instructions, medicines, follow-up and support so the transition is safe.',
+'anatomical position':'The standard anatomical position is standing upright, facing forward, arms at the sides and palms facing forward. Directional terms are described from this reference position.',
+'levels of organization':'The body is organised from chemical and cellular levels to tissues, organs, organ systems and the whole organism. Each level contributes to integrated function.',
+'cell structure':'A typical human cell has a plasma membrane, cytoplasm and a nucleus. Organelles perform specialised functions such as energy production, protein synthesis and waste processing.',
+'cell functions':'Cells obtain nutrients, produce energy, communicate, grow, divide and maintain internal balance. Cell specialisation allows tissues and organs to perform distinct tasks.',
+'types of tissues':'The four primary tissue types are epithelial, connective, muscle and nervous tissue. Their structures are adapted to functions such as covering, support, movement and signalling.',
+'functions of skeleton':'The skeleton supports the body, protects organs, provides attachment for muscles, stores minerals and contains marrow involved in blood-cell production.',
+'types of bones':'Bones are commonly classified by shape as long, short, flat, irregular and sesamoid. Shape relates to function, such as support, protection or leverage.',
+'joints':'Joints connect bones and allow varying degrees of movement. They may be classified structurally and functionally; stability depends on joint surfaces, ligaments and muscles.',
+'types of muscles':'Skeletal muscle is generally voluntary and moves the skeleton; cardiac muscle pumps blood; smooth muscle moves substances through hollow organs and controls vessel diameter.',
+'muscle contraction':'Muscle contraction involves interaction between actin and myosin filaments and requires calcium and ATP. Nerve signals initiate contraction in skeletal muscle.',
+'structure of skin':'The skin includes the epidermis and dermis, with underlying subcutaneous tissue. Hair, nails, glands, blood vessels and sensory receptors support protection and regulation.',
+'functions of skin':'Skin provides a barrier, helps regulate temperature, detects sensation and contributes to vitamin D production. Changes in colour, moisture or integrity may signal health problems.',
+'neurons':'Neurons receive and transmit information using electrical signals and chemical neurotransmitters. Dendrites receive signals, the cell body integrates them and axons carry impulses onward.',
+'central nervous system':'The brain and spinal cord form the central nervous system. They integrate sensory information, coordinate movement and regulate many body functions.',
+'peripheral nervous system':'The peripheral nervous system connects the central nervous system with the rest of the body. It includes sensory and motor pathways and autonomic regulation.',
+'components of blood':'Blood contains plasma, red cells, white cells and platelets. These components transport substances, defend against infection and support clotting.',
+'red blood cells':'Red blood cells contain haemoglobin and transport oxygen from the lungs to tissues, with a role in carbon dioxide transport back toward the lungs.',
+'white blood cells':'White blood cells participate in immune defence. Different types have specialised roles in inflammation, antibody responses and protection against pathogens.',
+'platelets':'Platelets are cell fragments that help form the initial platelet plug and support coagulation. Low or dysfunctional platelets can increase bleeding risk.',
+'heart structure':'The heart has four chambers and valves that maintain one-way blood flow. The right side sends blood to the lungs; the left side pumps blood to the body.',
+'blood vessels':'Arteries carry blood away from the heart, veins return blood and capillaries allow exchange with tissues. Vessel structure reflects pressure and function.',
+'circulation':'Pulmonary circulation moves blood between heart and lungs; systemic circulation supplies the body. Adequate circulation is needed for oxygen and nutrient delivery.',
+'meaning of ideology':'An ideology is a set of ideas and principles that guides political or social beliefs. Study its meaning, historical setting and influence on collective identity.',
+'two nation theory':'The Two-Nation Theory is a major idea in the history of the Pakistan Movement. Examine its arguments, historical context and role in political demands of the period.',
+'pakistan movement':'The Pakistan Movement involved political organisation, negotiations, public mobilisation and constitutional developments. Understand major events as a connected historical process.',
+'sir syed ahmad khan':'Sir Syed Ahmad Khan promoted modern education and intellectual reform among Muslims in British India. Study his educational initiatives and their historical impact.',
+'allama muhammad iqbal':'Allama Muhammad Iqbal was a poet and philosopher whose political thought influenced discussions about Muslim identity and political future in South Asia.',
+'quaid-e-azam':'Muhammad Ali Jinnah led the Muslim League through crucial constitutional and political negotiations that preceded the creation of Pakistan. Study his political role in context.',
+'constitution':'A constitution is the fundamental legal framework that establishes state institutions, distributes powers and sets limits and procedures for government.',
+'fundamental rights':'Fundamental rights protect important freedoms and legal protections. Study the constitutional text and remember that the scope and limits of rights depend on its provisions and applicable law.',
+'federal system':'In a federal system, constitutional authority is divided between national and provincial or regional governments. The constitution defines responsibilities and mechanisms for coordination.',
+'citizens':'Citizenship carries legal status and may include rights, protections and responsibilities. Civic responsibility includes respecting law, participating constructively and recognising the rights of others.',
+'meaning of ict':'ICT refers to digital technologies used to create, process, store and exchange information, including computers, networks, software and communication platforms.',
+'hardware':'Hardware means the physical parts of a computer, such as the processor, memory, storage, keyboard, screen and network devices.',
+'software':'Software is the set of programs and instructions that tell hardware what to do. System software manages devices; application software helps users perform tasks.',
+'operating systems':'An operating system manages hardware resources, files, applications and user interaction. Examples include desktop and mobile operating systems.',
+'file management':'Good file management uses clear names, folders, versions and secure storage. Save work regularly and avoid storing confidential information in unapproved locations.',
+'microsoft word':'Word-processing software is used to create and format documents. Use headings, consistent styles, spelling review and accessible layouts for professional documents.',
+'microsoft excel':'Spreadsheets organise data in rows and columns. Formulas calculate values; check cell references, units and data accuracy before relying on results.',
+'powerpoint':'Presentation software organises information into slides. Use readable text, clear structure, relevant visuals and concise points rather than overcrowded slides.',
+'internet basics':'The internet connects networks worldwide. Use reliable sources, check dates and authors, and avoid sharing personal or patient information on untrusted services.',
+'email communication':'Professional email should have a meaningful subject, appropriate greeting, concise message and correct recipient. Check attachments and recipients before sending.',
+'electronic health records':'Electronic health records store patient information in digital systems. Accurate entries, access controls, audit trails and confidentiality are essential for safe use.',
+'telehealth':'Telehealth uses communication technologies to deliver or support care remotely. Confirm patient identity, privacy, suitability and local rules before using a telehealth service.',
+'data privacy':'Protect personal and health information through strong authentication, least-privilege access, secure devices and approved sharing. Report suspected breaches promptly.'
+};
+function explainGeneralTopic(topic){
+ const key=topic.toLowerCase();
+ for(const phrase of Object.keys(topicExplanations).sort((a,b)=>b.length-a.length)){
+  if(key.includes(phrase)) return topicExplanations[phrase];
+ }
+ return 'Study this concept by defining the key term, identifying its main features, explaining why it matters, and connecting it with examples. Use the lecture outline, class notes and recommended textbook to check details and terminology.';
+}
+function renderGeneralLesson(index,lesson,content){
+ const guide=subjectGuides[selectedSubject]||{intro:'This lecture introduces important concepts for the selected subject.',application:'Apply the material responsibly and follow your instructor’s guidance and relevant professional or institutional standards.',key:'Review the definitions, principles and examples in this lecture.'};
+ let html='<button class="back" onclick="showStudyNotes()">← Back to Lectures</button><div class="panel notes"><h2 style="color:#1769db">'+selectedSubject+'</h2><h3 style="color:#7539d5">Lecture '+(index+1)+': '+lesson[0]+'</h3><span class="note-tag">Detailed Study Notes</span><span class="note-tag">Semester '+selectedSemester+'</span><h3 style="color:#1769db">Introduction</h3><p>'+guide.intro+'</p><h3 style="color:#07975e">Learning Objectives</h3><p>After studying this lecture, students should be able to explain the main concepts, use relevant terminology, identify practical significance and answer basic review questions.</p><ul>';
+ lesson.slice(1).forEach(topic=>{html+='<li>'+topic+'</li>';});
+ html+='</ul><h3 style="color:#1769db">Detailed Explanation</h3>';
+ lesson.slice(1).forEach((topic,i)=>{html+='<h3 style="color:'+['#07975e','#ae50a0','#ef8130','#1769db','#7539d5'][i%5]+'">'+(i+1)+'. '+topic+'</h3><p>'+explainGeneralTopic(topic)+'</p>';});
+ html+='<h3 style="color:#ef8130">Practical / Clinical Connection</h3><p>'+guide.application+'</p><h3 style="color:#7539d5">Key Points to Remember</h3><ul><li>'+guide.key+'</li><li>Use correct subject terminology and explain unfamiliar terms in simple language.</li><li>Connect the theory with examples discussed in class and verify important details with recommended learning resources.</li></ul><h3 style="color:#1769db">Revision Questions</h3><ol>';
+ lesson.slice(1,4).forEach(topic=>{html+='<li>Define or explain <b>'+topic+'</b> and describe why it is important.</li>';});
+ html+='</ol><p><b>Study reminder:</b> These are educational learning notes aligned to the listed subject topics. Follow your LUMHS course outline, teachers’ instructions and current institutional guidance for examinations and clinical practice.</p><p><b>End of Lecture '+(index+1)+' – Keep Learning! 🎓</b></p></div>';
+ content.innerHTML=html;
+}
+
 function openLesson(index){
 const lesson=courses[selectedSubject][index],content=document.getElementById('notesContent');
 if(selectedSubject==='Microbiology'){
@@ -220,7 +369,7 @@ html+='<h3 style="color:#7539d5">Important Terms</h3><ul>'+d.terms.map(x=>'<li>'
 const qs=microQuestions[index];qs.forEach((q,i)=>{html+='<p><b>Q'+(i+1)+'. '+q.q+'</b><br>'+q.o.map((o,j)=>String.fromCharCode(65+j)+'. '+o).join('<br>')+'<br><b>Answer: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]+'</b></p>';});
 html+='<h3 style="color:#07975e">References for Further Study</h3><ul>'+commonReferences.map(x=>'<li>'+x+'</li>').join('')+'</ul><p><b>End of Lecture '+(index+1)+' – Keep Learning! 🎓</b></p></div>';content.innerHTML=html;return;
 }
-content.innerHTML='<button class="back" onclick="showStudyNotes()">← Back to Lectures</button><div class="panel"><h2>'+selectedSubject+'</h2><h3>Lecture '+(index+1)+': '+lesson[0]+'</h3><p><b>Learning objectives</b></p><p>After studying this lecture, students should understand:</p><ul>'+lesson.slice(1).map(topic=>'<li>'+topic+'</li>').join('')+'</ul><p>Detailed explanations and clinical examples will be added in future updates.</p></div>';
+renderGeneralLesson(index,lesson,content);
 }
 const microQuestions=[
 [{q:'What does microbiology study?',o:['Planets','Microorganisms','Bones','Weather'],a:1},{q:'Who observed microorganisms with simple microscopes?',o:['Leeuwenhoek','Newton','Darwin','Harvey'],a:0},{q:'Which scientist is associated with germ theory and pasteurization?',o:['Pasteur','Lister','Hooke','Fleming'],a:0}],
