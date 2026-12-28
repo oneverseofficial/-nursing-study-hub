@@ -299,8 +299,30 @@ alert(type+' for '+selectedSubject+' will be added here.');
 <script>
 function openResource(type) {
   if (type === "Study Notes") {
-    alert("Study Notes section is ready. Content will be added next.");
+    if (selectedSubject === "Microbiology") {
+      showMicrobiologyNotes();
+    } else {
+      showSubjectNotes(selectedSubject);
+    }
+  } else {
+    alert(type + " for " + selectedSubject + " will be added next.");
   }
+}
+
+function showSubjectNotes(subject) {
+  const resources = document.getElementById("resources");
+
+  resources.innerHTML = `
+    <div class="panel">
+      <h2>${subject} – Study Notes</h2>
+      <p>LUMHS Nursing | Semester 1</p>
+      <p>Detailed lectures are being prepared.</p>
+      <button onclick="show('resources')">Back</button>
+    </div>
+  `;
+
+  resources.classList.remove("hidden");
+}
 }<script>
 const microbiologyNotes = [
   {
