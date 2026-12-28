@@ -301,6 +301,138 @@ function openResource(type) {
   if (type === "Study Notes") {
     alert("Study Notes section is ready. Content will be added next.");
   }
+}<script>
+const microbiologyNotes = [
+  {
+    title: "1. Introduction to Microbiology",
+    topics: [
+      "Definition and history of microbiology",
+      "Branches of microbiology",
+      "Types of microorganisms",
+      "Importance of microbiology in nursing",
+      "Medical microbiology"
+    ]
+  },
+  {
+    title: "2. Bacterial Cell Structure",
+    topics: [
+      "Introduction to bacteria",
+      "Shapes and arrangements of bacteria",
+      "Cell wall and cell membrane",
+      "Capsule, flagella and pili",
+      "Bacterial growth and reproduction"
+    ]
+  },
+  {
+    title: "3. Viruses",
+    topics: [
+      "Definition and characteristics",
+      "Structure of viruses",
+      "Classification of viruses",
+      "Viral replication",
+      "Common viral diseases"
+    ]
+  },
+  {
+    title: "4. Fungi and Protozoa",
+    topics: [
+      "Introduction to fungi",
+      "Types of fungi",
+      "Introduction to protozoa",
+      "Common fungal and protozoal infections"
+    ]
+  },
+  {
+    title: "5. Infection and Immunity",
+    topics: [
+      "Definition of infection",
+      "Chain of infection",
+      "Types of infection",
+      "Body defence mechanisms",
+      "Types of immunity"
+    ]
+  },
+  {
+    title: "6. Infection Prevention and Control",
+    topics: [
+      "Hand hygiene",
+      "Medical and surgical asepsis",
+      "Sterilization",
+      "Disinfection",
+      "Hospital infection prevention"
+    ]
+  },
+  {
+    title: "7. Specimen Collection",
+    topics: [
+      "Blood specimen collection",
+      "Urine specimen collection",
+      "Sputum specimen collection",
+      "Specimen handling and transport"
+    ]
+  },
+  {
+    title: "8. Laboratory Safety",
+    topics: [
+      "Laboratory safety rules",
+      "Personal protective equipment",
+      "Biomedical waste disposal",
+      "Needle-stick injury prevention"
+    ]
+  }
+];
+
+function openResource(type) {
+  if (type === "Study Notes") {
+    showMicrobiologyNotes();
+  } else {
+    alert(type + " content will be added soon.");
+  }
 }
-      </script></body>
+
+function showMicrobiologyNotes() {
+  const resources = document.getElementById("resources");
+
+  let html = `
+    <h2>Microbiology – Study Notes</h2>
+    <p>Semester 1 | Nursing Study Hub</p>
+  `;
+
+  microbiologyNotes.forEach((lecture, index) => {
+    html += `
+      <div class="panel">
+        <h3>${lecture.title}</h3>
+        <ul>
+          ${lecture.topics.map(topic => `<li>${topic}</li>`).join("")}
+        </ul>
+        <button onclick="openMicroLecture(${index})">
+          Open Lecture →
+        </button>
+      </div>
+    `;
+  });
+
+  resources.innerHTML = html;
+  resources.classList.remove("hidden");
+}
+
+function openMicroLecture(index) {
+  const lecture = microbiologyNotes[index];
+  const resources = document.getElementById("resources");
+
+  resources.innerHTML = `
+    <div class="panel">
+      <h2>${lecture.title}</h2>
+      <h3>Lecture Topics</h3>
+      <ul>
+        ${lecture.topics.map(topic => `<li>${topic}</li>`).join("")}
+      </ul>
+      <p>Detailed lecture content will be added topic by topic.</p>
+      <button onclick="showMicrobiologyNotes()">
+        ← Back to Lectures
+      </button>
+    </div>
+  `;
+}
+</script></body>
 </html>
