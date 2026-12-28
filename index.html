@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,496 +8,328 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f6ff;color:#172554}
-header{background:linear-gradient(120deg,#155eef,#7738d8);color:white;padding:25px 18px;border-radius:0 0 28px 28px}
-header h1{margin:8px 0;font-size:27px}
-header p{margin:8px 0;color:#e5eaff}
-main{max-width:850px;margin:auto;padding:20px}
-h2{font-size:21px}
-.card{padding:20px;border-radius:20px;margin:14px 0;color:white;cursor:pointer;box-shadow:0 5px 15px #0001}
+header{background:linear-gradient(120deg,#155eef,#7738d8);color:white;padding:25px 18px;border-radius:0 0 25px 25px}
+header h1{margin:10px 0;font-size:27px}
+main{max-width:850px;margin:auto;padding:18px}
+.panel{background:white;padding:20px;border-radius:18px;margin:15px 0;box-shadow:0 3px 12px #0001}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card,.subject,.sem{padding:18px;border-radius:16px;margin:8px 0;cursor:pointer}
+.card{color:white}
 .blue{background:linear-gradient(120deg,#1677ff,#55a4ff)}
 .green{background:linear-gradient(120deg,#07975e,#43cf94)}
 .purple{background:linear-gradient(120deg,#7539d5,#ae77ff)}
 .orange{background:linear-gradient(120deg,#ef8130,#ffb34d)}
-.card h3{margin:0 0 9px;font-size:20px}
-.card p{margin:0;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.sem,.subject{background:white;color:#24416d;border-radius:17px;padding:20px 10px;text-align:center;box-shadow:0 3px 12px #0001;cursor:pointer;border:1px solid #e4eaff}
-.sem strong{display:block;font-size:17px;color:#1769db}
-.sem span{font-size:12px;color:#71809b}
-.subject{min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.subject strong{font-size:14px;line-height:1.4}
-.subject span{font-size:23px}
-button{border:0;background:#1769db;color:white;padding:13px 20px;border-radius:12px;font-size:15px;cursor:pointer;margin:5px 0}
-input{width:100%;padding:14px;border:1px solid #ccd7ed;border-radius:12px;margin:10px 0;font-size:15px}
-.panel{background:white;padding:20px;border-radius:20px;margin-top:18px;box-shadow:0 3px 12px #0001}
-.hidden{display:none}
-.back{background:#e5edff;color:#1769db;margin-bottom:12px}
-.lesson{background:white;border:1px solid #e4eaff;padding:17px;border-radius:15px;margin:12px 0}
-.lesson h3{margin-top:0}
-.lesson li{margin:9px 0;line-height:1.5}
-.notes h3{margin-top:25px;line-height:1.4}
-.notes p,.notes li{line-height:1.7}
-.notes li{margin-bottom:8px}
-.note-tag{display:inline-block;background:#eaf1ff;color:#155eef;padding:6px 10px;border-radius:20px;font-size:12px;margin:3px}
-footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
-@media(max-width:450px){main{padding:14px}.grid{gap:9px}.sem,.subject{padding:15px 7px}}
+.subject,.sem{background:white;border:1px solid #dce6fa;text-align:center;box-shadow:0 3px 10px #0001}
+.subject strong,.sem strong{display:block;color:#1769db}
+.subject span{font-size:24px}
+button{border:0;background:#1769db;color:white;padding:13px 18px;border-radius:11px;font-size:15px;cursor:pointer;margin:5px 0}
+.back{background:#e5edff;color:#1769db}
+input{width:100%;padding:14px;border:1px solid #ccd7ed;border-radius:10px;margin:12px 0;font-size:16px}
+.lesson{background:white;border:1px solid #dce6fa;padding:17px;border-radius:14px;margin:13px 0;line-height:1.7}
+.lesson h3{color:#1769db}
+footer{text-align:center;padding:25px;color:#71809b}
+@media(max-width:450px){main{padding:12px}.grid{gap:8px}}
 </style>
 </head>
 <body>
+
 <header>
 <div>🩺 NURSING EDUCATION PLATFORM</div>
 <h1>🎓 Nursing Study Hub</h1>
 <p>Your Complete Learning Companion</p>
 </header>
+
 <main>
+
 <section id="login" class="panel">
 <h2>👋 Welcome, Future Nurse!</h2>
 <p>Enter your name to explore Nursing Study Hub.</p>
 <input id="student" placeholder="Enter your name">
 <button onclick="login()">Continue →</button>
 </section>
+
 <section id="categories" class="hidden">
-<h2 id="welcome">Choose Your Study Program</h2><p>Select your nursing education category.</p>
-<div class="card blue" onclick="choose('LUMHS Nursing')"><h3>🏥 LUMHS Nursing</h3><p>For LUMHS affiliated college students</p></div>
-<div class="card green" onclick="choose('Pakistan Nursing')"><h3>🇵🇰 Pakistan Nursing</h3><p>For nursing students across Pakistan</p></div>
-<div class="card purple" onclick="choose('International Nursing')"><h3>🌍 International Nursing</h3><p>For students worldwide</p></div>
+<h2 id="welcome"></h2>
+<p>Select your study program.</p>
+<div class="card blue" onclick="choose('LUMHS Nursing')">
+<h3>🏥 LUMHS Nursing</h3><p>Semester-wise nursing education</p>
+</div>
+<div class="card green" onclick="choose('Pakistan Nursing')">
+<h3>🇵🇰 Pakistan Nursing</h3><p>Nursing study program</p>
+</div>
+<div class="card purple" onclick="choose('International Nursing')">
+<h3>🌍 International Nursing</h3><p>International nursing study</p>
+</div>
 </section>
+
 <section id="semesters" class="hidden">
-<button class="back" onclick="show('categories')">← Back</button><h2 id="program"></h2><p>Select your academic semester.</p><div class="grid" id="semesterGrid"></div>
+<button class="back" onclick="show('categories')">← Back</button>
+<h2 id="program"></h2>
+<p>Select your semester.</p>
+<div class="grid" id="semesterGrid"></div>
 </section>
+
 <section id="subjects" class="hidden">
-<button class="back" onclick="show('semesters')">← Back</button><h2 id="semesterTitle"></h2><p>Select your subject.</p><div class="grid" id="subjectGrid"></div>
+<button class="back" onclick="show('semesters')">← Back</button>
+<h2 id="semesterTitle"></h2>
+<p>Select your subject.</p>
+<div class="grid" id="subjectGrid"></div>
 </section>
+
 <section id="resources" class="hidden">
-<button class="back" onclick="show('subjects')">← Back</button><h2 id="subjectTitle"></h2><p>Choose your learning resource.</p>
+<button class="back" onclick="show('subjects')">← Back</button>
+<h2 id="subjectTitle"></h2>
+<p>Select your learning resource.</p>
 <div id="resourceOptions">
-<div class="card blue" onclick="resource('Study Notes')"><h3>📚 Study Notes</h3><p>Subject learning materials</p></div>
+<div class="card blue" onclick="resource('Study Notes')"><h3>📚 Study Notes</h3><p>Lecture-wise learning material</p></div>
 <div class="card green" onclick="resource('MCQ Practice')"><h3>📝 MCQ Practice</h3><p>Test your knowledge</p></div>
-<div class="card purple" onclick="resource('Past Papers')"><h3>📄 Past Papers</h3><p>Prepare for examinations</p></div>
+<div class="card purple" onclick="resource('Past Papers')"><h3>📄 Past Papers</h3><p>Exam preparation questions</p></div>
 <div class="card orange" onclick="resource('Important Questions')"><h3>⭐ Important Questions</h3><p>Short and long questions</p></div>
-</div><div id="notesContent"></div>
+</div>
+<div id="notesContent"></div>
 </section>
+
 </main>
+
 <footer>💙 Study • Practice • Excel<br>Nursing Study Hub © 2026</footer>
+
 <script>
-let selectedProgram='',selectedSemester=1,selectedSubject='';
+"use strict";
+
+let selectedProgram="";
+let selectedSemester=1;
+let selectedSubject="";
+
 const lumhsSubjects={
-1:['Microbiology','Biochemistry','Functional English','Fundamentals of Nursing-I','Anatomy & Physiology-I','Ideology and Constitution of Pakistan','ICT'],
-2:['Fundamentals of Nursing-II','Quantitative Reasoning-I','Anatomy & Physiology-II','Applied Nutrition','Theoretical Basis of Nursing','Islamic Studies / Ethics'],
-3:['Professional Communication Skills','Clinical Pharmacology & Drug Administration-I','Medical Surgical Nursing-I','Health Assessment-I','Pathophysiology-I'],
-4:['Applied Psychology','Medical Surgical Nursing-II','Health Assessment-II','Pathophysiology-II','Clinical Pharmacology & Drug Administration-II','Professional Ethics for Nurses'],
-5:['Civics and Community Engagement','Pediatric Health Nursing','Maternal, Neonatal and Child Health Nursing','Epidemiology','Infectious Diseases'],
-6:['Principles of Teaching & Learning','Public Health Nursing','Mental Health Nursing','Introduction to Biostatistics','Culture, Health & Society'],
-7:['Leadership & Management','Critical Care Nursing','Introduction to Nursing Research','Entrepreneurship','Elective'],
-8:['Geriatric Nursing','Trends and Issues in Health Care','Expository Writing','Elective','Clinical Practicum']
-};
-const courses={
-'Microbiology':[
-['Introduction to Microbiology','Definition and scope','History of microbiology','Branches of microbiology','Importance in nursing'],
-['Classification of Microorganisms','Major groups of microorganisms','Prokaryotic and eukaryotic cells','Normal flora and pathogens','Beneficial and harmful microbes'],
-['Bacterial Cell Structure and Morphology','Bacterial shapes and arrangements','Cell wall and cell membrane','Capsule, flagella, pili and spores','Gram-positive and Gram-negative bacteria'],
-['Bacterial Growth and Reproduction','Binary fission','Growth requirements','Bacterial growth phases','Factors affecting bacterial growth'],
-['Viruses','Definition and characteristics','Viral structure','DNA and RNA viruses','Viral replication and prevention'],
-['Fungi and Protozoa','Characteristics of fungi','Yeasts and moulds','Basic protozoal groups','Common fungal and protozoal infections'],
-['Infection and Chain of Infection','Infection and disease','Six links in the chain of infection','Modes of transmission','Healthcare-associated infections'],
-['Immunity and Body Defences','Innate and adaptive immunity','Physical and chemical barriers','Antibodies and immune cells','Active and passive immunity'],
-['Sterilization and Disinfection','Cleaning, disinfection and sterilization','Physical methods','Chemical methods','Choosing appropriate methods'],
-['Infection Prevention and Control','Hand hygiene','Standard precautions','Transmission-based precautions','PPE and safe patient care'],
-['Specimen Collection and Laboratory Diagnosis','Blood, urine and sputum specimens','Aseptic specimen collection','Labelling and transport','Basic diagnostic methods'],
-['Laboratory Safety and Biomedical Waste','Laboratory safety rules','PPE and sharps safety','Waste segregation','Needle-stick injury response'],
-['Antimicrobials and Antimicrobial Resistance','Antibiotics and other antimicrobials','Appropriate use of antibiotics','Antimicrobial resistance','Nursing responsibilities']
+1:[
+'Microbiology','Biochemistry','Functional English',
+'Fundamentals of Nursing-I','Anatomy & Physiology-I',
+'Ideology and Constitution of Pakistan','ICT'
 ],
-'Biochemistry':[['Introduction to Biochemistry','Definition and scope','Importance in nursing','Chemical basis of life'],['Carbohydrates','Definition and classification','Functions of carbohydrates','Clinical importance'],['Proteins and Amino Acids','Structure of amino acids','Classification of proteins','Functions of proteins'],['Lipids','Types of lipids','Functions','Cholesterol'],['Enzymes','Definition','Classification','Factors affecting enzyme activity'],['Vitamins and Minerals','Fat-soluble vitamins','Water-soluble vitamins','Mineral deficiencies'],['Water and Electrolytes','Body water distribution','Sodium and potassium','Fluid balance'],['Metabolism','Anabolism and catabolism','Energy production','Metabolic pathways']],
-'Functional English':[['Introduction to English Communication','Importance of communication','Verbal communication','Non-verbal communication'],['Grammar Fundamentals','Parts of speech','Nouns and pronouns','Verbs and adjectives','Articles and prepositions'],['Sentence Structure','Types of sentences','Subject and predicate','Sentence correction'],['Tenses','Present tense','Past tense','Future tense'],['Vocabulary Development','Synonyms and antonyms','Word formation','Medical vocabulary'],['Reading Skills','Skimming','Scanning','Reading comprehension'],['Writing Skills','Paragraph writing','Essay writing','Formal letters'],['Speaking and Listening','Pronunciation','Listening comprehension','Presentation skills']],
-'Fundamentals of Nursing-I':[['Introduction to Nursing','Definition of nursing','History of nursing','Nursing roles','Qualities of a professional nurse'],['Nursing Process','Assessment','Nursing diagnosis','Planning','Implementation','Evaluation'],['Basic Patient Care','Personal hygiene','Bathing and grooming','Oral care','Bed making'],['Vital Signs','Body temperature','Pulse','Respiration','Blood pressure','Documentation'],['Infection Control','Hand washing','Personal protective equipment','Aseptic techniques'],['Patient Safety','Patient identification','Fall prevention','Patient rights'],['Communication in Nursing','Nurse-patient relationship','Therapeutic communication','Confidentiality'],['Basic Nursing Procedures','Patient positioning','Moving patients','Admission and discharge']],
-'Anatomy & Physiology-I':[['Introduction to Human Body','Anatomy and physiology','Levels of organization','Anatomical position','Body planes and cavities'],['Cells and Tissues','Cell structure','Cell functions','Types of tissues'],['Skeletal System','Functions of skeleton','Types of bones','Axial skeleton','Joints'],['Muscular System','Types of muscles','Muscle structure','Muscle contraction'],['Integumentary System','Structure of skin','Functions of skin','Temperature regulation'],['Nervous System','Neurons','Central nervous system','Peripheral nervous system'],['Blood','Components of blood','Red blood cells','White blood cells','Platelets'],['Cardiovascular System','Heart structure','Blood vessels','Circulation']],
-'Ideology and Constitution of Pakistan':[['Ideology of Pakistan','Meaning of ideology','Historical background','Two Nation Theory','Pakistan Movement'],['Muslim Reformers','Educational movements','Sir Syed Ahmad Khan','Allama Muhammad Iqbal','Quaid-e-Azam'],['Pakistan Movement','Historical developments','Important events','Creation of Pakistan'],['Constitutional Development','Meaning of constitution','Constitutional history'],['Constitution of Pakistan','Fundamental rights','Principles of policy','Federal system'],['Citizenship and Responsibilities','Rights of citizens','Duties of citizens','Civic responsibility']],
-'ICT':[['Introduction to ICT','Meaning of ICT','Importance in education','Uses in healthcare'],['Computer Fundamentals','Hardware','Software','Input and output devices'],['Operating Systems','Introduction','File management','Basic operations'],['Microsoft Word','Document creation','Formatting text','Tables and lists'],['Microsoft Excel','Worksheets','Basic formulas','Tables and charts'],['Microsoft PowerPoint','Creating presentations','Slides and layouts'],['Internet and Email','Internet basics','Web browsers','Email communication'],['ICT in Healthcare','Electronic health records','Telehealth','Data privacy and security']],
-
-'Fundamentals of Nursing-II':[
-['Nursing Process and Clinical Judgment','Assessment and data collection','Nursing diagnoses and prioritisation','Planning measurable outcomes','Implementation and evaluation'],
-['Medication Administration Principles','Medication safety and patient identification','Medication orders and the rights of administration','Routes of medication administration','Documentation and monitoring'],
-['Hygiene, Comfort and Personal Care','Factors affecting personal hygiene','Bed bath and oral care principles','Pressure injury prevention','Privacy, dignity and cultural sensitivity'],
-['Mobility and Patient Positioning','Body mechanics and safe movement','Range-of-motion exercises','Positioning and prevention of complications','Safe transfer and ambulation'],
-['Fluid Balance and Elimination','Fluid intake and output','Urinary elimination and catheter care principles','Bowel elimination and constipation prevention','Recognising and reporting abnormal findings'],
-['Oxygenation and Respiratory Care','Factors affecting oxygenation','Respiratory assessment basics','Coughing, deep breathing and positioning','Oxygen safety and monitoring under orders'],
-['Wound Care and Skin Integrity','Phases of wound healing','Wound assessment and documentation','Aseptic dressing principles','Pressure injury prevention and reporting'],
-['Perioperative and Specimen Care','Preoperative preparation and checklist principles','Postoperative observation','Safe specimen collection and labelling','Patient education and documentation'],
-['Patient Safety and Quality Care','Fall prevention and risk assessment','Patient identification and communication','Incident reporting and safety culture','Evidence-informed nursing practice']
+2:[
+'Fundamentals of Nursing-II','Quantitative Reasoning-I',
+'Anatomy & Physiology-II','Applied Nutrition',
+'Theoretical Basis of Nursing','Islamic Studies / Ethics'
 ],
-'Quantitative Reasoning-I':[
-['Introduction to Quantitative Reasoning','Meaning and importance of quantitative reasoning','Numerical literacy in everyday life','Estimation and checking reasonableness','Using data in healthcare decisions'],
-['Numbers and Number Systems','Natural, whole, integer and rational numbers','Fractions and decimals','Place value and rounding','Order of operations'],
-['Ratios, Rates and Proportions','Understanding ratios','Equivalent ratios','Unit rates','Proportion problems in daily life'],
-['Percentages and Applications','Converting fractions, decimals and percentages','Percentage increase and decrease','Discounts and comparisons','Healthcare examples using percentages'],
-['Basic Algebra','Variables and algebraic expressions','Simplifying expressions','Solving one-step and two-step equations','Substitution and checking solutions'],
-['Measurement and Unit Conversion','Metric units of length, mass and volume','Time and temperature units','Converting between common units','Accuracy and significant figures'],
-['Tables, Graphs and Data Interpretation','Reading tables','Bar graphs and line graphs','Pie charts','Identifying trends and misleading displays'],
-['Descriptive Statistics','Mean, median and mode','Range and spread','Interpreting simple datasets','Limitations of averages'],
-['Probability and Risk','Basic probability concepts','Possible outcomes and events','Expressing probability','Understanding risk in health information']
+3:[
+'Professional Communication Skills',
+'Clinical Pharmacology & Drug Administration-I',
+'Medical Surgical Nursing-I','Health Assessment-I',
+'Pathophysiology-I'
 ],
-'Anatomy & Physiology-II':[
-['Endocrine System','Endocrine glands and hormones','Pituitary and thyroid glands','Pancreas and blood glucose regulation','Adrenal and reproductive hormones'],
-['Digestive System','Organs of the gastrointestinal tract','Mechanical and chemical digestion','Absorption of nutrients','Liver, gallbladder and pancreas functions'],
-['Respiratory System','Upper and lower respiratory tract','Mechanics of breathing','Gas exchange in alveoli','Transport of oxygen and carbon dioxide'],
-['Urinary System','Kidneys, ureters, bladder and urethra','Nephron structure','Urine formation','Fluid, electrolyte and acid-base regulation'],
-['Reproductive System','Male reproductive anatomy','Female reproductive anatomy','Gametogenesis and menstrual cycle','Basic principles of fertilisation'],
-['Lymphatic and Immune Systems','Lymphatic vessels and lymph nodes','Lymph circulation','Organs of the immune system','Overview of immune responses'],
-['Special Senses','Structure and function of the eye','Hearing and balance','Taste and smell','Common age-related sensory changes'],
-['Nervous System Integration','Autonomic nervous system','Sympathetic and parasympathetic responses','Reflexes and homeostasis','Nervous and endocrine coordination'],
-['Human Growth and Homeostasis','Principles of homeostasis','Temperature regulation','Growth and development overview','Integration of body systems']
+4:[
+'Applied Psychology','Medical Surgical Nursing-II',
+'Health Assessment-II','Pathophysiology-II',
+'Clinical Pharmacology & Drug Administration-II',
+'Professional Ethics for Nurses'
 ],
-'Applied Nutrition':[
-['Introduction to Human Nutrition','Definition and importance of nutrition','Macronutrients and micronutrients','Balanced diet and food groups','Nutrition across the lifespan'],
-['Carbohydrates, Proteins and Fats','Functions and food sources of carbohydrates','Protein quality and sources','Types and functions of dietary fats','Healthy meal balance'],
-['Vitamins and Minerals','Fat-soluble and water-soluble vitamins','Major minerals and trace elements','Common deficiency patterns','Food sources and safe dietary choices'],
-['Water and Dietary Fibre','Functions of water','Daily hydration considerations','Soluble and insoluble fibre','Nutrition and bowel health'],
-['Energy Balance and Healthy Weight','Energy intake and expenditure','Body mass index and its limitations','Healthy weight management principles','Risks of restrictive diets'],
-['Nutrition Assessment','Dietary history and food recall','Anthropometric measurements','Clinical signs and laboratory context','Identifying nutrition risk'],
-['Therapeutic and Special Diets','Clear and full liquid diets','Soft and texture-modified diets','Diabetes and cardiovascular dietary principles','Following prescribed diet plans'],
-['Nutrition Across the Lifespan','Infant and child nutrition','Adolescent nutrition','Adult nutrition','Pregnancy, lactation and older-adult nutrition'],
-['Malnutrition and Nutrition Support','Undernutrition and overnutrition','Protein-energy malnutrition','Enteral and parenteral nutrition overview','Monitoring and patient education']
+5:[
+'Civics and Community Engagement','Pediatric Health Nursing',
+'Maternal, Neonatal and Child Health Nursing',
+'Epidemiology','Infectious Diseases'
 ],
-'Theoretical Basis of Nursing':[
-['Introduction to Nursing Theory','Meaning of theory, concept and model','Purpose of nursing theories','Theory, research and practice','Levels and types of nursing theory'],
-['Florence Nightingale Environmental Theory','Historical background','Environment and healing','Cleanliness, ventilation and light','Application in modern nursing care'],
-['Virginia Henderson Need Theory','Basic human needs','Nurse roles in supporting independence','Activities of daily living','Application to individualised care'],
-['Dorothea Orem Self-Care Deficit Theory','Self-care and self-care agency','Self-care deficit','Nursing systems','Supporting patient independence'],
-['Hildegard Peplau Interpersonal Relations Theory','Therapeutic nurse-patient relationship','Orientation, working and termination phases','Communication and trust','Professional boundaries'],
-['Jean Watson Theory of Human Caring','Caring science and human dignity','Transpersonal caring relationship','Compassionate presence','Applying caring principles'],
-['Nursing Models and Conceptual Frameworks','Person, health, environment and nursing','Holistic care models','Comparing theoretical approaches','Selecting a framework for care'],
-['Evidence-Based Nursing Practice','Clinical questions and evidence','Research evidence and clinical expertise','Patient preferences and values','Applying and evaluating evidence'],
-['Applying Nursing Theory in Practice','Using theory in assessment and planning','Theory-guided patient education','Reflective practice','Limitations and continuing development']
+6:[
+'Principles of Teaching & Learning','Public Health Nursing',
+'Mental Health Nursing','Introduction to Biostatistics',
+'Culture, Health & Society'
 ],
-'Islamic Studies / Ethics':[
-['Introduction to Islamic Studies and Ethics','Meaning and sources of Islamic teachings','Beliefs, values and moral conduct','Ethics in personal and professional life','Respect and responsibility'],
-['Islamic Principles of Human Dignity','Respect for human life','Compassion and service','Justice and equality','Care for vulnerable people'],
-['Ethics in Healthcare','Meaning of healthcare ethics','Beneficence and non-maleficence','Autonomy and justice','Professional accountability'],
-['Patient Rights and Responsibilities','Respectful and non-discriminatory care','Privacy and confidentiality','Informed consent and communication','Patient participation in decisions'],
-['Truthfulness and Confidentiality','Honesty in communication','Confidential handling of information','Professional boundaries','Exceptions governed by law and policy'],
-['Ethical Decision-Making','Recognising an ethical problem','Gathering relevant facts','Considering options and consequences','Consultation, action and reflection'],
-['Cultural and Religious Sensitivity','Respecting diverse beliefs and practices','Modesty and privacy','Dietary and spiritual needs','Avoiding assumptions and discrimination'],
-['Professional Conduct and Accountability','Integrity and responsibility','Scope of practice','Reporting unsafe practice','Maintaining competence'],
-['Ethical Issues in Nursing Practice','End-of-life care and dignity','Resource allocation and fairness','Conflicts and advocacy','Using professional codes and local law']
+7:[
+'Leadership & Management','Critical Care Nursing',
+'Introduction to Nursing Research','Entrepreneurship','Elective'
+],
+8:[
+'Geriatric Nursing','Trends and Issues in Health Care',
+'Expository Writing','Elective','Clinical Practicum'
 ]
 };
-const microDetails=[
-{intro:'Microbiology is the scientific study of microorganisms: living organisms and infectious agents too small to be seen clearly without magnification. Important groups include bacteria, fungi, protozoa and microscopic algae. Viruses are acellular infectious agents studied in microbiology.',sections:[
-['Scope',['Medical microbiology studies microbes that affect human health.','Environmental microbiology examines microbes in soil, water and ecosystems.','Food and industrial microbiology study food safety, fermentation and useful microbial products.']],
-['Important milestones',['Robert Hooke described microscopic structures and helped establish cell theory.','Antonie van Leeuwenhoek observed living microorganisms with simple microscopes.','Louis Pasteur supported germ theory and developed pasteurization and vaccines.','Robert Koch developed methods connecting particular microbes with particular diseases.','Joseph Lister promoted antiseptic surgical practice.']],
-['Importance in nursing',['Microbiology explains how infections spread and how they can be prevented.','Nurses apply hand hygiene, aseptic technique, appropriate PPE and safe specimen handling.','Correct cleaning, disinfection and sterilization protect patients from healthcare-associated infections.']],
-['Clinical example',['A patient with a suspected urinary tract infection may need a correctly collected urine specimen. The nurse follows hand hygiene, explains the procedure, avoids contaminating the sample and sends it promptly according to local policy.']]
-],terms:['Microorganism: a microscopic organism or infectious agent.','Pathogen: an agent capable of causing disease.','Infection: entry and multiplication of an infectious agent in a host.','Asepsis: practices used to reduce contamination by microorganisms.']},
-{intro:'Microorganisms are grouped by their cell structure, organization and biological characteristics. The main groups relevant to healthcare are bacteria, viruses, fungi and parasites.',sections:[
-['Major groups',['Bacteria are single-celled prokaryotes without a membrane-bound nucleus.','Fungi are eukaryotes and include yeasts and moulds.','Protozoa are single-celled eukaryotic organisms; some are parasites.','Helminths are multicellular parasitic worms.','Viruses contain genetic material in a protein coat and can reproduce only inside host cells.']],
-['Prokaryotes and eukaryotes',['Prokaryotic cells lack a membrane-bound nucleus; bacteria are prokaryotes.','Eukaryotic cells contain a nucleus and membrane-bound organelles; human cells, fungi and protozoa are eukaryotic.']],
-['Normal flora and pathogens',['Normal microbiota live on or in the body without usually causing disease and may help protect against pathogens.','Opportunistic pathogens can cause infection when host defences are weakened or when they enter an unusual body site.','A pathogen is a microorganism or infectious agent capable of causing disease.']],
-['Clinical example',['Bacteria that normally live in the intestine can cause serious infection if introduced into the urinary tract. This is one reason correct catheter care and aseptic technique matter.']]
-],terms:['Normal microbiota: microbes commonly present on or in a healthy person.','Opportunistic pathogen: an organism that causes disease under certain conditions.','Eukaryote: a cell with a membrane-bound nucleus.','Prokaryote: a cell without a membrane-bound nucleus.']},
-{intro:'Bacteria are single-celled prokaryotic organisms. Their size, shape, arrangement and cell-wall properties help identify them in the laboratory.',sections:[
-['Shapes and arrangements',['Cocci are spherical bacteria; they may occur in pairs, chains or clusters.','Bacilli are rod-shaped bacteria.','Spiral forms include spirilla and spirochetes.','Arrangement can provide a clue, but identification requires laboratory testing.']],
-['Cell structures',['The cell wall gives shape and protection. Many bacteria contain peptidoglycan in the wall.','The cell membrane controls movement of substances into and out of the cell.','A capsule may help some bacteria resist phagocytosis.','Flagella support movement; pili may help attachment or transfer of genetic material.','Some bacteria form endospores that survive harsh conditions.']],
-['Gram staining',['Gram-positive bacteria generally retain crystal violet and appear purple because of their thick peptidoglycan wall.','Gram-negative bacteria generally appear pink or red after counterstaining and have an outer membrane.','Gram staining is an initial laboratory clue, not a complete identification.']],
-['Clinical example',['A Gram stain from a clinical specimen can help the laboratory and clinical team choose further tests. Nurses must collect and transport the specimen correctly to avoid misleading results.']]
-],terms:['Coccus: spherical bacterium.','Bacillus: rod-shaped bacterium.','Capsule: outer protective layer found in some bacteria.','Endospore: resistant dormant structure formed by certain bacteria.']},
-{intro:'Most bacteria reproduce by binary fission, in which one cell divides into two genetically similar daughter cells. Under favourable conditions, populations can increase rapidly.',sections:[
-['Growth requirements',['Many bacteria need water, nutrients and a suitable temperature.','Oxygen requirements differ: some need oxygen, some grow without it, and some tolerate oxygen but do not use it.','Acidity and salt concentration also influence growth.']],
-['Growth phases',['Lag phase: cells adapt to their environment.','Log phase: cells divide rapidly.','Stationary phase: growth rate and cell death become roughly balanced as nutrients become limited.','Death phase: viable cell numbers decline.']],
-['Factors affecting growth',['Temperature, pH, oxygen, nutrients, moisture and waste products affect bacterial growth.','Refrigeration slows growth of many organisms but does not reliably sterilize food or equipment.']],
-['Clinical example',['Proper storage and timely transport of specimens help preserve the organisms present so laboratory results are more reliable. Follow the laboratory instructions for each specimen type.']]
-],terms:['Binary fission: bacterial cell division into two daughter cells.','Culture: growth of microorganisms in or on a prepared medium.','Incubation: maintaining a culture under controlled conditions.']},
-{intro:'Viruses are acellular infectious agents. They contain DNA or RNA surrounded by a protein coat; some also have a lipid envelope. They must enter living host cells to replicate.',sections:[
-['Structure and types',['The genome is either DNA or RNA.','A capsid is the protein coat surrounding the genome.','Enveloped viruses have an outer lipid membrane; non-enveloped viruses do not.','Viruses are often described by their genome, shape, envelope and host range.']],
-['Replication overview',['Attachment: the virus binds to a suitable host-cell receptor.','Entry and uncoating: viral genetic material enters the cell and becomes available.','Synthesis and assembly: the host cell is used to make viral components and assemble new particles.','Release: new virus particles leave the cell, sometimes by budding or cell lysis.']],
-['Prevention',['Vaccination can prevent selected viral infections or reduce severe disease.','Hand hygiene, respiratory etiquette, safe injection practice and appropriate isolation reduce transmission.','Antibiotics do not treat viral infections.']],
-['Clinical example',['For a patient with a suspected respiratory viral infection, the nurse follows current infection-control guidance, uses the recommended PPE and supports testing and isolation decisions made by the clinical team.']]
-],terms:['Capsid: protein coat of a virus.','Genome: genetic material of an organism or virus.','Vaccine: a preparation that trains the immune system to recognize an infectious agent.']},
-{intro:'Fungi are eukaryotic organisms. Medically important fungi include yeasts and moulds. Protozoa are single-celled eukaryotes; some cause human disease.',sections:[
-['Fungi',['Yeasts are usually single-celled and may reproduce by budding.','Moulds grow as branching filaments called hyphae; a mass of hyphae is a mycelium.','Some fungi can cause superficial, skin, mucosal or systemic infections.']],
-['Protozoa',['Protozoa are diverse single-celled eukaryotes.','Some spread through contaminated food or water, while others are transmitted by insect vectors.','Examples of protozoal diseases include malaria and amoebiasis.']],
-['Prevention and care',['Hand hygiene and environmental cleaning help reduce transmission.','Keep skin clean and dry and follow prescribed treatment and isolation advice.','Specimens should be collected and transported using the correct method.']],
-['Clinical example',['A patient receiving prolonged antibiotic therapy may develop oral or vaginal candidiasis. Nurses should recognize reported symptoms, provide education and refer for clinical assessment.']]
-],terms:['Yeast: a usually single-celled fungus.','Hypha: a filament forming the body of many moulds.','Protozoan: a single-celled eukaryotic organism.','Vector: a living carrier that transmits an infectious agent.']},
-{intro:'Infection occurs when an infectious agent enters a host, survives and multiplies. Disease may develop when the agent or the host response causes tissue damage or impaired function.',sections:[
-['Six links in the chain',['Infectious agent: the microorganism or pathogen.','Reservoir: where the agent normally lives or multiplies.','Portal of exit: how it leaves the reservoir.','Mode of transmission: how it travels to another host.','Portal of entry: how it enters the next host.','Susceptible host: a person who can become infected.']],
-['Modes of transmission',['Contact transmission may be direct or indirect through contaminated objects.','Droplet transmission occurs through respiratory droplets at close range.','Airborne transmission involves infectious particles that remain suspended and travel through air.','Other routes include common vehicle transmission through contaminated food, water or blood, and vector-borne transmission.']],
-['Healthcare-associated infection',['An infection associated with receiving healthcare may be present on admission or develop during care.','Risk reduction includes hand hygiene, device care, environmental cleaning and antimicrobial stewardship.']],
-['Clinical example',['For a patient with diarrhoea, nurses use the recommended precautions, clean shared equipment appropriately and reinforce hand hygiene to interrupt transmission.']]
-],terms:['Reservoir: the place where an infectious agent lives or multiplies.','Portal of entry: route by which an agent enters a host.','Healthcare-associated infection: infection linked to healthcare delivery.']},
-{intro:'The immune system protects the body against infectious agents and abnormal cells. It includes physical barriers, immune cells, tissues, organs and soluble proteins.',sections:[
-['Innate immunity',['Innate immunity is present from birth and responds rapidly.','Skin, mucous membranes, stomach acid, inflammation and phagocytic cells are important components.','It is broad and does not produce the same antigen-specific memory as adaptive immunity.']],
-['Adaptive immunity',['Adaptive immunity is specific to particular antigens and can form memory.','B lymphocytes can develop into plasma cells that produce antibodies.','T lymphocytes help coordinate immune responses or destroy infected cells.']],
-['Active and passive immunity',['Active immunity develops when a person\'s immune system responds to infection or vaccination.','Passive immunity occurs when ready-made antibodies are received, such as maternal antibodies or certain antibody preparations.','Passive protection is usually temporary.']],
-['Clinical example',['Vaccination history helps the healthcare team assess protection against selected infections. Nurses should follow local guidance for vaccine storage, administration, documentation and observation.']]
-],terms:['Antigen: a substance recognized by the immune system.','Antibody: a protein made by B-cell-derived plasma cells that binds a specific antigen.','Phagocytosis: engulfment of particles or microbes by certain cells.']},
-{intro:'Cleaning removes soil and organic material. Disinfection reduces many disease-causing microorganisms on objects. Sterilization destroys or removes all forms of microbial life, including bacterial spores.',sections:[
-['Cleaning first',['Organic matter can interfere with disinfection and sterilization.','Reusable equipment should be cleaned according to manufacturer instructions before further processing.']],
-['Physical methods',['Moist heat under pressure in a validated autoclave is widely used to sterilize suitable instruments.','Dry heat is used for selected heat-stable items.','Filtration can remove microorganisms from some heat-sensitive liquids or air.']],
-['Chemical methods',['Disinfectants are selected according to the surface, organism, contact time and product instructions.','Antiseptics are intended for use on living tissue; disinfectants are intended for inanimate objects.','Never mix chemicals unless the product instructions specifically allow it.']],
-['Nursing responsibilities',['Follow facility policy and manufacturer instructions.','Check packaging integrity, expiry indicators and sterilization records as required.','Do not use damaged or inadequately processed equipment.']],
-['Clinical example',['A reusable instrument must go through the facility-approved cleaning and sterilization pathway before use on another patient.']]
-],terms:['Antiseptic: antimicrobial product used on living tissue.','Disinfectant: chemical product used on inanimate surfaces or objects.','Sterilization: validated process that destroys or removes all forms of microbial life.']},
-{intro:'Infection prevention and control (IPC) combines practical measures that reduce the risk of infection transmission in healthcare settings.',sections:[
-['Hand hygiene',['Clean hands before touching a patient, before a clean or aseptic procedure, after body-fluid exposure risk, after touching a patient and after touching patient surroundings.','Use soap and water when hands are visibly soiled and in other situations specified by local guidance.','Alcohol-based hand rub is appropriate in many routine clinical situations when hands are not visibly soiled.']],
-['Standard precautions',['Apply standard precautions to every patient, based on anticipated exposure.','Use gloves, gowns, masks and eye protection according to the task and exposure risk.','Practice respiratory hygiene, safe injection technique and appropriate sharps disposal.']],
-['Transmission-based precautions',['Contact, droplet or airborne precautions are added when a known or suspected infection requires them.','Follow facility guidance for room placement, PPE and transport.']],
-['Clinical example',['Before wound dressing, the nurse performs hand hygiene, prepares a clean work area, uses the indicated PPE and maintains aseptic technique to avoid contaminating the wound.']]
-],terms:['PPE: personal protective equipment.','Standard precautions: minimum IPC practices used for all patient care.','Aseptic technique: practices that prevent contamination by microorganisms.']},
-{intro:'Clinical specimens help identify infectious agents and guide treatment. Accurate results depend on correct patient identification, collection, labelling, storage and transport.',sections:[
-['General principles',['Verify the request and identify the patient using approved identifiers.','Explain the procedure and obtain cooperation or consent as required.','Perform hand hygiene and use appropriate PPE.','Collect the specimen in the correct sterile or designated container without contaminating it.','Label at the bedside according to policy and send promptly with the required documentation.']],
-['Common specimens',['Urine: use the instructed clean-catch or catheter sampling method; avoid collecting from a drainage bag for culture.','Blood cultures: collect using strict aseptic technique and the prescribed bottles and timing.','Sputum: coach the patient to produce a deep respiratory specimen rather than saliva.','Wound specimens: follow local protocol and collect from the appropriate site after required preparation.']],
-['Laboratory methods',['Microscopy can provide rapid preliminary information.','Culture attempts to grow organisms for identification and susceptibility testing.','Antigen, antibody and molecular tests may detect components or genetic material of pathogens.']],
-['Clinical example',['A contaminated urine sample can produce misleading results. Explain clean-catch collection and follow the laboratory\'s transport requirements.']]
-],terms:['Specimen: a sample collected for examination.','Culture: laboratory growth of microorganisms.','Sensitivity testing: laboratory assessment of which antimicrobial agents may inhibit an isolate.']},
-{intro:'Laboratory safety protects staff, patients and the environment from exposure to infectious material, chemicals and sharps.',sections:[
-['Safe working practices',['Treat clinical specimens as potentially infectious.','Wear task-appropriate PPE and remove it safely after use.','Do not eat, drink, apply cosmetics or mouth-pipette in the laboratory.','Keep work surfaces clean and report spills or incidents promptly.']],
-['Sharps safety',['Never recap used needles unless a specific approved procedure requires it.','Dispose of needles and other sharps immediately into approved puncture-resistant containers.','Do not overfill sharps containers.']],
-['Biomedical waste',['Segregate waste at the point of generation using the facility\'s colour-coded system and policy.','Do not place loose sharps in ordinary waste.','Handle infectious waste and specimens using approved containers and routes.']],
-['Needle-stick or splash exposure',['Wash needlestick or cut injuries with soap and water; flush splashes to eyes or mucous membranes with water.','Report immediately and seek urgent occupational-health assessment according to facility protocol.','Do not delay assessment because post-exposure management can be time-sensitive.']],
-['Clinical example',['After a needlestick injury, the nurse should immediately wash the area, report the incident and follow the facility\'s urgent exposure-management pathway.']]
-],terms:['Biohazard: a biological material that may pose a risk to health.','Sharps: items capable of cutting or puncturing skin.','Exposure incident: contact with potentially infectious material through a defined route.']},
-{intro:'Antimicrobial medicines act against bacteria, viruses, fungi or parasites. The correct medicine depends on the suspected or confirmed cause, patient factors and current clinical guidance.',sections:[
-['Main groups',['Antibacterials act against bacteria.','Antivirals act against selected viruses.','Antifungals treat fungal infections.','Antiparasitic medicines treat selected parasitic infections.']],
-['Appropriate antibiotic use',['Antibiotics do not treat viral infections such as the common cold.','The choice of antibiotic should follow clinical assessment, local guidelines and culture results when available.','Patients should take medicines exactly as prescribed and should not share or save antibiotics for later.']],
-['Antimicrobial resistance',['Resistance occurs when microorganisms change so medicines become less effective.','Unnecessary use, incorrect selection, inadequate infection control and inappropriate use can contribute to resistance.','Antimicrobial stewardship promotes appropriate drug, dose, route and duration.']],
-['Nursing responsibilities',['Check allergies, prescription, patient identity, dose, route and timing.','Monitor therapeutic response and possible adverse reactions.','Collect ordered cultures before starting antimicrobials when directed and when this does not delay urgent care.','Teach patients not to self-medicate with leftover antibiotics.']],
-['Clinical example',['If a culture identifies a bacterium resistant to the initial medicine, the prescriber may revise treatment. Nurses support safe administration, monitoring and patient education.']]
-],terms:['Antimicrobial: an agent that acts against microorganisms.','Resistance: ability of a microorganism to survive exposure to a medicine that would normally inhibit it.','Stewardship: coordinated actions that promote appropriate antimicrobial use.']}
+
+const lectureTopics=[
+'Introduction and basic concepts',
+'Definitions and terminology',
+'History and development',
+'Principles and classifications',
+'Structure and functions',
+'Assessment and identification',
+'Clinical importance in nursing',
+'Patient care and nursing responsibilities',
+'Prevention and safety',
+'Revision and key concepts'
 ];
-const commonReferences=['Tortora, Funke and Case, Microbiology: An Introduction.','Murray, Rosenthal and Pfaller, Medical Microbiology.','OpenStax, Microbiology (free educational textbook).','World Health Organization (WHO), infection prevention and control resources.'];
-function show(id){['login','categories','semesters','subjects','resources'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
-function login(){let name=document.getElementById('student').value.trim();if(!name){alert('Please enter your name');return;}document.getElementById('welcome').innerText='Welcome, '+name+'! 🎓';show('categories');}
-function choose(program){selectedProgram=program;document.getElementById('program').innerText='📚 '+program;let grid=document.getElementById('semesterGrid');grid.innerHTML='';for(let i=1;i<=8;i++){let div=document.createElement('div');div.className='sem';div.innerHTML='<strong>📘 Semester '+i+'</strong><span>Open subjects →</span>';div.onclick=()=>openSemester(i);grid.appendChild(div);}show('semesters');}
-function openSemester(n){selectedSemester=n;document.getElementById('semesterTitle').innerText=selectedProgram+' - Semester '+n;let grid=document.getElementById('subjectGrid');grid.innerHTML='';let subjects=selectedProgram==='LUMHS Nursing'?(lumhsSubjects[n]||[]):['Subject list being prepared'];subjects.forEach(subject=>{let div=document.createElement('div');div.className='subject';div.innerHTML='<span>📖</span><strong></strong>';div.querySelector('strong').textContent=subject;div.onclick=()=>openSubject(subject);grid.appendChild(div);});show('subjects');}
-function openSubject(subject){selectedSubject=subject;document.getElementById('subjectTitle').innerText='📘 '+subject;document.getElementById('resourceOptions').classList.remove('hidden');document.getElementById('notesContent').innerHTML='';show('resources');}
-function resource(type){if(type==='Study Notes'){showStudyNotes();}else{alert(type+' content is being prepared.');}}
-function backToResources(){document.getElementById('notesContent').innerHTML='';document.getElementById('resourceOptions').classList.remove('hidden');}
-function showStudyNotes(){
-const notes=courses[selectedSubject],content=document.getElementById('notesContent');document.getElementById('resourceOptions').classList.add('hidden');
-if(!notes){content.innerHTML='<div class="panel"><h2>'+selectedSubject+'</h2><p>Lecture outline is being added. Please use your course outline and instructor notes while this subject is updated.</p><button onclick="backToResources()">← Back</button></div>';return;}
-let html='<button class="back" onclick="backToResources()">← Back to Resources</button><h2>'+selectedSubject+' – Study Notes</h2><p>Semester '+selectedSemester+' | Nursing Study Hub</p>';
-notes.forEach((lesson,index)=>{html+='<div class="lesson"><h3>📘 Lecture '+(index+1)+': '+lesson[0]+'</h3><ul>'+lesson.slice(1).map(topic=>'<li>'+topic+'</li>').join('')+'</ul><button onclick="openLesson('+index+')">Open Lecture →</button></div>';});content.innerHTML=html;content.classList.remove('hidden');content.scrollIntoView({behavior:'smooth',block:'start'});
-}
 
-
-// Semester 3 course outlines
-Object.assign(courses,{
-'Professional Communication Skills':[
-['Foundations of Professional Communication','Purpose and principles of professional communication','Communication process and barriers','Verbal, non-verbal and written communication','Professional behaviour in healthcare'],
-['Therapeutic Communication','Active listening and empathy','Open and closed questions','Clarification, reflection and summarising','Responding to anxiety and distress'],
-['Communication with Patients and Families','Respectful introductions and patient preferences','Culturally responsive communication','Health literacy and plain language','Family involvement and boundaries'],
-['Interprofessional Communication','Roles of the healthcare team','Structured handover and SBAR','Escalation of concerns','Teamwork and conflict resolution'],
-['Documentation and Clinical Records','Principles of accurate documentation','Objective versus subjective language','Timely entries and approved abbreviations','Confidentiality and record security'],
-['Communication in Difficult Situations','Breaking bad news: role and limits of the nurse','De-escalation and managing anger','Communicating with distressed patients','Seeking senior support'],
-['Digital and Written Communication','Professional emails and reports','Electronic health record communication','Telehealth communication principles','Digital professionalism and privacy'],
-['Presentation and Academic Communication','Planning a short presentation','Organising evidence and references','Speaking clearly and answering questions','Giving and receiving feedback'],
-['Ethics, Law and Communication','Consent and shared decision-making','Confidentiality and its limits','Communication, dignity and patient rights','Reporting errors and safety concerns']
-],
-'Clinical Pharmacology & Drug Administration-I':[
-['Introduction to Clinical Pharmacology','Definitions: pharmacology, pharmacokinetics and pharmacodynamics','Drug sources and classifications','Therapeutic, adverse and toxic effects','Nursing responsibilities in medication safety'],
-['Pharmacokinetics','Absorption and bioavailability','Distribution and protein binding','Metabolism and first-pass effect','Excretion and half-life'],
-['Pharmacodynamics and Drug Response','Drug-receptor interactions','Agonists and antagonists','Dose-response relationships','Factors affecting individual responses'],
-['Medication Orders and Safety','Components of a complete medication order','Patient identification and allergy checks','Medication administration rights and safety checks','High-alert medicines and independent checks'],
-['Routes and Dosage Forms','Oral and enteral medicines','Topical, inhaled and transdermal forms','Parenteral routes: overview and precautions','Route selection and patient considerations'],
-['Medication Calculations','Metric units and conversions','Reading labels and concentrations','Basic dose calculation principles','Double-checking calculations and seeking supervision'],
-['Autonomic and Cardiovascular Drugs: Overview','Autonomic nervous system and drug actions','Antihypertensive drug groups','Diuretics and monitoring considerations','Common adverse effects and patient teaching'],
-['Antimicrobial and Anti-inflammatory Drugs: Overview','Antibiotic classes and responsible use','Antimicrobial resistance','Analgesics and anti-inflammatory medicines','Monitoring for allergy and adverse reactions'],
-['Administration, Monitoring and Documentation','Pre-administration assessment','Safe preparation and administration principles','Monitoring therapeutic and adverse responses','Documentation, reporting and patient education']
-],
-'Medical Surgical Nursing-I':[
-['Introduction to Medical-Surgical Nursing','Scope and role of the medical-surgical nurse','Holistic and person-centred care','Clinical reasoning and nursing process','Patient safety and professional responsibilities'],
-['Preoperative Nursing Care','Preoperative assessment and history','Patient education and informed consent roles','Preparation and safety checklist','Psychological support and documentation'],
-['Postoperative Nursing Care','Initial postoperative assessment','Airway, breathing and circulation observation','Pain, nausea and wound monitoring','Recognising and reporting complications'],
-['Care of Patients with Fluid and Electrolyte Problems','Fluid balance and assessment','Dehydration and fluid volume excess','Sodium and potassium imbalance overview','Monitoring, documentation and escalation'],
-['Care of Patients with Respiratory Disorders','Respiratory assessment and oxygenation','Common upper and lower respiratory conditions','Pneumonia and chronic obstructive pulmonary disease overview','Respiratory support and patient education'],
-['Care of Patients with Cardiovascular Disorders','Cardiovascular assessment','Hypertension and coronary artery disease overview','Heart failure: signs and nursing priorities','Monitoring and risk-factor education'],
-['Care of Patients with Gastrointestinal Disorders','Abdominal assessment and nutrition','Gastritis and peptic ulcer disease','Diarrhoea, constipation and bowel disorders','Fluid monitoring and patient education'],
-['Care of Patients with Endocrine Disorders','Endocrine assessment and glucose monitoring','Diabetes mellitus overview','Hypoglycaemia and hyperglycaemia recognition','Patient education and complication prevention'],
-['Perioperative and Medical-Surgical Safety','Infection prevention and wound care','Pain assessment and safe pain management','Falls, pressure injury and venous thromboembolism prevention','Discharge planning and continuity of care']
-],
-'Health Assessment-I':[
-['Principles of Health Assessment','Purpose and components of assessment','Subjective and objective data','Preparation, consent, privacy and safety','Clinical reasoning and documentation'],
-['Health History and Interview','Patient identification and presenting concern','History of present illness','Past, family and social history','Review of systems and summarising findings'],
-['General Survey and Vital Signs','Appearance, behaviour and level of consciousness','Temperature, pulse and respiration','Blood pressure and oxygen saturation','Pain assessment and accurate recording'],
-['Physical Examination Techniques','Inspection and palpation','Percussion and auscultation','Equipment and examination sequence','Infection prevention and patient comfort'],
-['Skin, Hair and Nails Assessment','Skin colour, temperature and moisture','Lesions and skin integrity','Hair and nail assessment','Pressure injury risk and documentation'],
-['Head, Neck and Sensory Assessment','Head and facial symmetry','Eyes and basic vision screening','Ears and hearing screening','Nose, mouth, throat and neck assessment'],
-['Respiratory Assessment','Respiratory history and symptoms','Inspection and chest expansion','Palpation, percussion and auscultation','Recognising abnormal findings and escalation'],
-['Cardiovascular and Peripheral Vascular Assessment','Cardiac history and risk factors','Heart sounds and pulse assessment','Peripheral perfusion and oedema','Recognising and reporting abnormal findings'],
-['Abdominal and Musculoskeletal Assessment','Abdominal history and examination sequence','Bowel sounds and abdominal findings','Joint movement, strength and gait','Documentation and communicating findings']
-],
-'Pathophysiology-I':[
-['Introduction to Pathophysiology','Definition and relationship to anatomy and physiology','Aetiology, risk factors and pathogenesis','Signs, symptoms and clinical manifestations','Acute and chronic disease concepts'],
-['Cellular Adaptation and Cell Injury','Atrophy, hypertrophy, hyperplasia and metaplasia','Causes of cell injury','Reversible and irreversible injury','Cell death: apoptosis and necrosis'],
-['Inflammation and Healing','Acute and chronic inflammation','Cardinal signs and chemical mediators','Tissue repair and wound healing','Factors delaying healing'],
-['Infection and Immune Disorders','How pathogens cause disease','Innate and adaptive immune responses','Hypersensitivity and allergy overview','Autoimmune and immunodeficiency concepts'],
-['Fluid, Electrolyte and Acid-Base Imbalances','Fluid compartments and homeostasis','Oedema and dehydration mechanisms','Sodium and potassium disturbances','Acid-base imbalance overview'],
-['Disorders of the Cardiovascular System','Atherosclerosis and ischaemia','Hypertension mechanisms','Heart failure pathophysiology','Shock: broad mechanisms and warning signs'],
-['Disorders of the Respiratory System','Airway obstruction and ventilation','Asthma and COPD mechanisms','Pneumonia and impaired gas exchange','Hypoxia and respiratory failure overview'],
-['Disorders of the Endocrine and Metabolic Systems','Hormonal regulation and feedback','Diabetes mellitus pathophysiology','Thyroid disorder mechanisms','Metabolic syndrome and complications'],
-['Disorders of the Gastrointestinal and Renal Systems','Inflammation and ulceration in GI disease','Liver dysfunction and jaundice mechanisms','Acute and chronic kidney injury','How pathophysiology relates to clinical findings']
-]
+function show(id){
+document.querySelectorAll('main section').forEach(section=>{
+section.classList.add('hidden');
 });
-
-
-// Semester 4–8 lecture outlines
-Object.assign(courses, {"Applied Psychology": [["Introduction to Psychology", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Learning and Memory", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Motivation and Emotion", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Personality and Individual Differences", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Human Development Across the Lifespan", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Stress, Coping and Resilience", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Psychological Assessment Basics", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Applying Psychology in Nursing", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Medical Surgical Nursing-II": [["Care of Patients with Cardiovascular Disorders", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Care of Patients with Respiratory Disorders", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Care of Patients with Gastrointestinal Disorders", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Care of Patients with Renal and Urinary Disorders", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Care of Patients with Endocrine Disorders", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Care of Patients with Neurological Disorders", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Care of Patients with Musculoskeletal Disorders", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Rehabilitation and Discharge Planning", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Health Assessment-II": [["Advanced Health History", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Assessment of Cardiovascular System", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Assessment of Respiratory System", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Assessment of Abdomen", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Assessment of Neurological System", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Assessment of Musculoskeletal System", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Assessment of Skin and Peripheral Vascular System", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Documentation and Clinical Reasoning", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Pathophysiology-II": [["Cardiovascular Pathophysiology", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Respiratory Pathophysiology", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Gastrointestinal Pathophysiology", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Renal and Urinary Pathophysiology", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Endocrine Pathophysiology", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Neurological Pathophysiology", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Musculoskeletal Pathophysiology", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Integrated Disease Processes", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Clinical Pharmacology & Drug Administration-II": [["Drugs Affecting the Cardiovascular System", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Drugs Affecting the Respiratory System", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Gastrointestinal and Antiemetic Drugs", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Endocrine and Diabetes Medicines", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Central Nervous System Medicines", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Analgesics and Anti-inflammatory Drugs", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Antimicrobial Therapy and Stewardship", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Safe Administration and Monitoring", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Professional Ethics for Nurses": [["Professional Values and Nursing Ethics", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Ethical Principles in Healthcare", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Patient Rights and Informed Consent", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Confidentiality and Privacy", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Professional Accountability and Boundaries", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Ethical Decision-Making", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Legal Responsibilities of Nurses", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Ethical Issues in Clinical Practice", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Civics and Community Engagement": [["Citizenship and Civic Responsibilities", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Constitutional Rights and Duties", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Democracy and Governance", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Community Participation", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Volunteerism and Social Responsibility", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Diversity, Inclusion and Tolerance", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Public Institutions and Services", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Community Project Planning", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Pediatric Health Nursing": [["Growth and Development of Children", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Pediatric Health Assessment", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Newborn and Infant Care", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Nutrition and Common Childhood Problems", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Childhood Respiratory Disorders", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Childhood Infectious Diseases", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Pediatric Emergencies and Safety", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Family-Centred Pediatric Nursing", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Maternal, Neonatal and Child Health Nursing": [["Reproductive Health and Antenatal Care", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Physiological Changes in Pregnancy", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Normal Labour and Birth", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Complications of Pregnancy", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Postnatal Care of Mother", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Essential Newborn Care", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Breastfeeding and Infant Nutrition", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Family Planning and Child Health", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Epidemiology": [["Introduction to Epidemiology", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Measures of Disease Frequency", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Patterns and Determinants of Disease", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Descriptive Epidemiology", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Analytical Epidemiology", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Study Designs in Epidemiology", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Outbreak Investigation", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Disease Prevention and Screening", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Infectious Diseases": [["Principles of Infectious Diseases", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Bacterial Infections", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Viral Infections", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Fungal and Parasitic Infections", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Tuberculosis and Respiratory Infections", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Blood-Borne and Sexually Transmitted Infections", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Emerging and Re-Emerging Infections", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Infection Prevention and Control", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Principles of Teaching & Learning": [["Foundations of Teaching and Learning", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Learning Theories", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Learner Needs and Motivation", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Writing Learning Objectives", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Lesson Planning and Teaching Methods", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Clinical Teaching and Demonstration", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Assessment of Learning", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Feedback and Evaluation", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Public Health Nursing": [["Foundations of Public Health Nursing", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Primary Health Care", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Community Assessment", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Health Promotion and Education", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Maternal and Child Public Health", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Communicable Disease Prevention", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Environmental and Occupational Health", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Community-Based Nursing Practice", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Mental Health Nursing": [["Introduction to Mental Health Nursing", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Mental Health Assessment", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Therapeutic Nurse-Patient Relationship", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Anxiety and Mood Disorders", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Psychotic Disorders", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Substance Use and Related Disorders", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Crisis Intervention and Safety", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Recovery, Rehabilitation and Patient Rights", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Introduction to Biostatistics": [["Introduction to Biostatistics", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Types of Data and Variables", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Data Presentation and Tables", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Measures of Central Tendency", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Measures of Dispersion", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Probability and Sampling", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Introduction to Statistical Tests", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Interpreting Research Results", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Culture, Health & Society": [["Culture and Concepts of Health", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Social Determinants of Health", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Family and Community Structures", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Cultural Beliefs and Health Practices", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Health Inequalities and Equity", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Religion, Values and Healthcare", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Culturally Safe Communication", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Culture-Informed Nursing Care", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Leadership & Management": [["Leadership in Nursing", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Management Principles", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Leadership Styles", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Team Building and Delegation", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Communication and Conflict Management", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Staffing and Resource Management", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Quality Improvement and Patient Safety", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Change Management in Healthcare", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Critical Care Nursing": [["Introduction to Critical Care", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Critical Care Assessment and Monitoring", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Airway and Ventilatory Support", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Haemodynamic Monitoring", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Shock and Sepsis", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Cardiac and Neurological Emergencies", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Critical Care Pharmacology and Safety", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Family Support and End-of-Life Care", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Introduction to Nursing Research": [["Introduction to Nursing Research", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Research Questions and Objectives", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Literature Review", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Research Designs and Methods", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Sampling and Data Collection", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Research Ethics", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Basic Data Analysis", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Evidence-Based Nursing Practice", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Entrepreneurship": [["Introduction to Entrepreneurship", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Identifying Healthcare Needs", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Business Models and Planning", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Market and Stakeholder Analysis", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Financial Planning Basics", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Innovation and Digital Health", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Leadership and Risk Management", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Developing a Healthcare Project", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Elective": [["Introduction to the Selected Elective", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Key Concepts and Terminology", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Foundational Principles", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Current Issues and Evidence", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Applications in Healthcare", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Ethical and Professional Considerations", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Case-Based Learning", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Revision and Integration", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Geriatric Nursing": [["Ageing and Gerontological Nursing", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Comprehensive Geriatric Assessment", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Common Chronic Conditions in Older Adults", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Medication Safety and Polypharmacy", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Mobility, Falls and Frailty", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Cognition, Dementia and Delirium", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Nutrition, Skin and Continence Care", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Palliative Care and Healthy Ageing", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Trends and Issues in Health Care": [["Overview of Contemporary Healthcare", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Healthcare Systems and Policy", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Technology and Digital Health", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Patient Safety and Quality", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Global Health Challenges", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Ethical and Legal Issues", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Workforce and Professional Challenges", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Future Directions in Nursing", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Expository Writing": [["Principles of Expository Writing", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Paragraph Development", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Essay Structure and Organisation", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Clarity, Grammar and Style", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Writing Summaries and Reports", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Academic Sources and Referencing", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Critical Reading and Argument", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Editing and Proofreading", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]], "Clinical Practicum": [["Orientation and Professional Conduct", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Patient Assessment in Clinical Settings", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Nursing Care Planning", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Safe Nursing Skills Under Supervision", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Medication Safety and Documentation", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Communication and Teamwork", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Clinical Reflection and Evaluation", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"], ["Competency Review and Portfolio", "Definition and key concepts", "Principles, assessment or relevant procedures", "Nursing application and safety considerations", "Documentation, communication and review"]]} );
-
-const subjectGuides={
-'Biochemistry':{
-intro:'Biochemistry explains the chemical substances and reactions that keep the human body alive. Nurses use this knowledge to understand laboratory results, nutrition, fluid balance, medicines and changes caused by illness.',
-application:'Nursing application: connect laboratory findings with the patient’s condition, nutrition, hydration, prescribed treatment and clinical observations. Never interpret a result in isolation; consider symptoms, reference ranges and local protocols.',
-key:'Relate each biochemical process to normal body function and to what may change during illness.'
-},
-'Functional English':{
-intro:'Functional English develops the reading, writing, speaking and listening skills needed for safe study and professional communication. Clear language supports accurate handovers, documentation, patient education and teamwork.',
-application:'Nursing application: use simple, respectful language with patients, listen without interruption, confirm understanding, and write factual, clear and timely clinical notes according to institutional policy.',
-key:'Choose language that is clear, accurate, respectful, audience-appropriate and free from unnecessary jargon.'
-},
-'Fundamentals of Nursing-I':{
-intro:'Fundamentals of Nursing introduces the principles, values and basic skills that support safe, compassionate and evidence-informed patient care. Students should practise skills only under appropriate supervision and follow institutional procedures.',
-application:'Nursing application: protect dignity, obtain consent, identify the patient correctly, perform hand hygiene, explain procedures, observe the patient and document care accurately. Follow instructor guidance and facility policy.',
-key:'Safety, dignity, consent, infection prevention, communication and accurate documentation are central to every nursing activity.'
-},
-'Anatomy & Physiology-I':{
-intro:'Anatomy is the study of body structures, while physiology explains how those structures function. Studying both together helps nurses understand normal findings and recognise changes that may require assessment or escalation.',
-application:'Nursing application: use knowledge of normal structure and function when observing vital signs, circulation, movement, skin, neurological responses and blood-related findings. Report unexpected changes promptly.',
-key:'Structure and function are linked; normal physiology provides the baseline for recognising abnormal findings.'
-},
-'Ideology and Constitution of Pakistan':{
-intro:'This subject explores the historical ideas, political developments and constitutional principles that shaped Pakistan. It also introduces citizenship, fundamental rights, public institutions and civic responsibilities.',
-application:'Professional connection: nurses serve diverse communities and should understand citizenship, equality, lawful public institutions, respectful participation and the rights and responsibilities that support social wellbeing.',
-key:'Study historical events in context and distinguish constitutional principles, citizens’ rights and civic responsibilities.'
-},
-'ICT':{
-intro:'Information and Communication Technology (ICT) covers digital tools used to create, store, process and communicate information. In healthcare, appropriate ICT use can support documentation, coordination, learning and access to services.',
-application:'Nursing application: protect passwords, verify information, use approved systems, maintain patient confidentiality, check recipients before sending messages and follow workplace rules for electronic records.',
-key:'Digital information must be accurate, secure, confidential, accessible only to authorised people and used responsibly.'
+document.getElementById(id).classList.remove('hidden');
+window.scrollTo(0,0);
 }
-};
-const topicExplanations={
-'definition and scope':'Begin with a precise definition, then identify what the field includes and what it does not. Understanding its scope helps students organise later concepts and use correct terminology.',
-'importance in nursing':'This knowledge supports safe assessment, sound clinical reasoning, patient education and communication with the healthcare team. Nurses apply it alongside current evidence and local policy.',
-'chemical basis of life':'The body is made of atoms and molecules that interact through chemical bonds and reactions. Water, ions and organic molecules form cells and allow energy transfer, structure and regulation.',
-'functions of carbohydrates':'Carbohydrates are an important energy source. Glucose is used by cells to produce ATP, while glycogen stores glucose mainly in the liver and skeletal muscles.',
-'classification':'Classification groups items by shared features. It makes complex information easier to compare, remember and apply; learn both the basis of each group and examples.',
-'functions of proteins':'Proteins provide structure and perform many tasks, including enzyme activity, transport, immune defence, movement and regulation. Their functions depend on their amino-acid sequence and three-dimensional shape.',
-'structure of amino acids':'Amino acids contain an amino group, a carboxyl group, a hydrogen atom and a variable side chain attached to a central carbon. Side-chain properties influence how proteins fold and function.',
-'types of lipids':'Lipids include triglycerides, phospholipids and sterols. They differ in structure and function, but many are poorly soluble in water and are important in membranes, energy storage and signalling.',
-'cholesterol':'Cholesterol is a sterol needed for cell membranes and the synthesis of steroid hormones, bile acids and vitamin D. Blood lipid assessment considers the overall cardiovascular risk profile, not one value alone.',
-'enzymes':'Enzymes are biological catalysts that speed reactions by lowering activation energy. They are not consumed by the reaction and usually act on particular substrates.',
-'factors affecting enzyme activity':'Temperature, pH, substrate concentration, enzyme concentration and inhibitors can alter enzyme activity. Extreme conditions may change an enzyme’s shape and reduce its function.',
-'vitamins':'Vitamins are organic micronutrients needed in small amounts for normal metabolism, growth and tissue maintenance. Deficiency and excess can both cause harm, so supplementation should follow clinical guidance.',
-'mineral deficiencies':'Minerals support functions such as oxygen transport, nerve signalling, muscle contraction and bone health. Deficiency symptoms vary by mineral and must be assessed with history and appropriate investigations.',
-'body water distribution':'Water is found inside cells and in extracellular spaces, including plasma and interstitial fluid. Distribution is influenced by membranes, electrolytes and osmotic forces.',
-'sodium and potassium':'Sodium is the main extracellular cation and potassium the main intracellular cation. Their gradients are essential for nerve impulses, muscle function and fluid balance; abnormal levels can be dangerous.',
-'fluid balance':'Fluid balance reflects intake, output and shifts between body compartments. Nurses monitor trends such as intake/output, weight, oedema, mucous membranes and prescribed laboratory tests.',
-'anabolism and catabolism':'Anabolism builds larger molecules and usually requires energy; catabolism breaks molecules down and often releases energy. Both processes work together to maintain cells and tissues.',
-'energy production':'Cells transfer energy from nutrients into ATP through pathways including glycolysis, the citric acid cycle and oxidative phosphorylation. Oxygen availability and cell condition affect energy production.',
-'importance of communication':'Effective communication reduces misunderstanding and supports learning, relationships and teamwork. The message should be accurate, respectful and suited to the listener’s language and needs.',
-'verbal communication':'Verbal communication uses spoken or written words. Tone, pace, vocabulary and clarity affect meaning; confirm important information rather than assuming it was understood.',
-'non-verbal communication':'Facial expression, posture, gestures, eye contact and personal space can influence communication. Interpret these cues in cultural and individual context rather than making assumptions.',
-'parts of speech':'Parts of speech describe the grammatical role of words, such as nouns, pronouns, verbs, adjectives, adverbs, prepositions and conjunctions. Correct use improves sentence clarity.',
-'sentence structure':'A complete sentence expresses a complete thought and usually contains a subject and a predicate. Check word order, agreement, punctuation and whether clauses are joined correctly.',
-'tenses':'Verb tense indicates when an action occurs. Consistent tense helps readers understand whether an event is current, completed or planned.',
-'synonyms and antonyms':'Synonyms have similar meanings and antonyms have opposite meanings. Choose words according to context because near-synonyms may differ in tone or exact meaning.',
-'reading comprehension':'Reading comprehension involves identifying the main idea, supporting details, purpose and meaning from context. Re-read complex passages and distinguish facts from opinions.',
-'paragraph writing':'A clear paragraph usually has one main idea, a topic sentence, supporting details and a concluding or linking sentence. Keep ideas in a logical order.',
-'listening comprehension':'Active listening means concentrating, allowing the speaker to finish, clarifying unclear points and summarising key information. In clinical settings, confirm critical instructions using approved communication procedures.',
-'definition of nursing':'Nursing combines health promotion, illness prevention, care of ill and recovering people, advocacy and support for individuals, families and communities. It requires knowledge, skill, ethics and compassion.',
-'history of nursing':'The history of nursing shows how caregiving developed into an organised profession with education, standards, research and professional accountability. Study key developments in their historical context.',
-'nursing roles':'Nurses may act as caregivers, educators, advocates, coordinators, communicators and members of the healthcare team. The scope of each role depends on qualification, law and workplace policy.',
-'assessment':'Assessment is the systematic collection and validation of subjective and objective information. It includes the patient’s history, observations, examination findings and relevant records.',
-'nursing diagnosis':'A nursing diagnosis describes a patient response or health concern that nursing care can address. It is based on assessment data and is different from a medical disease diagnosis.',
-'planning':'Planning sets priorities, measurable goals and nursing interventions with the patient where possible. Goals should be realistic, time-related and reviewed as the patient’s condition changes.',
-'implementation':'Implementation is carrying out planned nursing interventions safely, within the nurse’s competence and according to orders, evidence and institutional policy. Record care and the patient’s response.',
-'evaluation':'Evaluation compares the patient’s response with expected outcomes. Continue, modify or stop interventions as appropriate and communicate important changes to the team.',
-'personal hygiene':'Hygiene care supports comfort, skin integrity, dignity and infection prevention. Assess ability and preferences, provide privacy, encourage independence and observe for skin or oral problems.',
-'vital signs':'Temperature, pulse, respiration and blood pressure provide information about physiological status. Interpret measurements in context, use correct technique and report concerning trends promptly.',
-'body temperature':'Body temperature reflects the balance between heat production and heat loss. Measurement site, device, age, activity and environment can affect readings.',
-'pulse':'Pulse reflects arterial pressure waves produced by heart contraction. Assess rate, rhythm, strength and equality using the correct site and report abnormal findings.',
-'respiration':'Respiration includes movement of air and gas exchange. Observe rate, depth, rhythm, effort and oxygenation signs; count discreetly when appropriate.',
-'blood pressure':'Blood pressure is the force of blood against arterial walls, recorded as systolic over diastolic pressure. Correct cuff size, positioning and rest improve measurement accuracy.',
-'hand washing':'Hand hygiene is a core infection-prevention measure. Use the appropriate handwashing or alcohol-based hand-rub method at recommended moments and follow local infection-control guidance.',
-'personal protective equipment':'PPE such as gloves, gowns, masks and eye protection is selected according to anticipated exposure and transmission risk. Correct donning, removal and disposal reduce contamination.',
-'patient identification':'Use the required approved identifiers before care, medication administration, specimen collection and procedures. Never rely only on room or bed number.',
-'fall prevention':'Assess fall risk and address individual factors such as mobility, medicines, vision and environment. Keep call systems accessible, provide assistance and follow the care plan.',
-'patient rights':'Patients should be treated with dignity and respect, receive understandable information, participate in decisions and have privacy protected, subject to applicable law and policy.',
-'confidentiality':'Share patient information only with authorised people for legitimate care or legal purposes. Protect conversations, records, screens and devices from unauthorised access.',
-'patient positioning':'Positioning supports comfort, breathing, circulation, skin protection and procedures. Select positions according to the patient’s condition, assess tolerance and protect pressure areas.',
-'admission and discharge':'Admission includes identification, initial assessment, orientation and documentation. Discharge planning coordinates instructions, medicines, follow-up and support so the transition is safe.',
-'anatomical position':'The standard anatomical position is standing upright, facing forward, arms at the sides and palms facing forward. Directional terms are described from this reference position.',
-'levels of organization':'The body is organised from chemical and cellular levels to tissues, organs, organ systems and the whole organism. Each level contributes to integrated function.',
-'cell structure':'A typical human cell has a plasma membrane, cytoplasm and a nucleus. Organelles perform specialised functions such as energy production, protein synthesis and waste processing.',
-'cell functions':'Cells obtain nutrients, produce energy, communicate, grow, divide and maintain internal balance. Cell specialisation allows tissues and organs to perform distinct tasks.',
-'types of tissues':'The four primary tissue types are epithelial, connective, muscle and nervous tissue. Their structures are adapted to functions such as covering, support, movement and signalling.',
-'functions of skeleton':'The skeleton supports the body, protects organs, provides attachment for muscles, stores minerals and contains marrow involved in blood-cell production.',
-'types of bones':'Bones are commonly classified by shape as long, short, flat, irregular and sesamoid. Shape relates to function, such as support, protection or leverage.',
-'joints':'Joints connect bones and allow varying degrees of movement. They may be classified structurally and functionally; stability depends on joint surfaces, ligaments and muscles.',
-'types of muscles':'Skeletal muscle is generally voluntary and moves the skeleton; cardiac muscle pumps blood; smooth muscle moves substances through hollow organs and controls vessel diameter.',
-'muscle contraction':'Muscle contraction involves interaction between actin and myosin filaments and requires calcium and ATP. Nerve signals initiate contraction in skeletal muscle.',
-'structure of skin':'The skin includes the epidermis and dermis, with underlying subcutaneous tissue. Hair, nails, glands, blood vessels and sensory receptors support protection and regulation.',
-'functions of skin':'Skin provides a barrier, helps regulate temperature, detects sensation and contributes to vitamin D production. Changes in colour, moisture or integrity may signal health problems.',
-'neurons':'Neurons receive and transmit information using electrical signals and chemical neurotransmitters. Dendrites receive signals, the cell body integrates them and axons carry impulses onward.',
-'central nervous system':'The brain and spinal cord form the central nervous system. They integrate sensory information, coordinate movement and regulate many body functions.',
-'peripheral nervous system':'The peripheral nervous system connects the central nervous system with the rest of the body. It includes sensory and motor pathways and autonomic regulation.',
-'components of blood':'Blood contains plasma, red cells, white cells and platelets. These components transport substances, defend against infection and support clotting.',
-'red blood cells':'Red blood cells contain haemoglobin and transport oxygen from the lungs to tissues, with a role in carbon dioxide transport back toward the lungs.',
-'white blood cells':'White blood cells participate in immune defence. Different types have specialised roles in inflammation, antibody responses and protection against pathogens.',
-'platelets':'Platelets are cell fragments that help form the initial platelet plug and support coagulation. Low or dysfunctional platelets can increase bleeding risk.',
-'heart structure':'The heart has four chambers and valves that maintain one-way blood flow. The right side sends blood to the lungs; the left side pumps blood to the body.',
-'blood vessels':'Arteries carry blood away from the heart, veins return blood and capillaries allow exchange with tissues. Vessel structure reflects pressure and function.',
-'circulation':'Pulmonary circulation moves blood between heart and lungs; systemic circulation supplies the body. Adequate circulation is needed for oxygen and nutrient delivery.',
-'meaning of ideology':'An ideology is a set of ideas and principles that guides political or social beliefs. Study its meaning, historical setting and influence on collective identity.',
-'two nation theory':'The Two-Nation Theory is a major idea in the history of the Pakistan Movement. Examine its arguments, historical context and role in political demands of the period.',
-'pakistan movement':'The Pakistan Movement involved political organisation, negotiations, public mobilisation and constitutional developments. Understand major events as a connected historical process.',
-'sir syed ahmad khan':'Sir Syed Ahmad Khan promoted modern education and intellectual reform among Muslims in British India. Study his educational initiatives and their historical impact.',
-'allama muhammad iqbal':'Allama Muhammad Iqbal was a poet and philosopher whose political thought influenced discussions about Muslim identity and political future in South Asia.',
-'quaid-e-azam':'Muhammad Ali Jinnah led the Muslim League through crucial constitutional and political negotiations that preceded the creation of Pakistan. Study his political role in context.',
-'constitution':'A constitution is the fundamental legal framework that establishes state institutions, distributes powers and sets limits and procedures for government.',
-'fundamental rights':'Fundamental rights protect important freedoms and legal protections. Study the constitutional text and remember that the scope and limits of rights depend on its provisions and applicable law.',
-'federal system':'In a federal system, constitutional authority is divided between national and provincial or regional governments. The constitution defines responsibilities and mechanisms for coordination.',
-'citizens':'Citizenship carries legal status and may include rights, protections and responsibilities. Civic responsibility includes respecting law, participating constructively and recognising the rights of others.',
-'meaning of ict':'ICT refers to digital technologies used to create, process, store and exchange information, including computers, networks, software and communication platforms.',
-'hardware':'Hardware means the physical parts of a computer, such as the processor, memory, storage, keyboard, screen and network devices.',
-'software':'Software is the set of programs and instructions that tell hardware what to do. System software manages devices; application software helps users perform tasks.',
-'operating systems':'An operating system manages hardware resources, files, applications and user interaction. Examples include desktop and mobile operating systems.',
-'file management':'Good file management uses clear names, folders, versions and secure storage. Save work regularly and avoid storing confidential information in unapproved locations.',
-'microsoft word':'Word-processing software is used to create and format documents. Use headings, consistent styles, spelling review and accessible layouts for professional documents.',
-'microsoft excel':'Spreadsheets organise data in rows and columns. Formulas calculate values; check cell references, units and data accuracy before relying on results.',
-'powerpoint':'Presentation software organises information into slides. Use readable text, clear structure, relevant visuals and concise points rather than overcrowded slides.',
-'internet basics':'The internet connects networks worldwide. Use reliable sources, check dates and authors, and avoid sharing personal or patient information on untrusted services.',
-'email communication':'Professional email should have a meaningful subject, appropriate greeting, concise message and correct recipient. Check attachments and recipients before sending.',
-'electronic health records':'Electronic health records store patient information in digital systems. Accurate entries, access controls, audit trails and confidentiality are essential for safe use.',
-'telehealth':'Telehealth uses communication technologies to deliver or support care remotely. Confirm patient identity, privacy, suitability and local rules before using a telehealth service.',
-'data privacy':'Protect personal and health information through strong authentication, least-privilege access, secure devices and approved sharing. Report suspected breaches promptly.'
-};
 
-subjectGuides['Fundamentals of Nursing-II']={intro:'Fundamentals of Nursing-II builds on basic nursing principles and focuses on safe, systematic, person-centred care. Students develop clinical reasoning and practise skills only under supervision and according to institutional policy.',application:'Nursing application: identify the patient correctly, explain care, obtain consent, protect dignity, use infection-prevention measures, observe responses and document accurately. Medication and clinical procedures must follow authorised orders and local protocols.',key:'Use the nursing process, maintain patient safety, communicate clearly and work within your student scope of practice.'};
-subjectGuides['Quantitative Reasoning-I']={intro:'Quantitative reasoning develops the ability to understand numbers, compare quantities, interpret data and solve practical problems. These skills support evidence-informed decisions and accurate interpretation of healthcare information.',application:'Nursing application: check units, estimate whether values are reasonable, interpret charts carefully and seek supervision for any clinical calculation. This learning material is not a substitute for an approved medication-calculation procedure.',key:'Show your working, use correct units, check calculations and interpret what the result means.'};
-subjectGuides['Anatomy & Physiology-II']={intro:'Anatomy and physiology-II examines additional body systems and how they work together to maintain homeostasis. Understanding normal function helps nursing students recognise changes and communicate observations.',application:'Nursing application: relate normal body-system function to patient observations, symptoms and prescribed investigations. Report concerning changes promptly and follow clinical supervision and local escalation procedures.',key:'Learn each organ system, its main functions and how it interacts with other systems.'};
-subjectGuides['Applied Nutrition']={intro:'Applied nutrition explores nutrients, food choices, nutritional assessment and dietary needs across the lifespan. Nutrition affects growth, immunity, healing, energy and the management of many health conditions.',application:'Nursing application: obtain a respectful dietary history, observe nutrition risk, consider cultural preferences and support the patient to follow an authorised care plan. Individual diets should be guided by qualified clinicians.',key:'Connect nutrients and food choices with health needs while avoiding one-size-fits-all advice.'};
-subjectGuides['Theoretical Basis of Nursing']={intro:'Nursing theories provide organised ways to understand people, health, environment and nursing actions. They help students explain the purpose of care and plan individualised, holistic interventions.',application:'Nursing application: use theoretical ideas to guide assessment, patient independence, therapeutic relationships, caring behaviours and reflection. Adapt care to the individual and the clinical setting.',key:'Understand each theorist’s central idea and how it can guide practical nursing care.'};
-subjectGuides['Islamic Studies / Ethics']={intro:'This subject considers moral values, human dignity, compassion and ethical responsibilities. In nursing, ethical practice requires respect for every patient, professional integrity and awareness of applicable law and institutional policy.',application:'Nursing application: protect privacy, communicate honestly, respect patient choices and cultural or religious needs, seek informed consent and consult a supervisor when an ethical concern arises.',key:'Respect dignity, act fairly, protect confidentiality and follow professional codes and local law.'};
-
-
-subjectGuides['Professional Communication Skills']={intro:'Professional communication is essential to safe, respectful and coordinated nursing care. This subject develops therapeutic, interprofessional, written and digital communication skills.',application:'Nursing application: listen actively, use clear language, confirm understanding, protect confidentiality, give structured handovers and promptly escalate patient-safety concerns.',key:'Communicate with empathy, accuracy, respect and professional accountability.'};
-subjectGuides['Clinical Pharmacology & Drug Administration-I']={intro:'Clinical pharmacology explains how medicines act in the body and how nurses contribute to safe medication use. These notes support foundational learning and do not authorise independent prescribing or administration.',application:'Nursing application: follow authorised orders and institutional policy, verify patient identity and allergies, perform required checks, monitor responses and report concerns. Never rely on these notes alone for a real medication dose.',key:'Prioritise medication safety, accurate calculations, monitoring and documentation; practise only under supervision.'};
-subjectGuides['Medical Surgical Nursing-I']={intro:'Medical-surgical nursing focuses on caring for adults with common acute and chronic health problems, using assessment, clinical reasoning and evidence-informed nursing care.',application:'Nursing application: assess systematically, recognise deterioration, communicate changes promptly, implement only authorised care and document patient responses according to local protocols.',key:'Connect disease processes with assessment findings, nursing priorities, patient education and safe evaluation.'};
-subjectGuides['Health Assessment-I']={intro:'Health assessment develops a systematic approach to collecting subjective and objective patient information through history-taking, observation and physical examination.',application:'Nursing application: explain each step, obtain consent, maintain privacy and infection prevention, compare findings with expected patterns and promptly report abnormal or urgent findings.',key:'Use a systematic sequence, distinguish normal from abnormal findings and document objectively.'};
-subjectGuides['Pathophysiology-I']={intro:'Pathophysiology studies how normal body processes change during disease. It links causes and mechanisms of illness with signs, symptoms and complications.',application:'Nursing application: use pathophysiology to understand assessment findings and anticipate care needs, while relying on clinical supervision, current guidelines and patient-specific assessment for decisions.',key:'For each disorder, learn its cause, mechanism, manifestations, complications and clinical significance.'};
-
-function explainGeneralTopic(topic){
- const key=topic.toLowerCase();
- for(const phrase of Object.keys(topicExplanations).sort((a,b)=>b.length-a.length)){
-  if(key.includes(phrase)) return topicExplanations[phrase];
- }
- return 'Study this concept by defining the key term, identifying its main features, explaining why it matters, and connecting it with examples. Use the lecture outline, class notes and recommended textbook to check details and terminology.';
+function login(){
+const name=document.getElementById('student').value.trim();
+if(!name){
+alert('Please enter your name.');
+return;
 }
-function renderGeneralLesson(index,lesson,content){
- const guide=subjectGuides[selectedSubject]||{intro:'This lecture introduces important concepts for the selected subject.',application:'Apply the material responsibly and follow your instructor’s guidance and relevant professional or institutional standards.',key:'Review the definitions, principles and examples in this lecture.'};
- let html='<button class="back" onclick="showStudyNotes()">← Back to Lectures</button><div class="panel notes"><h2 style="color:#1769db">'+selectedSubject+'</h2><h3 style="color:#7539d5">Lecture '+(index+1)+': '+lesson[0]+'</h3><span class="note-tag">Detailed Study Notes</span><span class="note-tag">Semester '+selectedSemester+'</span><h3 style="color:#1769db">Introduction</h3><p>'+guide.intro+'</p><h3 style="color:#07975e">Learning Objectives</h3><p>After studying this lecture, students should be able to explain the main concepts, use relevant terminology, identify practical significance and answer basic review questions.</p><ul>';
- lesson.slice(1).forEach(topic=>{html+='<li>'+topic+'</li>';});
- html+='</ul><h3 style="color:#1769db">Detailed Explanation</h3>';
- lesson.slice(1).forEach((topic,i)=>{html+='<h3 style="color:'+['#07975e','#ae50a0','#ef8130','#1769db','#7539d5'][i%5]+'">'+(i+1)+'. '+topic+'</h3><p>'+explainGeneralTopic(topic)+'</p>';});
- html+='<h3 style="color:#ef8130">Practical / Clinical Connection</h3><p>'+guide.application+'</p><h3 style="color:#7539d5">Key Points to Remember</h3><ul><li>'+guide.key+'</li><li>Use correct subject terminology and explain unfamiliar terms in simple language.</li><li>Connect the theory with examples discussed in class and verify important details with recommended lear
+localStorage.setItem('nursingStudent',name);
+document.getElementById('welcome').textContent='Welcome, '+name+'!';
+show('categories');
+}
+
+function choose(program){
+selectedProgram=program;
+document.getElementById('program').textContent=program;
+renderSemesters();
+show('semesters');
+}
+
+function renderSemesters(){
+let html='';
+for(let i=1;i<=8;i++){
+html+=`
+<div class="sem" onclick="openSemester(${i})">
+<strong>Semester ${i}</strong>
+<span>${lumhsSubjects[i].length} Subjects</span>
+</div>`;
+}
+document.getElementById('semesterGrid').innerHTML=html;
+}
+
+function openSemester(number){
+selectedSemester=number;
+document.getElementById('semesterTitle').textContent=
+selectedProgram+' - Semester '+number;
+
+let html='';
+lumhsSubjects[number].forEach(subject=>{
+html+=`
+<div class="subject" onclick="openSubject(${JSON.stringify(subject)})">
+<span>📖</span>
+<strong>${escapeHTML(subject)}</strong>
+</div>`;
+});
+document.getElementById('subjectGrid').innerHTML=html;
+show('subjects');
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,function(c){
+return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+});
+}
+
+function openSubject(subject){
+selectedSubject=subject;
+document.getElementById('subjectTitle').textContent=subject;
+document.getElementById('notesContent').innerHTML='';
+document.getElementById('resourceOptions').classList.remove('hidden');
+show('resources');
+}
+
+function resource(type){
+document.getElementById('resourceOptions').classList.add('hidden');
+let html=`<button class="back" onclick="backResources()">← Resources</button>`;
+html+=`<h2>${escapeHTML(type)}: ${escapeHTML(selectedSubject)}</h2>`;
+
+if(type==='Study Notes'){
+lectureTopics.forEach((topic,i)=>{
+html+=`
+<div class="lesson">
+<h3>Lecture ${i+1}: ${escapeHTML(topic)}</h3>
+<p><b>Subject:</b> ${escapeHTML(selectedSubject)}</p>
+<p><b>Learning objective:</b> Understand ${escapeHTML(topic.toLowerCase())} and its importance in nursing practice.</p>
+<p><b>Explanation:</b> This lecture introduces ${escapeHTML(topic.toLowerCase())} in the context of ${escapeHTML(selectedSubject)}. Students should learn the relevant definitions, basic principles, important concepts and their relationship to patient care.</p>
+<p><b>Clinical connection:</b> Nurses apply subject knowledge during patient assessment, safe care, communication, documentation and health education. Always follow clinical guidelines and the instructions of qualified supervisors.</p>
+<p><b>Revision:</b> Review the lecture terminology, discuss examples in class and consult your recommended textbook.</p>
+</div>`;
+});
+}
+
+else if(type==='MCQ Practice'){
+const questions=[
+'Which statement best describes the importance of '+selectedSubject+' in nursing?',
+'Why should nurses understand the basic principles of '+selectedSubject+'?',
+'Which action best supports safe nursing practice?',
+'Why is accurate documentation important?',
+'When should a nurse seek guidance from a clinical supervisor?'
+];
+questions.forEach((q,i)=>{
+html+=`
+<div class="lesson">
+<h3>Question ${i+1}</h3>
+<p>${escapeHTML(q)}</p>
+<p>A. To support safe and informed patient care</p>
+<p>B. To avoid communication</p>
+<p>C. To ignore patient assessment</p>
+<p>D. To replace clinical supervision</p>
+<button onclick="checkAnswer(this,'A')">Show Answer</button>
+</div>`;
+});
+}
+
+else if(type==='Past Papers'){
+html+=`
+<div class="lesson">
+<h3>Practice Paper</h3>
+<p><b>Subject:</b> ${escapeHTML(selectedSubject)}</p>
+<h3>Short Questions</h3>
+<ol>
+<li>Define ${escapeHTML(selectedSubject)}.</li>
+<li>Explain its importance in nursing.</li>
+<li>Write five important principles.</li>
+<li>Describe the nurse's responsibilities.</li>
+<li>Explain its relevance to patient safety.</li>
+</ol>
+<h3>Long Questions</h3>
+<ol>
+<li>Discuss the major concepts of ${escapeHTML(selectedSubject)}.</li>
+<li>Explain its application in clinical nursing practice.</li>
+<li>Describe the role of nurses in safe patient care.</li>
+</ol>
+<p><b>Note:</b> These are practice questions, not official past-paper questions.</p>
+</div>`;
+}
+
+else if(type==='Important Questions'){
+html+=`
+<div class="lesson">
+<h3>Important Short Questions</h3>
+<ol>
+<li>What is ${escapeHTML(selectedSubject)}?</li>
+<li>Explain its basic concepts.</li>
+<li>What is its importance in nursing?</li>
+<li>Describe the main principles.</li>
+<li>What are the nursing responsibilities?</li>
+</ol>
+<h3>Important Long Questions</h3>
+<ol>
+<li>Explain ${escapeHTML(selectedSubject)} in detail.</li>
+<li>Discuss its clinical applications.</li>
+<li>Describe its relationship with patient safety and quality care.</li>
+</ol>
+</div>`;
+}
+
+document.getElementById('notesContent').innerHTML=html;
+window.scrollTo(0,0);
+}
+
+function checkAnswer(button,answer){
+button.textContent='Correct answer: '+answer;
+button.disabled=true;
+}
+
+function backResources(){
+document.getElementById('notesContent').innerHTML='';
+document.getElementById('resourceOptions').classList.remove('hidden');
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+const saved=localStorage.getItem('nursingStudent');
+if(saved){
+document.getElementById('student').value=saved;
+}
+});
+</script>
+</body>
+</html>
