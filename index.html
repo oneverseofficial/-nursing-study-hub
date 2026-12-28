@@ -32,6 +32,9 @@ input{width:100%;padding:14px;border:1px solid #ccd7ed;border-radius:12px;margin
 .back{background:#e5edff;color:#1769db;margin-bottom:12px}
 .lesson{background:#fff;border:1px solid #e4eaff;padding:17px;border-radius:15px;margin:12px 0}
 .lesson li{margin:9px 0;line-height:1.5}
+.lesson summary{cursor:pointer;font-size:16px;color:#1769db;list-style:none}
+.lesson summary::-webkit-details-marker{display:none}
+details.lesson[open]{border-color:#1769db}
 footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
 @media(max-width:450px){main{padding:14px}.grid{gap:9px}}
 </style>
@@ -110,6 +113,84 @@ const courses={
 'Fundamentals of Nursing-II':[['Nursing Process and Clinical Judgment','Prioritisation','Outcomes'],['Medication Administration','Rights of administration','Routes'],['Hygiene and Comfort','Bed bath','Pressure injury prevention'],['Mobility and Positioning','Body mechanics','Safe transfer'],['Fluid and Elimination','Intake output','Catheter care'],['Oxygenation','Respiratory assessment','Oxygen safety'],['Wound Care','Healing phases','Dressing'],['Perioperative Care','Pre and post operative'],['Patient Safety','Fall prevention','Incident reporting']],
 'Quantitative Reasoning-I':[['Introduction','Numerical literacy'],['Numbers','Fractions','Decimals'],['Ratios and Proportions','Unit rates'],['Percentages','Increase and decrease'],['Basic Algebra','Equations'],['Measurement','Unit conversion'],['Graphs and Data','Bar and line graphs'],['Statistics','Mean median mode'],['Probability','Risk']],
 'Anatomy & Physiology-II':[['Endocrine System','Hormones'],['Digestive System','Digestion','Absorption'],['Respiratory System','Gas exchange'],['Urinary System','Nephron','Urine formation'],['Reproductive System','Male and female'],['Lymphatic System','Immune organs'],['Special Senses','Eye','Ear'],['Nervous Integration','Autonomic system'],['Homeostasis','Temperature regulation']],
+'Applied Nutrition':[['Human Nutrition','Balanced diet'],['Carbohydrates Proteins Fats','Sources'],['Vitamins and Minerals','Deficiencies'],['Water and Fibre','Hydration'],['Energy Balance','BMI'],['Nutrition Assessment','Diet history'],['Therapeutic Diets','Liquid and soft diet'],['Lifespan Nutrition','Child to older adult'],['Malnutrition','Enteral and parenteral']],
+'Theoretical Basis of Nursing':[['Nursing Theory','Concepts and models'],['Nightingale Theory','Environment'],['Henderson Theory','Basic needs'],['Orem Theory','Self-care deficit'],['Peplau Theory','Interpersonal relations'],['Watson Theory','Human caring'],['Nursing Models','Person health environment'],['Evidence-Based Practice','Research and practice'],['Applying Theory','Reflective practice']],
+'Islamic Studies / Ethics':[['Introduction to Islamic Studies','Basic concepts'],['Ethics in Healthcare','Professional ethics'],['Medical Ethics','Patient rights','Confidentiality']],
+'Professional Communication Skills':[['Introduction to Professional Communication','Importance in nursing','Verbal and non-verbal'],['Therapeutic Communication','Listening','Empathy','Open-ended questions'],['Communication Barriers','Language','Anxiety','Culture'],['Nurse-Patient Relationship','Trust','Confidentiality'],['Team Communication','SBAR technique','Handover'],['Documentation and Reporting','Nursing notes','Incident report'],['Patient Education Communication','Health teaching','Teach-back method'],['Conflict Resolution','Assertiveness','Professional behaviour']],
+'Clinical Pharmacology & Drug Administration-I':[['Introduction to Pharmacology','Drug sources','Pharmacokinetics','Pharmacodynamics'],['Drug Administration Principles','Rights of administration','Routes of drugs'],['Dosage Calculation','Formulas','IV drip rate'],['Antibiotics','Classification','Nursing responsibilities'],['Analgesics and Antipyretics','Paracetamol','NSAIDs','Opioids'],['Cardiovascular Drugs','Antihypertensives','Diuretics'],['Respiratory Drugs','Bronchodilators','Inhalers'],['Drug Safety','Side effects','Allergy','Adverse reactions']],
+'Medical Surgical Nursing-I':[['Introduction to Medical Surgical Nursing','Roles of nurse','Perioperative care'],['Fluid and Electrolyte Disorders','Dehydration','IV therapy'],['Respiratory Disorders','Asthma','COPD','Pneumonia','TB'],['Cardiovascular Disorders','Hypertension','Heart failure','MI'],['Gastrointestinal Disorders','Peptic ulcer','Hepatitis','Appendicitis'],['Renal Disorders','UTI','Renal failure'],['Diabetes Mellitus','Types','Insulin','Complications'],['Pre and Post Operative Care','Checklist','Wound care']],
+'Health Assessment-I':[['Introduction to Health Assessment','Types of assessment','Health history'],['Assessment Techniques','Inspection','Palpation','Percussion','Auscultation'],['Vital Signs Assessment','Temperature','Pulse','BP','Respiration'],['General Survey','Appearance','Nutrition','Mental status'],['Head and Neck Assessment','Eyes','Ears','Thyroid'],['Respiratory Assessment','Chest inspection','Breath sounds'],['Cardiovascular Assessment','Heart sounds','Edema','Pulses'],['Abdominal Assessment','Inspection','Auscultation','Palpation']],
+'Pathophysiology-I':[['Introduction to Pathophysiology','Disease process','Homeostasis'],['Cell Injury and Adaptation','Atrophy','Hypertrophy','Necrosis'],['Inflammation and Healing','Acute inflammation','Wound healing'],['Fluid and Electrolyte Imbalance','Edema','Dehydration'],['Acid-Base Imbalance','Acidosis','Alkalosis'],['Immune Disorders','Hypersensitivity','Autoimmune'],['Infection Pathophysiology','Fever','Sepsis'],['Shock','Types of shock','Stages']]
+};
+
+function show(id){
+  ['login','categories','semesters','subjects','resources'].forEach(x=>{
+    document.getElementById(x).classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function login(){
+  const name=document.getElementById('student').value.trim();
+  if(!name){alert('Pehle apna naam likho');return;}
+  localStorage.setItem('nursingStudentName',name);
+  document.getElementById('welcome').textContent='Welcome, '+name+' 👋';
+  show('categories');
+}
+function logout(){
+  localStorage.removeItem('nursingStudentName');
+  document.getElementById('student').value='';
+  show('login');
+}
+function choose(program){
+  selectedProgram=program;
+  document.getElementById('program').textContent=program;
+  const grid=document.getElementById('semesterGrid');
+  grid.innerHTML='';
+  for(let i=1;i<=8;i++){
+    const soon=i>=4?' • Coming Soon':'';
+    grid.innerHTML+='<div class="sem" onclick="openSemester('+i+')"><strong>Semester '+i+'</strong><span>'+lumhsSubjects[i].length+' Subjects'+soon+'</span></div>';
+  }
+  show('semesters');
+}
+function openSemester(sem){
+  selectedSemester=sem;
+  document.getElementById('semesterTitle').textContent='Semester '+sem;
+  const grid=document.getElementById('subjectGrid');
+  grid.innerHTML='';
+  lumhsSubjects[sem].forEach(function(s){
+    grid.innerHTML+='<div class="subject" onclick="openSubject(this.dataset.s)" data-s="'+s.replace(/"/g,'&quot;')+'"><span>📘</span><strong>'+s+'</strong></div>';
+  });
+  show('subjects');
+}
+function openSubject(subject){
+  selectedSubject=subject;
+  document.getElementById('subjectTitle').textContent=subject;
+  document.getElementById('notesContent').innerHTML='';
+  show('resources');
+}
+function resource(type){
+  const box=document.getElementById('notesContent');
+  if(type!=='Study Notes' || selectedSemester>=4 || !courses[selectedSubject]){
+    box.innerHTML='<div class="panel"><h3>'+type+'</h3><p>🚧 Coming Soon</p></div>';
+    return;
+  }
+  box.innerHTML=courses[selectedSubject].map(function(u,i){
+    return '<details class="lesson"><summary><strong>📦 Unit '+(i+1)+': '+u[0]+'</strong></summary><ul>'+
+      u.slice(1).map(function(t){return '<li>'+t+'</li>';}).join('')+
+      '</ul></details>';
+  }).join('');
+}
+window.onload=function(){
+  const saved=localStorage.getItem('nursingStudentName');
+  if(saved){
+    document.getElementById('welcome').textContent='Welcome, '+saved+' 👋';
+    show('categories');
+  }
+};
+</script>
+</body>
+</html>ption'],['Respiratory System','Gas exchange'],['Urinary System','Nephron','Urine formation'],['Reproductive System','Male and female'],['Lymphatic System','Immune organs'],['Special Senses','Eye','Ear'],['Nervous Integration','Autonomic system'],['Homeostasis','Temperature regulation']],
 'Applied Nutrition':[['Human Nutrition','Balanced diet'],['Carbohydrates Proteins Fats','Sources'],['Vitamins and Minerals','Deficiencies'],['Water and Fibre','Hydration'],['Energy Balance','BMI'],['Nutrition Assessment','Diet history'],['Therapeutic Diets','Liquid and soft diet'],['Lifespan Nutrition','Child to older adult'],['Malnutrition','Enteral and parenteral']],
 'Theoretical Basis of Nursing':[['Nursing Theory','Concepts and models'],['Nightingale Theory','Environment'],['Henderson Theory','Basic needs'],['Orem Theory','Self-care deficit'],['Peplau Theory','Interpersonal relations'],['Watson Theory','Human caring'],['Nursing Models','Person health environment'],['Evidence-Based Practice','Research and practice'],['Applying Theory','Reflective practice']],
 'Islamic Studies / Ethics':[['Introduction to Islamic Studies','Basic concepts'],['Ethics in Healthcare','Professional ethics'],['Medical Ethics','Patient rights','Confidentiality']]
