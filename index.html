@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,18 +37,17 @@ input{width:100%;padding:14px;border:1px solid #ccd7ed;border-radius:12px;margin
 .notes h3{margin-top:25px;line-height:1.4}
 .notes p,.notes li{line-height:1.7}
 .notes li{margin-bottom:8px}
+.note-tag{display:inline-block;background:#eaf1ff;color:#155eef;padding:6px 10px;border-radius:20px;font-size:12px;margin:3px}
 footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
 @media(max-width:450px){main{padding:14px}.grid{gap:9px}.sem,.subject{padding:15px 7px}}
 </style>
 </head>
 <body>
-
 <header>
 <div>🩺 NURSING EDUCATION PLATFORM</div>
 <h1>🎓 Nursing Study Hub</h1>
 <p>Your Complete Learning Companion</p>
 </header>
-
 <main>
 <section id="login" class="panel">
 <h2>👋 Welcome, Future Nurse!</h2>
@@ -57,56 +55,31 @@ footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
 <input id="student" placeholder="Enter your name">
 <button onclick="login()">Continue →</button>
 </section>
-
 <section id="categories" class="hidden">
-<h2 id="welcome">Choose Your Study Program</h2>
-<p>Select your nursing education category.</p>
-<div class="card blue" onclick="choose('LUMHS Nursing')">
-<h3>🏥 LUMHS Nursing</h3><p>For LUMHS affiliated college students</p>
-</div>
-<div class="card green" onclick="choose('Pakistan Nursing')">
-<h3>🇵🇰 Pakistan Nursing</h3><p>For nursing students across Pakistan</p>
-</div>
-<div class="card purple" onclick="choose('International Nursing')">
-<h3>🌍 International Nursing</h3><p>For students worldwide</p>
-</div>
+<h2 id="welcome">Choose Your Study Program</h2><p>Select your nursing education category.</p>
+<div class="card blue" onclick="choose('LUMHS Nursing')"><h3>🏥 LUMHS Nursing</h3><p>For LUMHS affiliated college students</p></div>
+<div class="card green" onclick="choose('Pakistan Nursing')"><h3>🇵🇰 Pakistan Nursing</h3><p>For nursing students across Pakistan</p></div>
+<div class="card purple" onclick="choose('International Nursing')"><h3>🌍 International Nursing</h3><p>For students worldwide</p></div>
 </section>
-
 <section id="semesters" class="hidden">
-<button class="back" onclick="show('categories')">← Back</button>
-<h2 id="program"></h2>
-<p>Select your academic semester.</p>
-<div class="grid" id="semesterGrid"></div>
+<button class="back" onclick="show('categories')">← Back</button><h2 id="program"></h2><p>Select your academic semester.</p><div class="grid" id="semesterGrid"></div>
 </section>
-
 <section id="subjects" class="hidden">
-<button class="back" onclick="show('semesters')">← Back</button>
-<h2 id="semesterTitle"></h2>
-<p>Select your subject.</p>
-<div class="grid" id="subjectGrid"></div>
+<button class="back" onclick="show('semesters')">← Back</button><h2 id="semesterTitle"></h2><p>Select your subject.</p><div class="grid" id="subjectGrid"></div>
 </section>
-
 <section id="resources" class="hidden">
-<button class="back" onclick="show('subjects')">← Back</button>
-<h2 id="subjectTitle"></h2>
-<p>Choose your learning resource.</p>
+<button class="back" onclick="show('subjects')">← Back</button><h2 id="subjectTitle"></h2><p>Choose your learning resource.</p>
 <div id="resourceOptions">
 <div class="card blue" onclick="resource('Study Notes')"><h3>📚 Study Notes</h3><p>Subject learning materials</p></div>
 <div class="card green" onclick="resource('MCQ Practice')"><h3>📝 MCQ Practice</h3><p>Test your knowledge</p></div>
 <div class="card purple" onclick="resource('Past Papers')"><h3>📄 Past Papers</h3><p>Prepare for examinations</p></div>
 <div class="card orange" onclick="resource('Important Questions')"><h3>⭐ Important Questions</h3><p>Short and long questions</p></div>
-</div>
-<div id="notesContent"></div>
+</div><div id="notesContent"></div>
 </section>
 </main>
-
 <footer>💙 Study • Practice • Excel<br>Nursing Study Hub © 2026</footer>
-
 <script>
-let selectedProgram='';
-let selectedSemester=1;
-let selectedSubject='';
-
+let selectedProgram='',selectedSemester=1,selectedSubject='';
 const lumhsSubjects={
 1:['Microbiology','Biochemistry','Functional English','Fundamentals of Nursing-I','Anatomy & Physiology-I','Ideology and Constitution of Pakistan','ICT'],
 2:['Fundamentals of Nursing-II','Quantitative Reasoning-I','Anatomy & Physiology-II','Applied Nutrition','Theoretical Basis of Nursing','Islamic Studies / Ethics'],
@@ -117,257 +90,153 @@ const lumhsSubjects={
 7:['Leadership & Management','Critical Care Nursing','Introduction to Nursing Research','Entrepreneurship','Elective'],
 8:['Geriatric Nursing','Trends and Issues in Health Care','Expository Writing','Elective','Clinical Practicum']
 };
-
 const courses={
 'Microbiology':[
 ['Introduction to Microbiology','Definition and scope','History of microbiology','Branches of microbiology','Importance in nursing'],
-['Bacterial Cell Structure','Bacterial shapes and arrangements','Cell wall and cell membrane','Capsule, flagella and pili','Bacterial growth and reproduction'],
-['Viruses','Definition and characteristics','Structure of viruses','Classification of viruses','Viral replication'],
-['Fungi and Protozoa','Introduction to fungi','Types of fungi','Introduction to protozoa','Common infections'],
-['Infection and Immunity','Definition of infection','Chain of infection','Types of infection','Body defence mechanisms','Types of immunity'],
-['Infection Prevention and Control','Hand hygiene','Medical and surgical asepsis','Sterilization','Disinfection','Hospital infection prevention'],
-['Specimen Collection','Blood specimen collection','Urine specimen collection','Sputum specimen collection','Specimen handling and transport'],
-['Laboratory Safety','Laboratory safety rules','Personal protective equipment','Biomedical waste disposal','Needle-stick injury prevention']
+['Classification of Microorganisms','Major groups of microorganisms','Prokaryotic and eukaryotic cells','Normal flora and pathogens','Beneficial and harmful microbes'],
+['Bacterial Cell Structure and Morphology','Bacterial shapes and arrangements','Cell wall and cell membrane','Capsule, flagella, pili and spores','Gram-positive and Gram-negative bacteria'],
+['Bacterial Growth and Reproduction','Binary fission','Growth requirements','Bacterial growth phases','Factors affecting bacterial growth'],
+['Viruses','Definition and characteristics','Viral structure','DNA and RNA viruses','Viral replication and prevention'],
+['Fungi and Protozoa','Characteristics of fungi','Yeasts and moulds','Basic protozoal groups','Common fungal and protozoal infections'],
+['Infection and Chain of Infection','Infection and disease','Six links in the chain of infection','Modes of transmission','Healthcare-associated infections'],
+['Immunity and Body Defences','Innate and adaptive immunity','Physical and chemical barriers','Antibodies and immune cells','Active and passive immunity'],
+['Sterilization and Disinfection','Cleaning, disinfection and sterilization','Physical methods','Chemical methods','Choosing appropriate methods'],
+['Infection Prevention and Control','Hand hygiene','Standard precautions','Transmission-based precautions','PPE and safe patient care'],
+['Specimen Collection and Laboratory Diagnosis','Blood, urine and sputum specimens','Aseptic specimen collection','Labelling and transport','Basic diagnostic methods'],
+['Laboratory Safety and Biomedical Waste','Laboratory safety rules','PPE and sharps safety','Waste segregation','Needle-stick injury response'],
+['Antimicrobials and Antimicrobial Resistance','Antibiotics and other antimicrobials','Appropriate use of antibiotics','Antimicrobial resistance','Nursing responsibilities']
 ],
-'Biochemistry':[
-['Introduction to Biochemistry','Definition and scope','Importance in nursing','Chemical basis of life'],
-['Carbohydrates','Definition and classification','Functions of carbohydrates','Clinical importance'],
-['Proteins and Amino Acids','Structure of amino acids','Classification of proteins','Functions of proteins'],
-['Lipids','Types of lipids','Functions','Cholesterol'],
-['Enzymes','Definition','Classification','Factors affecting enzyme activity'],
-['Vitamins and Minerals','Fat-soluble vitamins','Water-soluble vitamins','Mineral deficiencies'],
-['Water and Electrolytes','Body water distribution','Sodium and potassium','Fluid balance'],
-['Metabolism','Anabolism and catabolism','Energy production','Metabolic pathways']
-],
-'Functional English':[
-['Introduction to English Communication','Importance of communication','Verbal communication','Non-verbal communication'],
-['Grammar Fundamentals','Parts of speech','Nouns and pronouns','Verbs and adjectives','Articles and prepositions'],
-['Sentence Structure','Types of sentences','Subject and predicate','Sentence correction'],
-['Tenses','Present tense','Past tense','Future tense'],
-['Vocabulary Development','Synonyms and antonyms','Word formation','Medical vocabulary'],
-['Reading Skills','Skimming','Scanning','Reading comprehension'],
-['Writing Skills','Paragraph writing','Essay writing','Formal letters'],
-['Speaking and Listening','Pronunciation','Listening comprehension','Presentation skills']
-],
-'Fundamentals of Nursing-I':[
-['Introduction to Nursing','Definition of nursing','History of nursing','Nursing roles','Qualities of a professional nurse'],
-['Nursing Process','Assessment','Nursing diagnosis','Planning','Implementation','Evaluation'],
-['Basic Patient Care','Personal hygiene','Bathing and grooming','Oral care','Bed making'],
-['Vital Signs','Body temperature','Pulse','Respiration','Blood pressure','Documentation'],
-['Infection Control','Hand washing','Personal protective equipment','Aseptic techniques'],
-['Patient Safety','Patient identification','Fall prevention','Patient rights'],
-['Communication in Nursing','Nurse-patient relationship','Therapeutic communication','Confidentiality'],
-['Basic Nursing Procedures','Patient positioning','Moving patients','Admission and discharge']
-],
-'Anatomy & Physiology-I':[
-['Introduction to Human Body','Anatomy and physiology','Levels of organization','Anatomical position','Body planes and cavities'],
-['Cells and Tissues','Cell structure','Cell functions','Types of tissues'],
-['Skeletal System','Functions of skeleton','Types of bones','Axial skeleton','Joints'],
-['Muscular System','Types of muscles','Muscle structure','Muscle contraction'],
-['Integumentary System','Structure of skin','Functions of skin','Temperature regulation'],
-['Nervous System','Neurons','Central nervous system','Peripheral nervous system'],
-['Blood','Components of blood','Red blood cells','White blood cells','Platelets'],
-['Cardiovascular System','Heart structure','Blood vessels','Circulation']
-],
-'Ideology and Constitution of Pakistan':[
-['Ideology of Pakistan','Meaning of ideology','Historical background','Two Nation Theory','Pakistan Movement'],
-['Muslim Reformers','Educational movements','Sir Syed Ahmad Khan','Allama Muhammad Iqbal','Quaid-e-Azam'],
-['Pakistan Movement','Historical developments','Important events','Creation of Pakistan'],
-['Constitutional Development','Meaning of constitution','Constitutional history'],
-['Constitution of Pakistan','Fundamental rights','Principles of policy','Federal system'],
-['Citizenship and Responsibilities','Rights of citizens','Duties of citizens','Civic responsibility']
-],
-'ICT':[
-['Introduction to ICT','Meaning of ICT','Importance in education','Uses in healthcare'],
-['Computer Fundamentals','Hardware','Software','Input and output devices'],
-['Operating Systems','Introduction','File management','Basic operations'],
-['Microsoft Word','Document creation','Formatting text','Tables and lists'],
-['Microsoft Excel','Worksheets','Basic formulas','Tables and charts'],
-['Microsoft PowerPoint','Creating presentations','Slides and layouts'],
-['Internet and Email','Internet basics','Web browsers','Email communication'],
-['ICT in Healthcare','Electronic health records','Telehealth','Data privacy and security']
-]
+'Biochemistry':[['Introduction to Biochemistry','Definition and scope','Importance in nursing','Chemical basis of life'],['Carbohydrates','Definition and classification','Functions of carbohydrates','Clinical importance'],['Proteins and Amino Acids','Structure of amino acids','Classification of proteins','Functions of proteins'],['Lipids','Types of lipids','Functions','Cholesterol'],['Enzymes','Definition','Classification','Factors affecting enzyme activity'],['Vitamins and Minerals','Fat-soluble vitamins','Water-soluble vitamins','Mineral deficiencies'],['Water and Electrolytes','Body water distribution','Sodium and potassium','Fluid balance'],['Metabolism','Anabolism and catabolism','Energy production','Metabolic pathways']],
+'Functional English':[['Introduction to English Communication','Importance of communication','Verbal communication','Non-verbal communication'],['Grammar Fundamentals','Parts of speech','Nouns and pronouns','Verbs and adjectives','Articles and prepositions'],['Sentence Structure','Types of sentences','Subject and predicate','Sentence correction'],['Tenses','Present tense','Past tense','Future tense'],['Vocabulary Development','Synonyms and antonyms','Word formation','Medical vocabulary'],['Reading Skills','Skimming','Scanning','Reading comprehension'],['Writing Skills','Paragraph writing','Essay writing','Formal letters'],['Speaking and Listening','Pronunciation','Listening comprehension','Presentation skills']],
+'Fundamentals of Nursing-I':[['Introduction to Nursing','Definition of nursing','History of nursing','Nursing roles','Qualities of a professional nurse'],['Nursing Process','Assessment','Nursing diagnosis','Planning','Implementation','Evaluation'],['Basic Patient Care','Personal hygiene','Bathing and grooming','Oral care','Bed making'],['Vital Signs','Body temperature','Pulse','Respiration','Blood pressure','Documentation'],['Infection Control','Hand washing','Personal protective equipment','Aseptic techniques'],['Patient Safety','Patient identification','Fall prevention','Patient rights'],['Communication in Nursing','Nurse-patient relationship','Therapeutic communication','Confidentiality'],['Basic Nursing Procedures','Patient positioning','Moving patients','Admission and discharge']],
+'Anatomy & Physiology-I':[['Introduction to Human Body','Anatomy and physiology','Levels of organization','Anatomical position','Body planes and cavities'],['Cells and Tissues','Cell structure','Cell functions','Types of tissues'],['Skeletal System','Functions of skeleton','Types of bones','Axial skeleton','Joints'],['Muscular System','Types of muscles','Muscle structure','Muscle contraction'],['Integumentary System','Structure of skin','Functions of skin','Temperature regulation'],['Nervous System','Neurons','Central nervous system','Peripheral nervous system'],['Blood','Components of blood','Red blood cells','White blood cells','Platelets'],['Cardiovascular System','Heart structure','Blood vessels','Circulation']],
+'Ideology and Constitution of Pakistan':[['Ideology of Pakistan','Meaning of ideology','Historical background','Two Nation Theory','Pakistan Movement'],['Muslim Reformers','Educational movements','Sir Syed Ahmad Khan','Allama Muhammad Iqbal','Quaid-e-Azam'],['Pakistan Movement','Historical developments','Important events','Creation of Pakistan'],['Constitutional Development','Meaning of constitution','Constitutional history'],['Constitution of Pakistan','Fundamental rights','Principles of policy','Federal system'],['Citizenship and Responsibilities','Rights of citizens','Duties of citizens','Civic responsibility']],
+'ICT':[['Introduction to ICT','Meaning of ICT','Importance in education','Uses in healthcare'],['Computer Fundamentals','Hardware','Software','Input and output devices'],['Operating Systems','Introduction','File management','Basic operations'],['Microsoft Word','Document creation','Formatting text','Tables and lists'],['Microsoft Excel','Worksheets','Basic formulas','Tables and charts'],['Microsoft PowerPoint','Creating presentations','Slides and layouts'],['Internet and Email','Internet basics','Web browsers','Email communication'],['ICT in Healthcare','Electronic health records','Telehealth','Data privacy and security']]
 };
-
-function show(id){
-['login','categories','semesters','subjects','resources'].forEach(x=>document.getElementById(x).classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-}
-
-function login(){
-let name=document.getElementById('student').value.trim();
-if(!name){alert('Please enter your name');return;}
-document.getElementById('welcome').innerText='Welcome, '+name+'! 🎓';
-show('categories');
-}
-
-function choose(program){
-selectedProgram=program;
-document.getElementById('program').innerText='📚 '+program;
-let grid=document.getElementById('semesterGrid');
-grid.innerHTML='';
-for(let i=1;i<=8;i++){
-let div=document.createElement('div');
-div.className='sem';
-div.innerHTML='<strong>📘 Semester '+i+'</strong><span>Open subjects →</span>';
-div.onclick=()=>openSemester(i);
-grid.appendChild(div);
-}
-show('semesters');
-}
-
-function openSemester(n){
-selectedSemester=n;
-document.getElementById('semesterTitle').innerText=selectedProgram+' - Semester '+n;
-let grid=document.getElementById('subjectGrid');
-grid.innerHTML='';
-let subjects=selectedProgram==='LUMHS Nursing'?(lumhsSubjects[n]||[]):['Subject list being prepared'];
-subjects.forEach(subject=>{
-let div=document.createElement('div');
-div.className='subject';
-div.innerHTML='<span>📖</span><strong></strong>';
-div.querySelector('strong').textContent=subject;
-div.onclick=()=>openSubject(subject);
-grid.appendChild(div);
-});
-show('subjects');
-}
-
-function openSubject(subject){
-selectedSubject=subject;
-document.getElementById('subjectTitle').innerText='📘 '+subject;
-document.getElementById('resourceOptions').classList.remove('hidden');
-document.getElementById('notesContent').innerHTML='';
-show('resources');
-}
-
-function resource(type){
-if(type==='Study Notes'){showStudyNotes();}
-else{alert(type+' content is being prepared.');}
-}
-
+const microDetails=[
+{intro:'Microbiology is the scientific study of microorganisms: living organisms and infectious agents too small to be seen clearly without magnification. Important groups include bacteria, fungi, protozoa and microscopic algae. Viruses are acellular infectious agents studied in microbiology.',sections:[
+['Scope',['Medical microbiology studies microbes that affect human health.','Environmental microbiology examines microbes in soil, water and ecosystems.','Food and industrial microbiology study food safety, fermentation and useful microbial products.']],
+['Important milestones',['Robert Hooke described microscopic structures and helped establish cell theory.','Antonie van Leeuwenhoek observed living microorganisms with simple microscopes.','Louis Pasteur supported germ theory and developed pasteurization and vaccines.','Robert Koch developed methods connecting particular microbes with particular diseases.','Joseph Lister promoted antiseptic surgical practice.']],
+['Importance in nursing',['Microbiology explains how infections spread and how they can be prevented.','Nurses apply hand hygiene, aseptic technique, appropriate PPE and safe specimen handling.','Correct cleaning, disinfection and sterilization protect patients from healthcare-associated infections.']],
+['Clinical example',['A patient with a suspected urinary tract infection may need a correctly collected urine specimen. The nurse follows hand hygiene, explains the procedure, avoids contaminating the sample and sends it promptly according to local policy.']]
+],terms:['Microorganism: a microscopic organism or infectious agent.','Pathogen: an agent capable of causing disease.','Infection: entry and multiplication of an infectious agent in a host.','Asepsis: practices used to reduce contamination by microorganisms.']},
+{intro:'Microorganisms are grouped by their cell structure, organization and biological characteristics. The main groups relevant to healthcare are bacteria, viruses, fungi and parasites.',sections:[
+['Major groups',['Bacteria are single-celled prokaryotes without a membrane-bound nucleus.','Fungi are eukaryotes and include yeasts and moulds.','Protozoa are single-celled eukaryotic organisms; some are parasites.','Helminths are multicellular parasitic worms.','Viruses contain genetic material in a protein coat and can reproduce only inside host cells.']],
+['Prokaryotes and eukaryotes',['Prokaryotic cells lack a membrane-bound nucleus; bacteria are prokaryotes.','Eukaryotic cells contain a nucleus and membrane-bound organelles; human cells, fungi and protozoa are eukaryotic.']],
+['Normal flora and pathogens',['Normal microbiota live on or in the body without usually causing disease and may help protect against pathogens.','Opportunistic pathogens can cause infection when host defences are weakened or when they enter an unusual body site.','A pathogen is a microorganism or infectious agent capable of causing disease.']],
+['Clinical example',['Bacteria that normally live in the intestine can cause serious infection if introduced into the urinary tract. This is one reason correct catheter care and aseptic technique matter.']]
+],terms:['Normal microbiota: microbes commonly present on or in a healthy person.','Opportunistic pathogen: an organism that causes disease under certain conditions.','Eukaryote: a cell with a membrane-bound nucleus.','Prokaryote: a cell without a membrane-bound nucleus.']},
+{intro:'Bacteria are single-celled prokaryotic organisms. Their size, shape, arrangement and cell-wall properties help identify them in the laboratory.',sections:[
+['Shapes and arrangements',['Cocci are spherical bacteria; they may occur in pairs, chains or clusters.','Bacilli are rod-shaped bacteria.','Spiral forms include spirilla and spirochetes.','Arrangement can provide a clue, but identification requires laboratory testing.']],
+['Cell structures',['The cell wall gives shape and protection. Many bacteria contain peptidoglycan in the wall.','The cell membrane controls movement of substances into and out of the cell.','A capsule may help some bacteria resist phagocytosis.','Flagella support movement; pili may help attachment or transfer of genetic material.','Some bacteria form endospores that survive harsh conditions.']],
+['Gram staining',['Gram-positive bacteria generally retain crystal violet and appear purple because of their thick peptidoglycan wall.','Gram-negative bacteria generally appear pink or red after counterstaining and have an outer membrane.','Gram staining is an initial laboratory clue, not a complete identification.']],
+['Clinical example',['A Gram stain from a clinical specimen can help the laboratory and clinical team choose further tests. Nurses must collect and transport the specimen correctly to avoid misleading results.']]
+],terms:['Coccus: spherical bacterium.','Bacillus: rod-shaped bacterium.','Capsule: outer protective layer found in some bacteria.','Endospore: resistant dormant structure formed by certain bacteria.']},
+{intro:'Most bacteria reproduce by binary fission, in which one cell divides into two genetically similar daughter cells. Under favourable conditions, populations can increase rapidly.',sections:[
+['Growth requirements',['Many bacteria need water, nutrients and a suitable temperature.','Oxygen requirements differ: some need oxygen, some grow without it, and some tolerate oxygen but do not use it.','Acidity and salt concentration also influence growth.']],
+['Growth phases',['Lag phase: cells adapt to their environment.','Log phase: cells divide rapidly.','Stationary phase: growth rate and cell death become roughly balanced as nutrients become limited.','Death phase: viable cell numbers decline.']],
+['Factors affecting growth',['Temperature, pH, oxygen, nutrients, moisture and waste products affect bacterial growth.','Refrigeration slows growth of many organisms but does not reliably sterilize food or equipment.']],
+['Clinical example',['Proper storage and timely transport of specimens help preserve the organisms present so laboratory results are more reliable. Follow the laboratory instructions for each specimen type.']]
+],terms:['Binary fission: bacterial cell division into two daughter cells.','Culture: growth of microorganisms in or on a prepared medium.','Incubation: maintaining a culture under controlled conditions.']},
+{intro:'Viruses are acellular infectious agents. They contain DNA or RNA surrounded by a protein coat; some also have a lipid envelope. They must enter living host cells to replicate.',sections:[
+['Structure and types',['The genome is either DNA or RNA.','A capsid is the protein coat surrounding the genome.','Enveloped viruses have an outer lipid membrane; non-enveloped viruses do not.','Viruses are often described by their genome, shape, envelope and host range.']],
+['Replication overview',['Attachment: the virus binds to a suitable host-cell receptor.','Entry and uncoating: viral genetic material enters the cell and becomes available.','Synthesis and assembly: the host cell is used to make viral components and assemble new particles.','Release: new virus particles leave the cell, sometimes by budding or cell lysis.']],
+['Prevention',['Vaccination can prevent selected viral infections or reduce severe disease.','Hand hygiene, respiratory etiquette, safe injection practice and appropriate isolation reduce transmission.','Antibiotics do not treat viral infections.']],
+['Clinical example',['For a patient with a suspected respiratory viral infection, the nurse follows current infection-control guidance, uses the recommended PPE and supports testing and isolation decisions made by the clinical team.']]
+],terms:['Capsid: protein coat of a virus.','Genome: genetic material of an organism or virus.','Vaccine: a preparation that trains the immune system to recognize an infectious agent.']},
+{intro:'Fungi are eukaryotic organisms. Medically important fungi include yeasts and moulds. Protozoa are single-celled eukaryotes; some cause human disease.',sections:[
+['Fungi',['Yeasts are usually single-celled and may reproduce by budding.','Moulds grow as branching filaments called hyphae; a mass of hyphae is a mycelium.','Some fungi can cause superficial, skin, mucosal or systemic infections.']],
+['Protozoa',['Protozoa are diverse single-celled eukaryotes.','Some spread through contaminated food or water, while others are transmitted by insect vectors.','Examples of protozoal diseases include malaria and amoebiasis.']],
+['Prevention and care',['Hand hygiene and environmental cleaning help reduce transmission.','Keep skin clean and dry and follow prescribed treatment and isolation advice.','Specimens should be collected and transported using the correct method.']],
+['Clinical example',['A patient receiving prolonged antibiotic therapy may develop oral or vaginal candidiasis. Nurses should recognize reported symptoms, provide education and refer for clinical assessment.']]
+],terms:['Yeast: a usually single-celled fungus.','Hypha: a filament forming the body of many moulds.','Protozoan: a single-celled eukaryotic organism.','Vector: a living carrier that transmits an infectious agent.']},
+{intro:'Infection occurs when an infectious agent enters a host, survives and multiplies. Disease may develop when the agent or the host response causes tissue damage or impaired function.',sections:[
+['Six links in the chain',['Infectious agent: the microorganism or pathogen.','Reservoir: where the agent normally lives or multiplies.','Portal of exit: how it leaves the reservoir.','Mode of transmission: how it travels to another host.','Portal of entry: how it enters the next host.','Susceptible host: a person who can become infected.']],
+['Modes of transmission',['Contact transmission may be direct or indirect through contaminated objects.','Droplet transmission occurs through respiratory droplets at close range.','Airborne transmission involves infectious particles that remain suspended and travel through air.','Other routes include common vehicle transmission through contaminated food, water or blood, and vector-borne transmission.']],
+['Healthcare-associated infection',['An infection associated with receiving healthcare may be present on admission or develop during care.','Risk reduction includes hand hygiene, device care, environmental cleaning and antimicrobial stewardship.']],
+['Clinical example',['For a patient with diarrhoea, nurses use the recommended precautions, clean shared equipment appropriately and reinforce hand hygiene to interrupt transmission.']]
+],terms:['Reservoir: the place where an infectious agent lives or multiplies.','Portal of entry: route by which an agent enters a host.','Healthcare-associated infection: infection linked to healthcare delivery.']},
+{intro:'The immune system protects the body against infectious agents and abnormal cells. It includes physical barriers, immune cells, tissues, organs and soluble proteins.',sections:[
+['Innate immunity',['Innate immunity is present from birth and responds rapidly.','Skin, mucous membranes, stomach acid, inflammation and phagocytic cells are important components.','It is broad and does not produce the same antigen-specific memory as adaptive immunity.']],
+['Adaptive immunity',['Adaptive immunity is specific to particular antigens and can form memory.','B lymphocytes can develop into plasma cells that produce antibodies.','T lymphocytes help coordinate immune responses or destroy infected cells.']],
+['Active and passive immunity',['Active immunity develops when a person's immune system responds to infection or vaccination.','Passive immunity occurs when ready-made antibodies are received, such as maternal antibodies or certain antibody preparations.','Passive protection is usually temporary.']],
+['Clinical example',['Vaccination history helps the healthcare team assess protection against selected infections. Nurses should follow local guidance for vaccine storage, administration, documentation and observation.']]
+],terms:['Antigen: a substance recognized by the immune system.','Antibody: a protein made by B-cell-derived plasma cells that binds a specific antigen.','Phagocytosis: engulfment of particles or microbes by certain cells.']},
+{intro:'Cleaning removes soil and organic material. Disinfection reduces many disease-causing microorganisms on objects. Sterilization destroys or removes all forms of microbial life, including bacterial spores.',sections:[
+['Cleaning first',['Organic matter can interfere with disinfection and sterilization.','Reusable equipment should be cleaned according to manufacturer instructions before further processing.']],
+['Physical methods',['Moist heat under pressure in a validated autoclave is widely used to sterilize suitable instruments.','Dry heat is used for selected heat-stable items.','Filtration can remove microorganisms from some heat-sensitive liquids or air.']],
+['Chemical methods',['Disinfectants are selected according to the surface, organism, contact time and product instructions.','Antiseptics are intended for use on living tissue; disinfectants are intended for inanimate objects.','Never mix chemicals unless the product instructions specifically allow it.']],
+['Nursing responsibilities',['Follow facility policy and manufacturer instructions.','Check packaging integrity, expiry indicators and sterilization records as required.','Do not use damaged or inadequately processed equipment.']],
+['Clinical example',['A reusable instrument must go through the facility-approved cleaning and sterilization pathway before use on another patient.']]
+],terms:['Antiseptic: antimicrobial product used on living tissue.','Disinfectant: chemical product used on inanimate surfaces or objects.','Sterilization: validated process that destroys or removes all forms of microbial life.']},
+{intro:'Infection prevention and control (IPC) combines practical measures that reduce the risk of infection transmission in healthcare settings.',sections:[
+['Hand hygiene',['Clean hands before touching a patient, before a clean or aseptic procedure, after body-fluid exposure risk, after touching a patient and after touching patient surroundings.','Use soap and water when hands are visibly soiled and in other situations specified by local guidance.','Alcohol-based hand rub is appropriate in many routine clinical situations when hands are not visibly soiled.']],
+['Standard precautions',['Apply standard precautions to every patient, based on anticipated exposure.','Use gloves, gowns, masks and eye protection according to the task and exposure risk.','Practice respiratory hygiene, safe injection technique and appropriate sharps disposal.']],
+['Transmission-based precautions',['Contact, droplet or airborne precautions are added when a known or suspected infection requires them.','Follow facility guidance for room placement, PPE and transport.']],
+['Clinical example',['Before wound dressing, the nurse performs hand hygiene, prepares a clean work area, uses the indicated PPE and maintains aseptic technique to avoid contaminating the wound.']]
+],terms:['PPE: personal protective equipment.','Standard precautions: minimum IPC practices used for all patient care.','Aseptic technique: practices that prevent contamination by microorganisms.']},
+{intro:'Clinical specimens help identify infectious agents and guide treatment. Accurate results depend on correct patient identification, collection, labelling, storage and transport.',sections:[
+['General principles',['Verify the request and identify the patient using approved identifiers.','Explain the procedure and obtain cooperation or consent as required.','Perform hand hygiene and use appropriate PPE.','Collect the specimen in the correct sterile or designated container without contaminating it.','Label at the bedside according to policy and send promptly with the required documentation.']],
+['Common specimens',['Urine: use the instructed clean-catch or catheter sampling method; avoid collecting from a drainage bag for culture.','Blood cultures: collect using strict aseptic technique and the prescribed bottles and timing.','Sputum: coach the patient to produce a deep respiratory specimen rather than saliva.','Wound specimens: follow local protocol and collect from the appropriate site after required preparation.']],
+['Laboratory methods',['Microscopy can provide rapid preliminary information.','Culture attempts to grow organisms for identification and susceptibility testing.','Antigen, antibody and molecular tests may detect components or genetic material of pathogens.']],
+['Clinical example',['A contaminated urine sample can produce misleading results. Explain clean-catch collection and follow the laboratory's transport requirements.']]
+],terms:['Specimen: a sample collected for examination.','Culture: laboratory growth of microorganisms.','Sensitivity testing: laboratory assessment of which antimicrobial agents may inhibit an isolate.']},
+{intro:'Laboratory safety protects staff, patients and the environment from exposure to infectious material, chemicals and sharps.',sections:[
+['Safe working practices',['Treat clinical specimens as potentially infectious.','Wear task-appropriate PPE and remove it safely after use.','Do not eat, drink, apply cosmetics or mouth-pipette in the laboratory.','Keep work surfaces clean and report spills or incidents promptly.']],
+['Sharps safety',['Never recap used needles unless a specific approved procedure requires it.','Dispose of needles and other sharps immediately into approved puncture-resistant containers.','Do not overfill sharps containers.']],
+['Biomedical waste',['Segregate waste at the point of generation using the facility's colour-coded system and policy.','Do not place loose sharps in ordinary waste.','Handle infectious waste and specimens using approved containers and routes.']],
+['Needle-stick or splash exposure',['Wash needlestick or cut injuries with soap and water; flush splashes to eyes or mucous membranes with water.','Report immediately and seek urgent occupational-health assessment according to facility protocol.','Do not delay assessment because post-exposure management can be time-sensitive.']],
+['Clinical example',['After a needlestick injury, the nurse should immediately wash the area, report the incident and follow the facility's urgent exposure-management pathway.']]
+],terms:['Biohazard: a biological material that may pose a risk to health.','Sharps: items capable of cutting or puncturing skin.','Exposure incident: contact with potentially infectious material through a defined route.']},
+{intro:'Antimicrobial medicines act against bacteria, viruses, fungi or parasites. The correct medicine depends on the suspected or confirmed cause, patient factors and current clinical guidance.',sections:[
+['Main groups',['Antibacterials act against bacteria.','Antivirals act against selected viruses.','Antifungals treat fungal infections.','Antiparasitic medicines treat selected parasitic infections.']],
+['Appropriate antibiotic use',['Antibiotics do not treat viral infections such as the common cold.','The choice of antibiotic should follow clinical assessment, local guidelines and culture results when available.','Patients should take medicines exactly as prescribed and should not share or save antibiotics for later.']],
+['Antimicrobial resistance',['Resistance occurs when microorganisms change so medicines become less effective.','Unnecessary use, incorrect selection, inadequate infection control and inappropriate use can contribute to resistance.','Antimicrobial stewardship promotes appropriate drug, dose, route and duration.']],
+['Nursing responsibilities',['Check allergies, prescription, patient identity, dose, route and timing.','Monitor therapeutic response and possible adverse reactions.','Collect ordered cultures before starting antimicrobials when directed and when this does not delay urgent care.','Teach patients not to self-medicate with leftover antibiotics.']],
+['Clinical example',['If a culture identifies a bacterium resistant to the initial medicine, the prescriber may revise treatment. Nurses support safe administration, monitoring and patient education.']]
+],terms:['Antimicrobial: an agent that acts against microorganisms.','Resistance: ability of a microorganism to survive exposure to a medicine that would normally inhibit it.','Stewardship: coordinated actions that promote appropriate antimicrobial use.']}
+];
+const commonReferences=['Tortora, Funke and Case, Microbiology: An Introduction.','Murray, Rosenthal and Pfaller, Medical Microbiology.','OpenStax, Microbiology (free educational textbook).','World Health Organization (WHO), infection prevention and control resources.'];
+function show(id){['login','categories','semesters','subjects','resources'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function login(){let name=document.getElementById('student').value.trim();if(!name){alert('Please enter your name');return;}document.getElementById('welcome').innerText='Welcome, '+name+'! 🎓';show('categories');}
+function choose(program){selectedProgram=program;document.getElementById('program').innerText='📚 '+program;let grid=document.getElementById('semesterGrid');grid.innerHTML='';for(let i=1;i<=8;i++){let div=document.createElement('div');div.className='sem';div.innerHTML='<strong>📘 Semester '+i+'</strong><span>Open subjects →</span>';div.onclick=()=>openSemester(i);grid.appendChild(div);}show('semesters');}
+function openSemester(n){selectedSemester=n;document.getElementById('semesterTitle').innerText=selectedProgram+' - Semester '+n;let grid=document.getElementById('subjectGrid');grid.innerHTML='';let subjects=selectedProgram==='LUMHS Nursing'?(lumhsSubjects[n]||[]):['Subject list being prepared'];subjects.forEach(subject=>{let div=document.createElement('div');div.className='subject';div.innerHTML='<span>📖</span><strong></strong>';div.querySelector('strong').textContent=subject;div.onclick=()=>openSubject(subject);grid.appendChild(div);});show('subjects');}
+function openSubject(subject){selectedSubject=subject;document.getElementById('subjectTitle').innerText='📘 '+subject;document.getElementById('resourceOptions').classList.remove('hidden');document.getElementById('notesContent').innerHTML='';show('resources');}
+function resource(type){if(type==='Study Notes'){showStudyNotes();}else{alert(type+' content is being prepared.');}}
+function backToResources(){document.getElementById('notesContent').innerHTML='';document.getElementById('resourceOptions').classList.remove('hidden');}
 function showStudyNotes(){
-const notes=courses[selectedSubject];
-const content=document.getElementById('notesContent');
-document.getElementById('resourceOptions').classList.add('hidden');
-if(!notes){
-content.innerHTML='<div class="panel"><h2>'+selectedSubject+'</h2><p>Study material is being prepared.</p><button onclick="backToResources()">← Back</button></div>';
-return;
-}
+const notes=courses[selectedSubject],content=document.getElementById('notesContent');document.getElementById('resourceOptions').classList.add('hidden');
+if(!notes){content.innerHTML='<div class="panel"><h2>'+selectedSubject+'</h2><p>Study material is being prepared.</p><button onclick="backToResources()">← Back</button></div>';return;}
 let html='<button class="back" onclick="backToResources()">← Back to Resources</button><h2>'+selectedSubject+' – Study Notes</h2><p>Semester '+selectedSemester+' | Nursing Study Hub</p>';
-notes.forEach((lesson,index)=>{
-html+='<div class="lesson"><h3>📘 Lecture '+(index+1)+': '+lesson[0]+'</h3><ul>'+lesson.slice(1).map(topic=>'<li>'+topic+'</li>').join('')+'</ul><button onclick="openLesson('+index+')">Open Lecture →</button></div>';
-});
-content.innerHTML=html;
+notes.forEach((lesson,index)=>{html+='<div class="lesson"><h3>📘 Lecture '+(index+1)+': '+lesson[0]+'</h3><ul>'+lesson.slice(1).map(topic=>'<li>'+topic+'</li>').join('')+'</ul><button onclick="openLesson('+index+')">Open Lecture →</button></div>';});content.innerHTML=html;
 }
-
 function openLesson(index){
-const lesson=courses[selectedSubject][index];
-const content=document.getElementById('notesContent');
-
-if(selectedSubject==='Microbiology' && index===0){
-content.innerHTML=`
-<button class="back" onclick="showStudyNotes()">← Back to Lectures</button>
-<div class="panel notes">
-<h2 style="color:#1769db">Microbiology</h2>
-<h3 style="color:#7539d5">Lecture 1: Introduction to Microbiology</h3>
-
-<h3 style="color:#1769db">1. Definition of Microbiology</h3>
-<p>Microbiology is the scientific study of microorganisms. These are microscopic organisms that generally cannot be seen with the naked eye. They are studied using microscopes.</p>
-<p>Examples include bacteria, viruses, fungi and protozoa. Some microorganisms cause diseases, while others are beneficial to humans and the environment.</p>
-
-<h3 style="color:#07975e">2. Scope of Microbiology</h3>
-<ul>
-<li><b>Medical Microbiology:</b> Studies microorganisms that cause human diseases.</li>
-<li><b>Environmental Microbiology:</b> Studies microorganisms in soil, water and the environment.</li>
-<li><b>Food Microbiology:</b> Studies microorganisms involved in food production and spoilage.</li>
-<li><b>Industrial Microbiology:</b> Uses microorganisms to produce antibiotics and enzymes.</li>
-<li><b>Agricultural Microbiology:</b> Studies microorganisms that affect soil fertility and plants.</li>
-</ul>
-
-<h3 style="color:#ae50a0">3. History of Microbiology</h3>
-<ul>
-<li><b>Robert Hooke:</b> Published observations of microscopic structures and introduced the term cell.</li>
-<li><b>Antonie van Leeuwenhoek:</b> Observed bacteria and other microorganisms using simple microscopes.</li>
-<li><b>Louis Pasteur:</b> Contributed to germ theory, pasteurization and vaccination.</li>
-<li><b>Robert Koch:</b> Developed methods for linking specific microorganisms with specific diseases.</li>
-<li><b>Joseph Lister:</b> Promoted antiseptic methods in surgery.</li>
-</ul>
-
-<h3 style="color:#ef8130">4. Branches of Microbiology</h3>
-<ul>
-<li><b>Bacteriology:</b> Study of bacteria.</li>
-<li><b>Virology:</b> Study of viruses.</li>
-<li><b>Mycology:</b> Study of fungi.</li>
-<li><b>Parasitology:</b> Study of parasites.</li>
-<li><b>Protozoology:</b> Study of protozoa.</li>
-<li><b>Immunology:</b> Study of the immune system.</li>
-</ul>
-
-<h3 style="color:#1769db">5. Importance in Nursing</h3>
-<p>Microbiology is essential in nursing because nurses care for patients who may have infectious diseases. Knowledge of microorganisms helps nurses prevent and control infections.</p>
-<ul>
-<li>Performing proper hand hygiene.</li>
-<li>Using personal protective equipment (PPE).</li>
-<li>Following aseptic techniques.</li>
-<li>Understanding sterilization and disinfection.</li>
-<li>Collecting and handling clinical specimens correctly.</li>
-<li>Protecting patients and healthcare workers.</li>
-</ul>
-
-<h3 style="color:#07975e">6. Clinical Examples</h3>
-<p><b>Urinary Tract Infection:</b> Bacteria can enter the urinary tract and cause infection. Nurses help by maintaining hygiene, collecting urine specimens correctly and monitoring symptoms.</p>
-<p><b>Surgical Site Infection:</b> Microorganisms may enter a surgical wound. Nurses help prevent infection through hand hygiene, aseptic dressing techniques and proper wound care.</p>
-<p><b>Hospital-Acquired Infection:</b> An infection may develop during healthcare delivery. Infection prevention practices help reduce its spread.</p>
-
-<h3 style="color:#7539d5">7. Important Terms</h3>
-<ul>
-<li><b>Microorganism:</b> A microscopic organism.</li>
-<li><b>Pathogen:</b> A microorganism that can cause disease.</li>
-<li><b>Infection:</b> Entry and multiplication of microorganisms in the body.</li>
-<li><b>Immunity:</b> The body's ability to defend itself against infection.</li>
-<li><b>Sterilization:</b> A process that destroys or removes all forms of microbial life, including bacterial spores.</li>
-<li><b>Disinfection:</b> A process that eliminates many or all pathogenic microorganisms on inanimate objects, but not necessarily bacterial spores.</li>
-</ul>
-
-<h3 style="color:#ef8130">8. Summary</h3>
-<p>Microbiology is the study of microorganisms such as bacteria, viruses, fungi and protozoa. It plays an important role in healthcare. Nurses use microbiological knowledge to prevent infections, maintain hygiene and provide safe patient care.</p>
-
-<h3 style="color:#1769db">9. MCQs – Test Your Knowledge</h3>
-<p><b>Q1. What is microbiology?</b><br>A. Study of plants<br>B. Study of microorganisms<br>C. Study of planets<br>D. Study of bones<br><b>Answer: B</b></p>
-<p><b>Q2. Who observed bacteria using simple microscopes?</b><br>A. Louis Pasteur<br>B. Robert Koch<br>C. Antonie van Leeuwenhoek<br>D. Joseph Lister<br><b>Answer: C</b></p>
-<p><b>Q3. Which branch studies viruses?</b><br>A. Mycology<br>B. Virology<br>C. Bacteriology<br>D. Immunology<br><b>Answer: B</b></p>
-<p><b>Q4. Which practice helps prevent infection transmission?</b><br>A. Poor hygiene<br>B. Hand hygiene<br>C. Sharing needles<br>D. Ignoring PPE<br><b>Answer: B</b></p>
-<p><b>Q5. Which branch studies fungi?</b><br>A. Mycology<br>B. Virology<br>C. Parasitology<br>D. Bacteriology<br><b>Answer: A</b></p>
-
-<h3 style="color:#07975e">10. References</h3>
-<ul>
-<li>Tortora, Funke and Case – Microbiology: An Introduction.</li>
-<li>Murray, Rosenthal and Pfaller – Medical Microbiology.</li>
-<li>OpenStax – Microbiology.</li>
-<li>World Health Organization – Infection Prevention and Control resources.</li>
-</ul>
-<p><b>End of Lecture 1 – Keep Learning! 🎓</b></p>
-</div>`;
-return;
+const lesson=courses[selectedSubject][index],content=document.getElementById('notesContent');
+if(selectedSubject==='Microbiology'){
+const d=microDetails[index];
+let html='<button class="back" onclick="showStudyNotes()">← Back to Lectures</button><div class="panel notes"><h2 style="color:#1769db">Microbiology</h2><h3 style="color:#7539d5">Lecture '+(index+1)+': '+lesson[0]+'</h3><span class="note-tag">Nursing Study Notes</span><span class="note-tag">Semester 1</span><h3 style="color:#1769db">Introduction</h3><p>'+d.intro+'</p>';
+d.sections.forEach((s,i)=>{html+='<h3 style="color:'+['#07975e','#ae50a0','#ef8130','#1769db','#7539d5'][i%5]+'">'+(i+1)+'. '+s[0]+'</h3><ul>'+s[1].map(x=>'<li>'+x+'</li>').join('')+'</ul>';});
+html+='<h3 style="color:#7539d5">Important Terms</h3><ul>'+d.terms.map(x=>'<li>'+x+'</li>').join('')+'</ul><h3 style="color:#ef8130">Quick Summary</h3><p>'+d.intro+' Nurses apply these concepts through safe practice, observation, documentation and following facility infection-control policies.</p><h3 style="color:#1769db">MCQs – Test Your Knowledge</h3>';
+const qs=microQuestions[index];qs.forEach((q,i)=>{html+='<p><b>Q'+(i+1)+'. '+q.q+'</b><br>'+q.o.map((o,j)=>String.fromCharCode(65+j)+'. '+o).join('<br>')+'<br><b>Answer: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]+'</b></p>';});
+html+='<h3 style="color:#07975e">References for Further Study</h3><ul>'+commonReferences.map(x=>'<li>'+x+'</li>').join('')+'</ul><p><b>End of Lecture '+(index+1)+' – Keep Learning! 🎓</b></p></div>';content.innerHTML=html;return;
 }
-
-content.innerHTML=`
-<button class="back" onclick="showStudyNotes()">← Back to Lectures</button>
-<div class="panel">
-<h2>${selectedSubject}</h2>
-<h3>Lecture ${index+1}: ${lesson[0]}</h3>
-<p><b>Learning objectives</b></p>
-<p>After studying this lecture, students should understand:</p>
-<ul>${lesson.slice(1).map(topic=>'<li>'+topic+'</li>').join('')}</ul>
-<p>Detailed explanations and clinical examples will be added in future updates.</p>
-</div>`;
+content.innerHTML='<button class="back" onclick="showStudyNotes()">← Back to Lectures</button><div class="panel"><h2>'+selectedSubject+'</h2><h3>Lecture '+(index+1)+': '+lesson[0]+'</h3><p><b>Learning objectives</b></p><p>After studying this lecture, students should understand:</p><ul>'+lesson.slice(1).map(topic=>'<li>'+topic+'</li>').join('')+'</ul><p>Detailed explanations and clinical examples will be added in future updates.</p></div>';
 }
-
-function backToResources(){
-document.getElementById('notesContent').innerHTML='';
-document.getElementById('resourceOptions').classList.remove('hidden');
-}
+const microQuestions=[
+[{q:'What does microbiology study?',o:['Planets','Microorganisms','Bones','Weather'],a:1},{q:'Who observed microorganisms with simple microscopes?',o:['Leeuwenhoek','Newton','Darwin','Harvey'],a:0},{q:'Which scientist is associated with germ theory and pasteurization?',o:['Pasteur','Lister','Hooke','Fleming'],a:0}],
+[{q:'Which group is acellular?',o:['Bacteria','Fungi','Viruses','Protozoa'],a:2},{q:'Bacteria are generally:',o:['Prokaryotic','Plants','Animals','Always multicellular'],a:0},{q:'Normal microbiota may:',o:['Always cause disease','Help protect the host','Be visible to the naked eye','Never change'],a:1}],
+[{q:'Spherical bacteria are called:',o:['Bacilli','Cocci','Hyphae','Virions'],a:1},{q:'Which structure may help bacterial movement?',o:['Flagellum','Nucleus','Mitochondrion','Chloroplast'],a:0},{q:'Gram-positive bacteria usually appear:',o:['Purple','Green','Yellow','Colourless'],a:0}],
+[{q:'Most bacteria reproduce by:',o:['Budding only','Binary fission','Pollination','Mitosis'],a:1},{q:'Which is a bacterial growth phase?',o:['Log phase','Lunar phase','Sleep phase','Solar phase'],a:0},{q:'Refrigeration generally:',o:['Sterilizes food','Slows growth of many bacteria','Kills all spores','Creates bacteria'],a:1}],
+[{q:'Viruses replicate:',o:['Only in host cells','In plain water','On dry surfaces alone','Without genetic material'],a:0},{q:'The protein coat of a virus is the:',o:['Capsid','Capsule','Cell wall','Flagellum'],a:0},{q:'Antibiotics are used to treat:',o:['All viruses','Bacterial infections when indicated','All allergies','All fevers'],a:1}],
+[{q:'Yeasts are:',o:['Fungi','Viruses','Bacteria','Helminths'],a:0},{q:'Moulds commonly grow as:',o:['Hyphae','Red cells','Capsids','Platelets'],a:0},{q:'Malaria is caused by a:',o:['Protozoan parasite','Fungus','Prion','Bacterium'],a:0}],
+[{q:'Which is one link in the chain of infection?',o:['Reservoir','Blood pressure','Pulse','Oxygen saturation'],a:0},{q:'A contaminated object can spread infection by:',o:['Indirect contact','Photosynthesis','Digestion','Vaccination'],a:0},{q:'Breaking any link in the chain can:',o:['Help prevent transmission','Guarantee illness','Cause resistance','Replace treatment'],a:0}],
+[{q:'Innate immunity is generally:',o:['Rapid and non-specific','Only from vaccines','Always temporary','A type of antibiotic'],a:0},{q:'Antibodies are produced by:',o:['Plasma cells','Red blood cells','Platelets','Skin cells'],a:0},{q:'Vaccination usually produces:',o:['Active immunity','Passive immunity only','No immune response','Sterilization'],a:0}],
+[{q:'Sterilization destroys:',o:['Only visible dirt','All forms of microbial life including spores','Only odours','Only viruses'],a:1},{q:'Cleaning should generally occur:',o:['Before disinfection or sterilization','After patient discharge only','Never','Only after sterilization'],a:0},{q:'An antiseptic is intended for:',o:['Living tissue','Floors only','Surgical instruments only','Waste bins'],a:0}],
+[{q:'Standard precautions apply to:',o:['Every patient','Only children','Only known infections','Only operating rooms'],a:0},{q:'PPE means:',o:['Personal protective equipment','Patient pulse evaluation','Primary prevention exercise','Personal patient examination'],a:0},{q:'Hand hygiene helps:',o:['Interrupt transmission','Increase contamination','Replace all PPE','Sterilize instruments'],a:0}],
+[{q:'A specimen should be labelled:',o:['According to policy at collection','At the end of the week','Only if abnormal','By guessing'],a:0},{q:'A urine culture sample should not be collected from:',o:['A drainage bag','A designated sampling port using policy','A clean-catch container','A sterile container'],a:0},{q:'Culture is used to:',o:['Grow microorganisms in the lab','Measure height','Check vision','Measure blood pressure'],a:0}],
+[{q:'Used needles belong in:',o:['Approved sharps container','Ordinary paper bin','Bedside drawer','Laundry bag'],a:0},{q:'After a needlestick, the nurse should:',o:['Wash, report and seek urgent assessment','Ignore it','Hide the incident','Wait several weeks'],a:0},{q:'Specimens should be treated as:',o:['Potentially infectious','Always harmless','Food','Sterile'],a:0}],
+[{q:'Antibiotics treat:',o:['Bacterial infections when indicated','All viral infections','All pain','All allergies'],a:0},{q:'Antimicrobial resistance means:',o:['Medicines become less effective against microbes','The patient becomes immune to all drugs','A medicine expires','A virus becomes a bacterium'],a:0},{q:'Antibiotic stewardship promotes:',o:['Appropriate antimicrobial use','Self-medication','Sharing prescriptions','Stopping all treatment early'],a:0}]
+];
 </script>
 </body>
 </html>
