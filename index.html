@@ -1,20 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nursing Study Hub</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f6ff;color:#172554}
-header{background:linear-gradient(120deg,#155eef,#7738d8);color:white;padding:25px 18px;border-radius:0 0 28px 28px}
+header{background:linear-gradient(120deg,#155eef,#7738d8);color:#fff;padding:25px 18px;border-radius:0 0 28px 28px}
 header h1{margin:8px 0;font-size:27px}
 header p{margin:8px 0;color:#e5eaff}
 main{max-width:850px;margin:auto;padding:20px}
-h2{font-size:21px}
-.card{padding:20px;border-radius:20px;margin:14px 0;color:white;cursor:pointer;box-shadow:0 5px 15px #0001}
+.card{padding:20px;border-radius:20px;margin:14px 0;color:#fff;cursor:pointer;box-shadow:0 5px 15px #0001}
 .blue{background:linear-gradient(120deg,#1677ff,#55a4ff)}
 .green{background:linear-gradient(120deg,#07975e,#43cf94)}
 .purple{background:linear-gradient(120deg,#7539d5,#ae77ff)}
@@ -22,261 +19,177 @@ h2{font-size:21px}
 .card h3{margin:0 0 9px;font-size:20px}
 .card p{margin:0;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.sem,.subject{background:white;color:#24416d;border-radius:17px;padding:20px 10px;text-align:center;box-shadow:0 3px 12px #0001;cursor:pointer;border:1px solid #e4eaff}
+.sem,.subject{background:#fff;color:#24416d;border-radius:17px;padding:20px 10px;text-align:center;box-shadow:0 3px 12px #0001;cursor:pointer;border:1px solid #e4eaff}
 .sem strong{display:block;font-size:17px;color:#1769db}
 .sem span{font-size:12px;color:#71809b}
 .subject{min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 .subject strong{font-size:14px;line-height:1.4}
 .subject span{font-size:23px}
-button{border:0;background:#1769db;color:white;padding:13px 20px;border-radius:12px;font-size:15px;cursor:pointer;margin:5px 0}
+button{border:0;background:#1769db;color:#fff;padding:13px 20px;border-radius:12px;font-size:15px;cursor:pointer;margin:5px 0}
 input{width:100%;padding:14px;border:1px solid #ccd7ed;border-radius:12px;margin:10px 0;font-size:15px}
-.panel{background:white;padding:20px;border-radius:20px;margin-top:18px;box-shadow:0 3px 12px #0001}
-.hidden{display:none!important}
+.panel{background:#fff;padding:20px;border-radius:20px;margin-top:18px;box-shadow:0 3px 12px #0001}
+.hidden{display:none}
 .back{background:#e5edff;color:#1769db;margin-bottom:12px}
-.lesson{background:white;border:1px solid #e4eaff;padding:17px;border-radius:15px;margin:12px 0}
-.lesson h3{margin-top:0}
+.lesson{background:#fff;border:1px solid #e4eaff;padding:17px;border-radius:15px;margin:12px 0}
 .lesson li{margin:9px 0;line-height:1.5}
-.notes h3{margin-top:25px;line-height:1.4}
-.notes p,.notes li{line-height:1.7}
-.notes li{margin-bottom:8px}
-.note-tag{display:inline-block;background:#eaf1ff;color:#155eef;padding:6px 10px;border-radius:20px;font-size:12px;margin:3px}
 footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
-.action{width:100%;text-align:left}
-.answer{background:#e9f8ef;color:#087443;padding:12px;border-radius:10px;margin-top:8px}
-@media(max-width:450px){
-main{padding:14px}
-.grid{gap:9px}
-.sem,.subject{padding:15px 7px}
-}
+@media(max-width:450px){main{padding:14px}.grid{gap:9px}}
 </style>
 </head>
-
 <body>
-
 <header>
 <div>🩺 NURSING EDUCATION PLATFORM</div>
 <h1>🎓 Nursing Study Hub</h1>
 <p>Your Complete Learning Companion</p>
 </header>
-
 <main>
 
 <section id="login" class="panel">
 <h2>👋 Welcome, Future Nurse!</h2>
 <p>Enter your name to explore Nursing Study Hub.</p>
-<input id="student" placeholder="Enter your name" autocomplete="name">
+<input id="student" placeholder="Enter your name">
 <button onclick="login()">Continue →</button>
-<p id="loginError" style="color:#dc2626"></p>
 </section>
 
 <section id="categories" class="hidden">
 <h2 id="welcome">Choose Your Study Program</h2>
 <p>Select your nursing education category.</p>
-
-<div class="card blue" onclick="choose('LUMHS Nursing')">
-<h3>🏥 LUMHS Nursing</h3>
-<p>For LUMHS affiliated college students</p>
-</div>
-
-<div class="card green" onclick="choose('Pakistan Nursing')">
-<h3>🇵🇰 Pakistan Nursing</h3>
-<p>For nursing students across Pakistan</p>
-</div>
-
-<div class="card purple" onclick="choose('International Nursing')">
-<h3>🌍 International Nursing</h3>
-<p>For students worldwide</p>
-</div>
+<div class="card blue" onclick="choose('LUMHS Nursing')"><h3>🏥 LUMHS Nursing</h3><p>For LUMHS affiliated college students</p></div>
+<div class="card green" onclick="choose('Pakistan Nursing')"><h3>🇵🇰 Pakistan Nursing</h3><p>For nursing students across Pakistan</p></div>
+<div class="card purple" onclick="choose('International Nursing')"><h3>🌍 International Nursing</h3><p>For students worldwide</p></div>
+<button class="back" onclick="logout()">Logout</button>
 </section>
 
 <section id="semesters" class="hidden">
 <button class="back" onclick="show('categories')">← Back</button>
-<h2 id="program"></h2>
-<p>Select your academic semester.</p>
+<h2 id="program"></h2><p>Select your academic semester.</p>
 <div class="grid" id="semesterGrid"></div>
 </section>
 
 <section id="subjects" class="hidden">
 <button class="back" onclick="show('semesters')">← Back</button>
-<h2 id="semesterTitle"></h2>
-<p>Select your subject.</p>
+<h2 id="semesterTitle"></h2><p>Select your subject.</p>
 <div class="grid" id="subjectGrid"></div>
 </section>
 
 <section id="resources" class="hidden">
 <button class="back" onclick="show('subjects')">← Back</button>
-<h2 id="subjectTitle"></h2>
-<p>Choose your learning resource.</p>
-
-<div id="resourceOptions">
-<div class="card blue" onclick="resource('Study Notes')">
-<h3>📚 Study Notes</h3>
-<p>Subject learning materials</p>
-</div>
-
-<div class="card green" onclick="resource('MCQ Practice')">
-<h3>📝 MCQ Practice</h3>
-<p>Test your knowledge</p>
-</div>
-
-<div class="card purple" onclick="resource('Past Papers')">
-<h3>📄 Past Papers</h3>
-<p>Prepare for examinations</p>
-</div>
-
-<div class="card orange" onclick="resource('Important Questions')">
-<h3>⭐ Important Questions</h3>
-<p>Short and long questions</p>
-</div>
-</div>
-
+<h2 id="subjectTitle"></h2><p>Choose your learning resource.</p>
+<div class="card blue" onclick="resource('Study Notes')"><h3>📚 Study Notes</h3><p>Subject learning materials</p></div>
+<div class="card green" onclick="resource('MCQ Practice')"><h3>📝 MCQ Practice</h3><p>Test your knowledge</p></div>
+<div class="card purple" onclick="resource('Past Papers')"><h3>📄 Past Papers</h3><p>Prepare for examinations</p></div>
+<div class="card orange" onclick="resource('Important Questions')"><h3>⭐ Important Questions</h3><p>Short and long questions</p></div>
 <div id="notesContent"></div>
 </section>
 
 </main>
-
-<footer>
-💙 Study • Practice • Excel<br>
-Nursing Study Hub © 2026
-</footer>
+<footer>💙 Study • Practice • Excel<br>Nursing Study Hub © 2026</footer>
 
 <script>
-let selectedProgram='';
-let selectedSemester=1;
-let selectedSubject='';
-let studentName='';
+let selectedProgram='',selectedSemester=1,selectedSubject='';
 
 const lumhsSubjects={
-1:[
-'Microbiology',
-'Biochemistry',
-'Functional English',
-'Fundamentals of Nursing-I',
-'Anatomy & Physiology-I',
-'Ideology and Constitution of Pakistan',
-'ICT'
-],
-2:[
-'Fundamentals of Nursing-II',
-'Quantitative Reasoning-I',
-'Anatomy & Physiology-II',
-'Applied Nutrition',
-'Theoretical Basis of Nursing',
-'Islamic Studies / Ethics'
-],
-3:[
-'Professional Communication Skills',
-'Clinical Pharmacology & Drug Administration-I',
-'Medical Surgical Nursing-I',
-'Health Assessment-I',
-'Pathophysiology-I'
-],
-4:[
-'Applied Psychology',
-'Medical Surgical Nursing-II',
-'Health Assessment-II',
-'Pathophysiology-II',
-'Clinical Pharmacology & Drug Administration-II',
-'Professional Ethics for Nurses'
-],
-5:[
-'Civics and Community Engagement',
-'Pediatric Health Nursing',
-'Maternal, Neonatal and Child Health Nursing',
-'Epidemiology',
-'Infectious Diseases'
-],
-6:[
-'Principles of Teaching & Learning',
-'Public Health Nursing',
-'Mental Health Nursing',
-'Introduction to Biostatistics',
-'Culture, Health & Society'
-],
-7:[
-'Leadership & Management',
-'Critical Care Nursing',
-'Introduction to Nursing Research',
-'Entrepreneurship',
-'Elective'
-],
-8:[
-'Geriatric Nursing',
-'Trends and Issues in Health Care',
-'Expository Writing',
-'Elective',
-'Clinical Practicum'
-]
+1:['Microbiology','Biochemistry','Functional English','Fundamentals of Nursing-I','Anatomy & Physiology-I','Ideology and Constitution of Pakistan','ICT'],
+2:['Fundamentals of Nursing-II','Quantitative Reasoning-I','Anatomy & Physiology-II','Applied Nutrition','Theoretical Basis of Nursing','Islamic Studies / Ethics'],
+3:['Professional Communication Skills','Clinical Pharmacology & Drug Administration-I','Medical Surgical Nursing-I','Health Assessment-I','Pathophysiology-I'],
+4:['Applied Psychology','Medical Surgical Nursing-II','Health Assessment-II','Pathophysiology-II','Clinical Pharmacology & Drug Administration-II','Professional Ethics for Nurses'],
+5:['Civics and Community Engagement','Pediatric Health Nursing','Maternal, Neonatal and Child Health Nursing','Epidemiology','Infectious Diseases'],
+6:['Principles of Teaching & Learning','Public Health Nursing','Mental Health Nursing','Introduction to Biostatistics','Culture, Health & Society'],
+7:['Leadership & Management','Critical Care Nursing','Introduction to Nursing Research','Entrepreneurship','Elective'],
+8:['Geriatric Nursing','Trends and Issues in Health Care','Expository Writing','Elective','Clinical Practicum']
 };
-ml+=`
-<div class="lesson">
-<h3>Important Short Questions</h3>
-<ol>
-<li>What is ${escapeHTML(selectedSubject)}?</li>
-<li>Explain its basic concepts.</li>
-<li>What is its importance in nursing?</li>
-<li>Describe the main principles.</li>
-<li>What are the nursing responsibilities?</li>
-</ol>
-<h3>Important Long Questions</h3>
-<ol>
-<li>Explain ${escapeHTML(selectedSubject)} in detail.</li>
-<li>Discuss its clinical applications.</li>
-<li>Describe its relationship with patient safety and quality care.</li>
-</ol>
-</div>`;
-}
-
-document.getElementById('notesContent').innerHTML=html;
-window.scrollTo(0,0);
-}
-
-function checkAnswer(button,answer){
-button.textContent='Correct answer: '+answer;
-button.disabled=true;
-}
-
-function backResources(){
-document.getElementById('notesContent').innerHTML='';
-document.getElementById('resourceOptions').classList.remove('hidden');
-}
-
-window.addEventListener('DOMContentLoaded',()=>{
-const saved=localStorage.getItem('nursingStudent');
-if(saved){
-document.getElementById('student').value=saved;
-}
-});
 
 const courses={
+'Microbiology':[['Introduction to Microbiology','Definition and scope','History','Importance in nursing'],['Classification of Microorganisms','Major groups','Normal flora and pathogens'],['Bacterial Cell Structure','Shapes and arrangements','Gram-positive and Gram-negative'],['Bacterial Growth','Binary fission','Growth phases'],['Viruses','Structure','DNA and RNA viruses','Replication'],['Fungi and Protozoa','Yeasts and moulds','Common infections'],['Chain of Infection','Six links','Modes of transmission'],['Immunity','Innate and adaptive','Active and passive'],['Sterilization and Disinfection','Physical methods','Chemical methods'],['Infection Prevention','Hand hygiene','PPE','Standard precautions'],['Specimen Collection','Blood, urine, sputum','Labelling and transport'],['Lab Safety and Waste','Sharps safety','Waste segregation'],['Antimicrobials and Resistance','Antibiotics','Resistance','Nursing responsibilities']],
+'Biochemistry':[['Introduction to Biochemistry','Scope','Importance in nursing'],['Carbohydrates','Classification','Functions'],['Proteins and Amino Acids','Structure','Functions'],['Lipids','Types','Cholesterol'],['Enzymes','Classification','Factors affecting activity'],['Vitamins and Minerals','Deficiencies','Functions'],['Water and Electrolytes','Fluid balance','Sodium and potassium'],['Metabolism','Anabolism and catabolism']],
+'Functional English':[['English Communication','Verbal','Non-verbal'],['Grammar Fundamentals','Parts of speech','Articles'],['Sentence Structure','Types of sentences'],['Tenses','Present','Past','Future'],['Vocabulary','Synonyms','Medical vocabulary'],['Reading Skills','Skimming','Scanning'],['Writing Skills','Paragraph','Essay','Formal letters'],['Speaking and Listening','Pronunciation','Presentation']],
+'Fundamentals of Nursing-I':[['Introduction to Nursing','History','Roles of nurse'],['Nursing Process','Assessment','Diagnosis','Planning','Implementation','Evaluation'],['Basic Patient Care','Hygiene','Bed making'],['Vital Signs','Temperature','Pulse','Respiration','Blood pressure'],['Infection Control','Hand washing','PPE'],['Patient Safety','Fall prevention','Patient rights'],['Communication','Therapeutic communication'],['Basic Procedures','Positioning','Admission and discharge']],
+'Anatomy & Physiology-I':[['Human Body','Anatomical position','Body cavities'],['Cells and Tissues','Cell structure','Types of tissues'],['Skeletal System','Bones','Joints'],['Muscular System','Types of muscles','Contraction'],['Integumentary System','Skin structure','Functions'],['Nervous System','Neurons','CNS and PNS'],['Blood','RBC','WBC','Platelets'],['Cardiovascular System','Heart','Blood vessels','Circulation']],
+'Ideology and Constitution of Pakistan':[['Ideology of Pakistan','Two Nation Theory'],['Muslim Reformers','Sir Syed','Iqbal','Quaid-e-Azam'],['Pakistan Movement','Creation of Pakistan'],['Constitutional Development','History'],['Constitution of Pakistan','Fundamental rights'],['Citizenship','Rights and duties']],
+'ICT':[['Introduction to ICT','Uses in healthcare'],['Computer Fundamentals','Hardware','Software'],['Operating Systems','File management'],['Microsoft Word','Formatting','Tables'],['Microsoft Excel','Formulas','Charts'],['Microsoft PowerPoint','Slides'],['Internet and Email','Browsers','Email'],['ICT in Healthcare','EHR','Telehealth','Privacy']],
+'Fundamentals of Nursing-II':[['Nursing Process and Clinical Judgment','Prioritisation','Outcomes'],['Medication Administration','Rights of administration','Routes'],['Hygiene and Comfort','Bed bath','Pressure injury prevention'],['Mobility and Positioning','Body mechanics','Safe transfer'],['Fluid and Elimination','Intake output','Catheter care'],['Oxygenation','Respiratory assessment','Oxygen safety'],['Wound Care','Healing phases','Dressing'],['Perioperative Care','Pre and post operative'],['Patient Safety','Fall prevention','Incident reporting']],
+'Quantitative Reasoning-I':[['Introduction','Numerical literacy'],['Numbers','Fractions','Decimals'],['Ratios and Proportions','Unit rates'],['Percentages','Increase and decrease'],['Basic Algebra','Equations'],['Measurement','Unit conversion'],['Graphs and Data','Bar and line graphs'],['Statistics','Mean median mode'],['Probability','Risk']],
+'Anatomy & Physiology-II':[['Endocrine System','Hormones'],['Digestive System','Digestion','Absorption'],['Respiratory System','Gas exchange'],['Urinary System','Nephron','Urine formation'],['Reproductive System','Male and female'],['Lymphatic System','Immune organs'],['Special Senses','Eye','Ear'],['Nervous Integration','Autonomic system'],['Homeostasis','Temperature regulation']],
+'Applied Nutrition':[['Human Nutrition','Balanced diet'],['Carbohydrates Proteins Fats','Sources'],['Vitamins and Minerals','Deficiencies'],['Water and Fibre','Hydration'],['Energy Balance','BMI'],['Nutrition Assessment','Diet history'],['Therapeutic Diets','Liquid and soft diet'],['Lifespan Nutrition','Child to older adult'],['Malnutrition','Enteral and parenteral']],
+'Theoretical Basis of Nursing':[['Nursing Theory','Concepts and models'],['Nightingale Theory','Environment'],['Henderson Theory','Basic needs'],['Orem Theory','Self-care deficit'],['Peplau Theory','Interpersonal relations'],['Watson Theory','Human caring'],['Nursing Models','Person health environment'],['Evidence-Based Practice','Research and practice'],['Applying Theory','Reflective practice']],
+'Islamic Studies / Ethics':[['Introduction to Islamic Studies','Basic concepts'],['Ethics in Healthcare','Professional ethics'],['Medical Ethics','Patient rights','Confidentiality']],
 
-'Islamic Studies / Ethics':[
-['Introduction to Islamic Studies and Ethics','Meaning and definition of Islam','Importance of Islamic education','Basic sources of Islamic teachings','Islam and human values'],
-['The Holy Quran','Introduction and revelation of the Quran','Compilation and preservation','Importance of Quran in daily life','Quranic guidance for humanity'],
-['Hadith and Sunnah','Meaning of Hadith and Sunnah','Importance of Hadith','Types of Hadith','Role of Sunnah in Islamic life'],
-['Articles of Faith','Belief in Allah','Belief in angels','Belief in revealed books','Belief in prophets, the Day of Judgment and destiny'],
-['Five Pillars of Islam','Shahadah','Salah','Zakat','Fasting and Hajj'],
-['Islamic Moral Values','Truthfulness and honesty','Patience and forgiveness','Respect for parents','Justice and kindness'],
-['Islamic Social System','Family values','Rights of neighbours','Rights of women and children','Community responsibilities'],
-['Islamic Ethics in Healthcare','Respect for human dignity','Confidentiality and privacy','Compassionate patient care','Professional responsibility'],
-['Islam and Modern Society','Education and knowledge','Social justice','Peace and tolerance','Responsibilities of citizens']
-],
+/* SEMESTER 3 */
+'Professional Communication Skills':[['Introduction to Professional Communication','Importance in nursing','Verbal and non-verbal'],['Therapeutic Communication','Listening','Empathy','Open-ended questions'],['Communication Barriers','Language','Anxiety','Culture'],['Nurse-Patient Relationship','Trust','Confidentiality'],['Team Communication','SBAR technique','Handover'],['Documentation and Reporting','Nursing notes','Incident report'],['Patient Education Communication','Health teaching','Teach-back method'],['Conflict Resolution','Assertiveness','Professional behaviour']],
+'Clinical Pharmacology & Drug Administration-I':[['Introduction to Pharmacology','Drug sources','Pharmacokinetics','Pharmacodynamics'],['Drug Administration Principles','Rights of administration','Routes of drugs'],['Dosage Calculation','Formulas','IV drip rate'],['Antibiotics','Classification','Nursing responsibilities'],['Analgesics and Antipyretics','Paracetamol','NSAIDs','Opioids'],['Cardiovascular Drugs','Antihypertensives','Diuretics'],['Respiratory Drugs','Bronchodilators','Inhalers'],['Drug Safety','Side effects','Allergy','Adverse reactions']],
+'Medical Surgical Nursing-I':[['Introduction to Medical Surgical Nursing','Roles of nurse','Perioperative care'],['Fluid and Electrolyte Disorders','Dehydration','IV therapy'],['Respiratory Disorders','Asthma','COPD','Pneumonia','TB'],['Cardiovascular Disorders','Hypertension','Heart failure','MI'],['Gastrointestinal Disorders','Peptic ulcer','Hepatitis','Appendicitis'],['Renal Disorders','UTI','Renal failure'],['Diabetes Mellitus','Types','Insulin','Complications'],['Pre and Post Operative Care','Checklist','Wound care']],
+'Health Assessment-I':[['Introduction to Health Assessment','Types of assessment','Health history'],['Assessment Techniques','Inspection','Palpation','Percussion','Auscultation'],['Vital Signs Assessment','Temperature','Pulse','BP','Respiration'],['General Survey','Appearance','Nutrition','Mental status'],['Head and Neck Assessment','Eyes','Ears','Thyroid'],['Respiratory Assessment','Chest inspection','Breath sounds'],['Cardiovascular Assessment','Heart sounds','Edema','Pulses'],['Abdominal Assessment','Inspection','Auscultation','Palpation']],
+'Pathophysiology-I':[['Introduction to Pathophysiology','Disease process','Homeostasis'],['Cell Injury and Adaptation','Atrophy','Hypertrophy','Necrosis'],['Inflammation and Healing','Acute inflammation','Wound healing'],['Fluid and Electrolyte Imbalance','Edema','Dehydration'],['Acid-Base Imbalance','Acidosis','Alkalosis'],['Immune Disorders','Hypersensitivity','Autoimmune'],['Infection Pathophysiology','Fever','Sepsis'],['Shock','Types of shock','Stages']]
+};
 
-'Microbiology':[
-['Introduction to Microbiology','Definition and scope','History of microbiology','Branches of microbiology','Importance in nursing'],
-['Classification of Microorganisms','Major groups of microorganisms','Prokaryotic and eukaryotic cells','Normal flora and pathogens','Beneficial and harmful microbes'],
-['Bacterial Cell Structure','Bacterial shapes and arrangements','Cell wall and cell membrane','Capsule, flagella and spores','Gram-positive and Gram-negative bacteria'],
-['Bacterial Growth','Binary fission','Growth requirements','Bacterial growth phases','Factors affecting bacterial growth'],
-['Viruses','Definition and characteristics','Viral structure','DNA and RNA viruses','Viral replication and prevention'],
-['Fungi and Protozoa','Characteristics of fungi','Yeasts and moulds','Basic protozoal groups','Common infections'],
-['Chain of Infection','Infection and disease','Six links in the chain of infection','Modes of transmission','Healthcare-associated infections'],
-['Immunity','Innate and adaptive immunity','Physical and chemical barriers','Antibodies and immune cells','Active and passive immunity'],
-['Sterilization and Disinfection','Cleaning and disinfection','Physical methods','Chemical methods','Sterilization principles'],
-['Infection Prevention','Hand hygiene','Standard precautions','Transmission-based precautions','PPE and safe patient care']
-],
-
-'Biochemistry':[
-['Introduction to Biochemistry','Definition and scope','Importance in nursing','Chemical basis of life'],
+function show(id){
+  ['login','categories','semesters','subjects','resources'].forEach(x=>{
+    document.getElementById(x).classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function login(){
+  const name=document.getElementById('student').value.trim();
+  if(!name){alert('Pehle apna naam likho');return;}
+  localStorage.setItem('studentName',name);
+  document.getElementById('welcome').textContent='Welcome, '+name+' 👋';
+  show('categories');
+}
+function logout(){
+  localStorage.removeItem('studentName');
+  document.getElementById('student').value='';
+  show('login');
+}
+function choose(program){
+  selectedProgram=program;
+  document.getElementById('program').textContent=program;
+  const grid=document.getElementById('semesterGrid');
+  grid.innerHTML='';
+  for(let i=1;i<=8;i++){
+    const soon=i>=4?' • Coming Soon':'';
+    grid.innerHTML+='<div class="sem" onclick="openSemester('+i+')"><strong>Semester '+i+'</strong><span>'+lumhsSubjects[i].length+' Subjects'+soon+'</span></div>';
+  }
+  show('semesters');
+}
+function openSemester(sem){
+  selectedSemester=sem;
+  document.getElementById('semesterTitle').textContent='Semester '+sem;
+  const grid=document.getElementById('subjectGrid');
+  grid.innerHTML='';
+  lumhsSubjects[sem].forEach(function(s){
+    grid.innerHTML+='<div class="subject" onclick="openSubject(this.dataset.s)" data-s="'+s.replace(/"/g,'&quot;')+'"><span>📘</span><strong>'+s+'</strong></div>';
+  });
+  show('subjects');
+}
+function openSubject(subject){
+  selectedSubject=subject;
+  document.getElementById('subjectTitle').textContent=subject;
+  document.getElementById('notesContent').innerHTML='';
+  show('resources');
+}
+function resource(type){
+  const box=document.getElementById('notesContent');
+  if(type!=='Study Notes' || selectedSemester>=4 || !courses[selectedSubject]){
+    box.innerHTML='<div class="panel"><h3>'+type+'</h3><p>🚧 Coming Soon</p></div>';
+    return;
+  }
+  box.innerHTML=courses[selectedSubject].map(function(u,i){
+    return '<div class="lesson"><h3>Unit '+(i+1)+': '+u[0]+'</h3><ul>'+
+      u.slice(1).map(function(t){return '<li>'+t+'</li>';}).join('')+
+      '</ul></div>';
+  }).join('');
+}
+window.onload=function(){
+  const saved=localStorage.getItem('studentName');
+  if(saved){
+    document.getElementById('welcome').textContent='Welcome, '+saved+' 👋';
+    show('categories');
+  }
+};
+</script>
+</body>
+</html>,'Importance in nursing','Chemical basis of life'],
 ['Carbohydrates','Definition and classification','Functions of carbohydrates','Clinical importance'],
 ['Proteins and Amino Acids','Structure of amino acids','Classification of proteins','Functions of proteins'],
 ['Lipids','Types of lipids','Functions of lipids','Cholesterol'],
