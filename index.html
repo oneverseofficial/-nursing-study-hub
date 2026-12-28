@@ -13,8 +13,7 @@ header h1{margin:8px 0;font-size:27px}
 header p{margin:8px 0;color:#e5eaff}
 main{max-width:850px;margin:auto;padding:20px}
 h2{font-size:21px}
-.card{padding:20px;border-radius:20px;margin:14px 0;color:white;cursor:pointer;box-shadow:0 5px 15px #0001;transition:.2s}
-.card:active,.sem:active{transform:scale(.98)}
+.card{padding:20px;border-radius:20px;margin:14px 0;color:white;cursor:pointer;box-shadow:0 5px 15px #0001}
 .blue{background:linear-gradient(120deg,#1677ff,#55a4ff)}
 .green{background:linear-gradient(120deg,#07975e,#43cf94)}
 .purple{background:linear-gradient(120deg,#7539d5,#ae77ff)}
@@ -22,10 +21,10 @@ h2{font-size:21px}
 .card h3{margin:0 0 9px;font-size:20px}
 .card p{margin:0;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.sem{background:white;color:#24416d;border-radius:17px;padding:20px 10px;text-align:center;box-shadow:0 3px 12px #0001;cursor:pointer;border:1px solid #e4eaff}
+.sem,.subject{background:white;color:#24416d;border-radius:17px;padding:20px 10px;text-align:center;box-shadow:0 3px 12px #0001;cursor:pointer;border:1px solid #e4eaff}
 .sem strong{display:block;font-size:17px;color:#1769db}
 .sem span{font-size:12px;color:#71809b}
-.subject{background:white;color:#24416d;border-radius:16px;padding:17px 12px;text-align:center;box-shadow:0 3px 12px #0001;cursor:pointer;border:1px solid #e4eaff;min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.subject{min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 .subject strong{font-size:14px;line-height:1.4}
 .subject span{font-size:23px}
 button{border:0;background:#1769db;color:white;padding:13px 20px;border-radius:12px;font-size:15px;cursor:pointer}
@@ -121,8 +120,9 @@ const lumhsSubjects={
 };
 
 function show(id){
-['login','categories','semesters','subjects','resources'].forEach(x=>
-document.getElementById(x).classList.add('hidden'));
+['login','categories','semesters','subjects','resources'].forEach(x=>{
+document.getElementById(x).classList.add('hidden');
+});
 document.getElementById(id).classList.remove('hidden');
 }
 
@@ -150,8 +150,7 @@ show('semesters');
 
 function openSemester(n){
 selectedSemester=n;
-document.getElementById('semesterTitle').innerText=
-selectedProgram+' - Semester '+n;
+document.getElementById('semesterTitle').innerText=selectedProgram+' - Semester '+n;
 let grid=document.getElementById('subjectGrid');
 grid.innerHTML='';
 
@@ -162,7 +161,7 @@ subjects=lumhsSubjects[n];
 subjects=['Subject list being prepared'];
 }
 
-subjects.forEach((subject,index)=>{
+subjects.forEach(subject=>{
 let div=document.createElement('div');
 div.className='subject';
 div.innerHTML='<span>📖</span><strong></strong>';
