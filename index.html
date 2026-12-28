@@ -512,7 +512,20 @@ document.getElementById('notesContent').innerHTML='';
 document.getElementById('resourceOptions').classList.remove('hidden');
 }
 
+
 window.addEventListener('DOMContentLoaded',()=>{
+try{
+const saved=localStorage.getItem('nursingStudentName');
+if(saved){
+studentName=saved;
+document.getElementById('student').value=saved;
+document.getElementById('welcome').textContent=
+'Welcome, '+saved+'! Choose Your Study Program';
+show('categories');
+}
+}catch(e){}
+});
+
 try{
 const saved=localStorage.getItem('nursingStudentName');
 if(saved){
