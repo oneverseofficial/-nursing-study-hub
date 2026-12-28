@@ -28,12 +28,16 @@ h2{font-size:21px}
 .subject{min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 .subject strong{font-size:14px;line-height:1.4}
 .subject span{font-size:23px}
-button{border:0;background:#1769db;color:white;padding:13px 20px;border-radius:12px;font-size:15px;cursor:pointer}
+button{border:0;background:#1769db;color:white;padding:13px 20px;border-radius:12px;font-size:15px;cursor:pointer;margin:5px 0}
 input{width:100%;padding:14px;border:1px solid #ccd7ed;border-radius:12px;margin:10px 0;font-size:15px}
-.panel{background:white;padding:20px;border-radius:20px;margin-top:18px}
+.panel{background:white;padding:20px;border-radius:20px;margin-top:18px;box-shadow:0 3px 12px #0001}
 .hidden{display:none}
 .back{background:#e5edff;color:#1769db;margin-bottom:12px}
+.lesson{background:white;border:1px solid #e4eaff;padding:17px;border-radius:15px;margin:12px 0}
+.lesson h3{margin-top:0}
+.lesson li{margin:9px 0;line-height:1.5}
 footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
+@media(max-width:450px){main{padding:14px}.grid{gap:9px}.sem,.subject{padding:15px 7px}}
 </style>
 </head>
 
@@ -93,6 +97,7 @@ footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
 <h2 id="subjectTitle"></h2>
 <p>Choose your learning resource.</p>
 
+<div id="resourceOptions">
 <div class="card blue" onclick="resource('Study Notes')">
 <h3>📚 Study Notes</h3>
 <p>Subject learning materials</p>
@@ -112,6 +117,9 @@ footer{text-align:center;padding:25px;color:#71809b;font-size:13px}
 <h3>⭐ Important Questions</h3>
 <p>Short and long questions</p>
 </div>
+</div>
+
+<div id="notesContent"></div>
 </section>
 
 </main>
@@ -128,8 +136,7 @@ let selectedSemester=1;
 let selectedSubject='';
 
 const lumhsSubjects = {
-
-1: [
+1:[
 'Microbiology',
 'Biochemistry',
 'Functional English',
@@ -138,8 +145,7 @@ const lumhsSubjects = {
 'Ideology and Constitution of Pakistan',
 'ICT'
 ],
-
-2: [
+2:[
 'Fundamentals of Nursing-II',
 'Quantitative Reasoning-I',
 'Anatomy & Physiology-II',
@@ -147,16 +153,14 @@ const lumhsSubjects = {
 'Theoretical Basis of Nursing',
 'Islamic Studies / Ethics'
 ],
-
-3: [
+3:[
 'Professional Communication Skills',
 'Clinical Pharmacology & Drug Administration-I',
 'Medical Surgical Nursing-I',
 'Health Assessment-I',
 'Pathophysiology-I'
 ],
-
-4: [
+4:[
 'Applied Psychology',
 'Medical Surgical Nursing-II',
 'Health Assessment-II',
@@ -164,37 +168,112 @@ const lumhsSubjects = {
 'Clinical Pharmacology & Drug Administration-II',
 'Professional Ethics for Nurses'
 ],
-
-5: [
+5:[
 'Civics and Community Engagement',
 'Pediatric Health Nursing',
 'Maternal, Neonatal and Child Health Nursing',
 'Epidemiology',
 'Infectious Diseases'
 ],
-
-6: [
+6:[
 'Principles of Teaching & Learning',
 'Public Health Nursing',
 'Mental Health Nursing',
 'Introduction to Biostatistics',
 'Culture, Health & Society'
 ],
-
-7: [
+7:[
 'Leadership & Management',
 'Critical Care Nursing',
 'Introduction to Nursing Research',
 'Entrepreneurship',
 'Elective'
 ],
-
-8: [
+8:[
 'Geriatric Nursing',
 'Trends and Issues in Health Care',
 'Expository Writing',
 'Elective',
 'Clinical Practicum'
+]
+};
+
+// SEMESTER 1 STUDY NOTES
+const courses = {
+
+'Microbiology':[
+['Introduction to Microbiology','Definition and scope','History of microbiology','Branches of microbiology','Importance in nursing'],
+['Bacterial Cell Structure','Bacterial shapes and arrangements','Cell wall and cell membrane','Capsule, flagella and pili','Bacterial growth and reproduction'],
+['Viruses','Definition and characteristics','Structure of viruses','Classification of viruses','Viral replication'],
+['Fungi and Protozoa','Introduction to fungi','Types of fungi','Introduction to protozoa','Common infections'],
+['Infection and Immunity','Definition of infection','Chain of infection','Types of infection','Body defence mechanisms','Types of immunity'],
+['Infection Prevention and Control','Hand hygiene','Medical and surgical asepsis','Sterilization','Disinfection','Hospital infection prevention'],
+['Specimen Collection','Blood specimen collection','Urine specimen collection','Sputum specimen collection','Specimen handling and transport'],
+['Laboratory Safety','Laboratory safety rules','Personal protective equipment','Biomedical waste disposal','Needle-stick injury prevention']
+],
+
+'Biochemistry':[
+['Introduction to Biochemistry','Definition and scope','Importance in nursing','Chemical basis of life'],
+['Carbohydrates','Definition and classification','Simple and complex carbohydrates','Functions of carbohydrates','Clinical importance'],
+['Proteins and Amino Acids','Structure of amino acids','Classification of proteins','Functions of proteins','Protein deficiency'],
+['Lipids','Types of lipids','Structure and functions','Cholesterol','Clinical importance'],
+['Enzymes','Definition and characteristics','Classification of enzymes','Factors affecting enzyme activity','Clinical importance'],
+['Vitamins and Minerals','Fat-soluble vitamins','Water-soluble vitamins','Major minerals','Deficiency disorders'],
+['Water and Electrolytes','Body water distribution','Sodium and potassium','Calcium and chloride','Fluid balance'],
+['Metabolism','Introduction to metabolism','Anabolism and catabolism','Energy production','Basic metabolic pathways']
+],
+
+'Functional English':[
+['Introduction to English Communication','Importance of communication','Verbal communication','Non-verbal communication'],
+['Grammar Fundamentals','Parts of speech','Nouns and pronouns','Verbs and adjectives','Articles and prepositions'],
+['Sentence Structure','Types of sentences','Subject and predicate','Simple and complex sentences','Sentence correction'],
+['Tenses','Present tense','Past tense','Future tense','Common tense errors'],
+['Vocabulary Development','Synonyms and antonyms','Word formation','Medical vocabulary','Contextual meanings'],
+['Reading Skills','Skimming','Scanning','Reading comprehension','Identifying main ideas'],
+['Writing Skills','Paragraph writing','Essay writing','Formal letters','Summary writing'],
+['Speaking and Listening','Pronunciation','Listening comprehension','Group discussion','Presentation skills']
+],
+
+'Fundamentals of Nursing-I':[
+['Introduction to Nursing','Definition of nursing','History of nursing','Nursing roles','Qualities of a professional nurse'],
+['Nursing Process','Assessment','Nursing diagnosis','Planning','Implementation','Evaluation'],
+['Basic Patient Care','Personal hygiene','Bathing and grooming','Oral care','Bed making'],
+['Vital Signs','Body temperature','Pulse','Respiration','Blood pressure','Documentation'],
+['Infection Control','Hand washing','Personal protective equipment','Aseptic techniques','Standard precautions'],
+['Patient Safety','Patient identification','Fall prevention','Safe environment','Patient rights'],
+['Communication in Nursing','Nurse-patient relationship','Therapeutic communication','Documentation','Confidentiality'],
+['Basic Nursing Procedures','Patient positioning','Moving and lifting patients','Admission and discharge','Basic observations']
+],
+
+'Anatomy & Physiology-I':[
+['Introduction to Human Body','Anatomy and physiology','Levels of organization','Anatomical position','Body planes and cavities'],
+['Cells and Tissues','Cell structure','Cell functions','Types of tissues','Basic tissue organization'],
+['Skeletal System','Functions of skeleton','Types of bones','Axial skeleton','Appendicular skeleton','Joints'],
+['Muscular System','Types of muscles','Skeletal muscle structure','Muscle contraction','Major muscle groups'],
+['Integumentary System','Structure of skin','Functions of skin','Hair and nails','Temperature regulation'],
+['Nervous System','Neurons','Central nervous system','Peripheral nervous system','Basic nerve functions'],
+['Blood','Components of blood','Red blood cells','White blood cells','Platelets','Blood groups'],
+['Cardiovascular System','Heart structure','Blood vessels','Circulation','Basic cardiac function']
+],
+
+'Ideology and Constitution of Pakistan':[
+['Ideology of Pakistan','Meaning of ideology','Historical background','Two Nation Theory','Pakistan Movement'],
+['Muslim Reformers','Educational movements','Sir Syed Ahmad Khan','Allama Muhammad Iqbal','Quaid-e-Azam'],
+['Pakistan Movement','Historical developments','Important events','Role of Muslim leadership','Creation of Pakistan'],
+['Constitutional Development','Meaning of constitution','Constitutional history','Constitutional principles'],
+['Constitution of Pakistan','Fundamental rights','Principles of policy','Structure of government','Federal system'],
+['Citizenship and Responsibilities','Rights of citizens','Duties of citizens','National unity','Civic responsibility']
+],
+
+'ICT':[
+['Introduction to ICT','Meaning of ICT','Importance in education','Uses in healthcare','Basic computer concepts'],
+['Computer Fundamentals','Hardware','Software','Input devices','Output devices','Storage devices'],
+['Operating Systems','Introduction to operating systems','File management','Folders and documents','Basic computer operations'],
+['Microsoft Word','Document creation','Formatting text','Tables and lists','Page layout'],
+['Microsoft Excel','Worksheets','Rows and columns','Basic formulas','Tables and charts'],
+['Microsoft PowerPoint','Creating presentations','Slides and layouts','Adding images','Presentation skills'],
+['Internet and Email','Internet basics','Web browsers','Email communication','Online research'],
+['ICT in Healthcare','Electronic health records','Digital patient information','Telehealth','Data privacy and security']
 ]
 
 };
@@ -208,45 +287,33 @@ document.getElementById(id).classList.remove('hidden');
 
 function login(){
 let name=document.getElementById('student').value.trim();
-
 if(!name){
 alert('Please enter your name');
 return;
 }
-
 document.getElementById('welcome').innerText='Welcome, '+name+'! 🎓';
 show('categories');
 }
 
 function choose(program){
-
 selectedProgram=program;
-
 document.getElementById('program').innerText='📚 '+program;
 
 let grid=document.getElementById('semesterGrid');
 grid.innerHTML='';
 
 for(let i=1;i<=8;i++){
-
 let div=document.createElement('div');
-
 div.className='sem';
 div.innerHTML='<strong>📘 Semester '+i+'</strong><span>Open subjects →</span>';
-
 div.onclick=()=>openSemester(i);
-
 grid.appendChild(div);
-
 }
-
 show('semesters');
 }
 
 function openSemester(n){
-
 selectedSemester=n;
-
 document.getElementById('semesterTitle').innerText=
 selectedProgram+' - Semester '+n;
 
@@ -262,199 +329,98 @@ subjects=['Subject list being prepared'];
 }
 
 subjects.forEach(subject=>{
-
 let div=document.createElement('div');
-
 div.className='subject';
 div.innerHTML='<span>📖</span><strong></strong>';
-
 div.querySelector('strong').textContent=subject;
-
 div.onclick=()=>openSubject(subject);
-
 grid.appendChild(div);
-
 });
-
 show('subjects');
 }
 
 function openSubject(subject){
-
 selectedSubject=subject;
-
 document.getElementById('subjectTitle').innerText='📘 '+subject;
-
+document.getElementById('resourceOptions').classList.remove('hidden');
+document.getElementById('notesContent').innerHTML='';
 show('resources');
 }
 
 function resource(type){
 
-alert(type+' for '+selectedSubject+' will be added here.');
+if(type==='Study Notes'){
+showStudyNotes();
+}else{
+alert(type+' content is being prepared.');
+}
 
+}
+
+function showStudyNotes(){
+
+const notes=courses[selectedSubject];
+const content=document.getElementById('notesContent');
+
+document.getElementById('resourceOptions').classList.add('hidden');
+
+if(!notes){
+content.innerHTML=`
+<div class="panel">
+<h2>${selectedSubject}</h2>
+<p>Study material for this subject is being prepared.</p>
+<button onclick="backToResources()">← Back</button>
+</div>`;
+return;
+}
+
+let html=`
+<button class="back" onclick="backToResources()">← Back to Resources</button>
+<h2>${selectedSubject} – Study Notes</h2>
+<p>Semester ${selectedSemester} | Nursing Study Hub</p>
+`;
+
+notes.forEach((lesson,index)=>{
+html+=`
+<div class="lesson">
+<h3>📘 Lecture ${index+1}: ${lesson[0]}</h3>
+<ul>
+${lesson.slice(1).map(topic=>`<li>${topic}</li>`).join('')}
+</ul>
+<button onclick="openLesson(${index})">Open Lecture →</button>
+</div>`;
+});
+
+content.innerHTML=html;
+}
+
+function openLesson(index){
+
+const lesson=courses[selectedSubject][index];
+const content=document.getElementById('notesContent');
+
+content.innerHTML=`
+<button class="back" onclick="showStudyNotes()">← Back to Lectures</button>
+<div class="panel">
+<h2>${selectedSubject}</h2>
+<h3>Lecture ${index+1}: ${lesson[0]}</h3>
+<p><strong>Learning objectives</strong></p>
+<p>After studying this lecture, students should understand the following topics:</p>
+<ul>
+${lesson.slice(1).map(topic=>`<li>${topic}</li>`).join('')}
+</ul>
+<p>These are the lecture topics. Detailed explanations, clinical examples and references will be added in the next content updates.</p>
+</div>
+`;
+
+}
+
+function backToResources(){
+document.getElementById('notesContent').innerHTML='';
+document.getElementById('resourceOptions').classList.remove('hidden');
 }
 
 </script>
 
-<script>
-function openResource(type) {
-  if (type === "Study Notes") {
-    if (selectedSubject === "Microbiology") {
-      showMicrobiologyNotes();
-    } else {
-      showSubjectNotes(selectedSubject);
-    }
-  } else {
-    alert(type + " for " + selectedSubject + " will be added next.");
-  }
-}
-
-function showSubjectNotes(subject) {
-  const resources = document.getElementById("resources");
-
-  resources.innerHTML = `
-    <div class="panel">
-      <h2>${subject} – Study Notes</h2>
-      <p>LUMHS Nursing | Semester 1</p>
-      <p>Detailed lectures are being prepared.</p>
-      <button onclick="show('resources')">Back</button>
-    </div>
-  `;
-
-  resources.classList.remove("hidden");
-}
-}<script>
-const microbiologyNotes = [
-  {
-    title: "1. Introduction to Microbiology",
-    topics: [
-      "Definition and history of microbiology",
-      "Branches of microbiology",
-      "Types of microorganisms",
-      "Importance of microbiology in nursing",
-      "Medical microbiology"
-    ]
-  },
-  {
-    title: "2. Bacterial Cell Structure",
-    topics: [
-      "Introduction to bacteria",
-      "Shapes and arrangements of bacteria",
-      "Cell wall and cell membrane",
-      "Capsule, flagella and pili",
-      "Bacterial growth and reproduction"
-    ]
-  },
-  {
-    title: "3. Viruses",
-    topics: [
-      "Definition and characteristics",
-      "Structure of viruses",
-      "Classification of viruses",
-      "Viral replication",
-      "Common viral diseases"
-    ]
-  },
-  {
-    title: "4. Fungi and Protozoa",
-    topics: [
-      "Introduction to fungi",
-      "Types of fungi",
-      "Introduction to protozoa",
-      "Common fungal and protozoal infections"
-    ]
-  },
-  {
-    title: "5. Infection and Immunity",
-    topics: [
-      "Definition of infection",
-      "Chain of infection",
-      "Types of infection",
-      "Body defence mechanisms",
-      "Types of immunity"
-    ]
-  },
-  {
-    title: "6. Infection Prevention and Control",
-    topics: [
-      "Hand hygiene",
-      "Medical and surgical asepsis",
-      "Sterilization",
-      "Disinfection",
-      "Hospital infection prevention"
-    ]
-  },
-  {
-    title: "7. Specimen Collection",
-    topics: [
-      "Blood specimen collection",
-      "Urine specimen collection",
-      "Sputum specimen collection",
-      "Specimen handling and transport"
-    ]
-  },
-  {
-    title: "8. Laboratory Safety",
-    topics: [
-      "Laboratory safety rules",
-      "Personal protective equipment",
-      "Biomedical waste disposal",
-      "Needle-stick injury prevention"
-    ]
-  }
-];
-
-function openResource(type) {
-  if (type === "Study Notes") {
-    showMicrobiologyNotes();
-  } else {
-    alert(type + " content will be added soon.");
-  }
-}
-
-function showMicrobiologyNotes() {
-  const resources = document.getElementById("resources");
-
-  let html = `
-    <h2>Microbiology – Study Notes</h2>
-    <p>Semester 1 | Nursing Study Hub</p>
-  `;
-
-  microbiologyNotes.forEach((lecture, index) => {
-    html += `
-      <div class="panel">
-        <h3>${lecture.title}</h3>
-        <ul>
-          ${lecture.topics.map(topic => `<li>${topic}</li>`).join("")}
-        </ul>
-        <button onclick="openMicroLecture(${index})">
-          Open Lecture →
-        </button>
-      </div>
-    `;
-  });
-
-  resources.innerHTML = html;
-  resources.classList.remove("hidden");
-}
-
-function openMicroLecture(index) {
-  const lecture = microbiologyNotes[index];
-  const resources = document.getElementById("resources");
-
-  resources.innerHTML = `
-    <div class="panel">
-      <h2>${lecture.title}</h2>
-      <h3>Lecture Topics</h3>
-      <ul>
-        ${lecture.topics.map(topic => `<li>${topic}</li>`).join("")}
-      </ul>
-      <p>Detailed lecture content will be added topic by topic.</p>
-      <button onclick="showMicrobiologyNotes()">
-        ← Back to Lectures
-      </button>
-    </div>
-  `;
-}
-</script></body>
+</body>
 </html>
